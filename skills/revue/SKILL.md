@@ -35,4 +35,4 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 - Product has AI behavior: also [ai-module.md](references/ai-module.md).
 - Revision of a design reviewed before: compare findings (resolved, new, unchanged), never scores.
-- Criteria and anchors: [rubric.md](references/rubric.md). Scoring: [scoring.md](references/scoring.md). Questions: [interview-bank.md](references/interview-bank.md).
+- Conventions and evidence classes: [rubric.md](references/rubric.md). Criteria by stage: [criteria-heuristic.md](references/criteria-heuristic.md), [criteria-laws.md](references/criteria-laws.md), [criteria-measurable.md](references/criteria-measurable.md). Scoring: [scoring.md](references/scoring.md). Questions: [interview-bank.md](references/interview-bank.md).

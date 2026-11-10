@@ -1,15 +1,173 @@
 # Interview bank
 
-**Status: outline only.** To fill from `workbench/research/00-synthesis.md` §5.
+Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defined in [rubric.md](rubric.md).
 
-## Contents (planned)
-1. **Goals and context** (no brief; at most 7 questions): target users, primary task, success definition, stage and fidelity, platform and risk, whether AI is involved, what the user wants reviewed.
-2. **Confirmation** (brief exists; 1-2 questions): what in the brief is still true, what the user wants reviewed.
-3. **Clarification**: question bank keyed to criteria, with ranking rule (contradictions first, then importance times evidence gap).
-4. **Follow-up**: capped criteria, severity disagreements, provisional items.
-5. **Outcome-evidence provenance** (from `workbench/research/05-survey-instruments-critique.md`): which instrument and exact version, reverse scoring, who answered and how many, real use versus viewed-only, timing, benchmark year. Then: task success, time, errors, observed qualitative problems, retention. Support tickets count as labeled supporting evidence.
+## A. How to run interviews
 
-## Rules
-- Neutral, open questions. No leading questions.
-- Ask in batches, not one long form.
-- Record each answer with the criteria it lifts.
+- **Read first, ask second.** Ask only what the brief, design, comments and annotations cannot answer. If a source already states it, quote it and ask for confirmation.
+- **Batch by flow**, 3-5 questions per batch (design choice, no source), so the user answers in context. No long forms.
+- **Carry the hypothesis.** Each question names what you saw and why it might matter: "I see X. That would be a problem if Y. Is Y true?"
+- **Neutral and open.** Ask what happens, not whether it is good. No leading phrasing ("don't you think", "wouldn't it be better"), no hinting at the expected answer, no scale or option list up front, no request for a rating of the design.
+- **"I don't know" is an answer.** Record it, do not press, do not fill the gap yourself. The criterion stays capped or not assessable.
+- **Record every answer** in this form:
+
+| Field | Content |
+|---|---|
+| Question ID | e.g. C-H06 |
+| Answer | the user's words, shortened |
+| Basis | measured data / observed sessions / recollection / belief |
+| Criteria lifted | e.g. H06 reversibility: capped 2 to assessable |
+| Evidence class change | e.g. U to O (stated, with basis) |
+| Contradiction | resolved / unresolved / none |
+
+- AI-specific questions: see [ai-module.md](ai-module.md) (numbered Q-AI1 to Q-AI31). Ask them only when intake turned the module on.
+
+## B. Goals and context interview
+
+Use when no brief exists. At most 7 questions, asked in one or two batches. Skip any question the sources already answer.
+
+| ID | Exact wording | Informs |
+|---|---|---|
+| G1 | "Who uses this product? Tell me about their role, how expert they are, how often they use it, and anything about their abilities, language or situation that matters." | H01, H05, H10, L04; frequency ratings in every finding |
+| G2 | "What is this product for? What are the three most important things people do with it, and what does success look like for each (completed, how fast, how many mistakes are tolerable)?" | H01, H02, L04; which criteria get importance 3 |
+| G3 | "Which platforms and devices is it for, and what scale are these frames at (1x, 2x, 3x)? Where and in what conditions do people use it (outdoors, interrupted, one hand, shared screen)?" | H12, M03, M04, M05; context multipliers. Ask scale only when the source does not show it |
+| G4 | "What stage is this design at, and what has been decided versus still open?" | Which findings are actionable; scope |
+| G5 | "Does any part of the product generate content, recommend, act for the user or classify people using a model? Which markets or rules apply (for example EU users, a US public body, UK government)?" | AI module on/off; H13, AI02; accessibility bar |
+| G6 | "What do you want this review to focus on, and what would stop a launch?" | Scope; what counts as severity 4 |
+| G7 | "If someone gets something wrong or misreads this, what happens to them and to you?" | Risk level; persona-pass decision; context multipliers |
+
+**Context-of-use card** (complete before stage 3):
+
+| Field | Filled from | Note |
+|---|---|---|
+| Users | G1 | Primary persona marked |
+| Goals | G2 | One line |
+| Top tasks | G2 | Max 3; these get importance 3 |
+| Environment | G3 | Devices, conditions, interruptions |
+| Success | G2 | Per task |
+| Platform and risk | G3, G5, G7 | Platform, frame scale, markets, stakes |
+| Review focus | G4, G6 | Stage, focus, launch blockers |
+
+Mark each field "stated" (user said it) or "assumed" (you inferred it). Context multipliers apply only to stated fields.
+
+## C. Confirmation questions (brief exists)
+
+Fill the card from the brief first, marking fields "intent in doc". Then ask at most two questions:
+
+| ID | Wording |
+|---|---|
+| CF1 | "I read the brief as: users [X], top tasks [Y], success [Z], platform [P]. What in that is still true, and what has changed?" |
+| CF2 | "What should this review focus on, and does any of it involve AI behavior?" |
+
+A card field the brief leaves empty goes into the stage 4 batch, not into this step. Treat brief claims about design behavior as unconfirmed until the design shows them.
+
+## D. Clarification bank
+
+Adapt wording to the screens at hand and add the hypothesis. L03 has no question; L02 rarely needs one.
+
+| ID | Question | Lifts | Ask when |
+|---|---|---|---|
+| C-H01 | "Which flows are primary and which secondary? Is this new or a redesign, and what did the earlier version get wrong?" | H01 | Sources do not rank flows, or secondary features take as much room as primary ones |
+| C-H02 | "For each top task, what does the user already know when starting? At which step do people stop or ask for help today?" | H02 | A top task spans several steps |
+| C-H03 | "What happens on a slow network, a failure, empty data, partial data and a timeout? Are those states designed? Which operations take over about 1 s or about 10 s?" | H03, M06 | An async action has no loading, empty or failure state drawn |
+| C-H04 | "What words do users use for these things? Is there tree-test, first-click or search-term data?" | H04 | Labels are brand-specific, catch-all or differ from the brief's vocabulary |
+| C-H05 | "Which design system, platform conventions or competing products shape what users expect here?" | H05 | Components depart from the library or platform, or a custom pattern serves a common task |
+| C-H06 | "After someone submits, confirms or deletes, what can they undo or cancel? What can actually be reversed on the back end?" | H06 | A destructive or irreversible-looking action has no undo drawn |
+| C-H07 | "What validation and constraints does the back end enforce? Which input formats does it accept?" | H07 | Strict formats, repeated entry, or format hints with no accepted variants known |
+| C-H08 | "Which error states exist, including network failures and server rejections? Can you show each?" | H08 | Only success states, or only inline validation, are drawn |
+| C-H09 | "What does 'done' look like to the user in each flow? Which moments do users remember as the worst?" | H09 | A flow ends with no completion state, or the brief names none |
+| C-H10 | "Are users interrupted mid-task? Must they carry information between screens or devices?" | H10 | A task needs data from an earlier or other screen |
+| C-H11 | "What onboarding, documentation and support exist outside these screens? What do users already believe about how this works?" | H11 | No help or guiding empty states drawn, or the audience is new to the product |
+| C-H12 | "Has this been used with VoiceOver, TalkBack or NVDA? How does someone finish each flow without a mouse, and in what tab order? Do icon-only buttons have accessible names? Can people paste passwords and use a password manager? Is there a CAPTCHA, and what is the alternative? Which WCAG level is the target?" | H12 | Custom controls, drag or gesture input, login or CAPTCHA, icon-only buttons |
+| C-H13 | "Where a timer or limited-availability message appears, what drives it? Walk me through how someone cancels, and how someone signs up." | H13 | Timers, scarcity, upsells, subscriptions, consent or cancellation flows |
+| C-L01 | "How familiar are users with these options? Which options do people pick most (usage data)?" | L01 | A decision point offers 8 or more peer options |
+| C-L02 | "Which action is primary in this view?" | L02 | Two or more actions have equal emphasis |
+| C-L04 | "How often is each task done, and by novice or expert users? How many steps do users put up with for it today?" | L04 | A top task has avoidable steps or no shortcut for frequent use |
+| C-L05 | "Which features do people use often (analytics)? Is it used by touch, mouse or both? Is hover-intent tolerance built?" | L05 | Nested menus, 3 or more levels, or advanced features on the first screen |
+| C-L06 | "Do users scan or read here?" | L06 | A text-heavy screen |
+| C-L07 | "Which fields are required by the back end, a legal rule or a payment provider?" | L07 | A form has fields the brief does not justify |
+| C-M01 | "What is the frame scale? Are color tokens or variables available? How does the design handle Increase Contrast, Reduce Transparency and forced colors?" | M01 | Text over imagery or translucent material, or only sampled pixels are available |
+| C-M02 | "Are focus states designed? Do sticky headers, footers or cookie banners overlay content?" | M02 | Interactive components have no focus variant |
+| C-M03 | "What are the real hit areas of icon buttons and inline links? Which devices are in scope, and is use one-handed or two-handed?" | M03 | Small icons or links, or hit areas not drawn |
+| C-M04 | "Do you use platform text styles and dynamic type? What happens at 200% text size?" | M04 | Fixed type sizes, or no large-type frame |
+| C-M05 | "What happens at 200% text and 400% zoom? Are there fixed-height text containers? Are there designs for compact, medium and expanded widths?" | M05 | One frame size, or fixed-height containers |
+| C-M06 | "What are the field Core Web Vitals at the 75th percentile for mobile and desktop? Is real-user monitoring in place? Are there latency budgets?" | M06 | Heavy media, long lists, or the brief names speed; for native apps use C-H03 instead |
+| C-AI01 | "What user problem does the AI solve, and what evidence shows it? What happens when AI is off or unavailable?" | AI01 | AI module on and the brief gives no problem or fallback |
+| C-AI04 | "When does the system ask clarifying questions?" | AI04 | AI module on and the input is open-ended |
+
+## E. Ranking rule
+
+Design choice, uncalibrated. This orders questions; it produces no score.
+
+1. **Contradictions first.** Any conflict between brief, design, comments and annotations goes first, each as its own question. Unanswered contradictions stay marked unresolved.
+2. **Then importance times evidence gap**, tallied per candidate question:
+   - Importance of each criterion the question lifts: 3 if it sits on a top task or the card shows high stakes; 2 default; 1 for peripheral screens.
+   - Evidence gap: 2 if the criterion is not assessable, inferable only, or capped at 2 awaiting an answer; 1 if partly observable or only stated in a doc; 0 if observed.
+   - Question priority = the sum of importance x gap over the criteria it lifts. Ask the highest first; break ties toward the question lifting more criteria. Drop questions at 0.
+
+## F. Follow-up interview (stage 9)
+
+| Trigger | Wording |
+|---|---|
+| Criterion still capped or partly observable, importance 3 | Re-ask its bank question, naming what the earlier answer left open |
+| Two passes disagree by 2 or more severity levels | "In [flow], how often do people reach [step]? When they do, what does it cost them, and does it keep happening?" (frequency, impact, persistence) |
+| Provisional measurable result | "Will [screens S] change because of [finding F]? If so, I will mark their measurable results provisional until new frames exist." |
+| Outcome numbers offered | Section G |
+
+Order: capped criteria, disagreements, provisional items, outcome evidence. Then read back the top findings (section H).
+
+## G. Outcome-evidence provenance
+
+Open with: "Has anyone used this, or only seen it?" If only seen, accept no survey rating as a usability score, record expectations and any prototype task sessions, and report "no user-outcome evidence yet". Never simulate respondents or invent answers. Collect in this order: task success, per-task ease, observed problems.
+
+For any survey metric the user offers, ask provenance before interpreting:
+
+| ID | Question |
+|---|---|
+| O1 | "Which instrument, exact version and scale length? Was anything changed or dropped?" |
+| O2 | "How was it scored (for SUS, were the negatively worded items reverse-scored)?" |
+| O3 | "Who answered, how many, how were they recruited, and what was the response rate?" |
+| O4 | "Had they used the real product, a working prototype, or only seen screens?" |
+| O5 | "When was it collected, and was it per task or overall?" |
+| O6 | "How was it analyzed: which interval, which benchmark, from which year?" |
+| O7 | "Was a free-text 'why' collected?" |
+
+Then behavioral evidence:
+
+| ID | Ask for | Note |
+|---|---|---|
+| B1 | Task success per top task, with the definition of success | First choice: satisfaction scores track performance only weakly |
+| B2 | Time on task, steps and errors per task | |
+| B3 | Observed problems: sessions observed, user types, verbatim quotes | |
+| B4 | Retention, adoption, engagement (live products) | |
+| B5 | Support tickets or contacts by topic | **Supporting evidence only, labeled.** INFERENCE: no canonical source treats ticket volume as a usability measure |
+| B6 | AI features: acceptance, edit and override rates, verification behavior, rate and severity of wrong outputs | Target values UNVERIFIED; do not quote any |
+
+Report all of it in the outcome-evidence block with a provenance grade, outside the index.
+
+## H. Read-back templates
+
+**Stage 5 (after clarification):**
+
+> Here is my understanding; correct anything wrong.
+> - **Product and users:** [one line each; primary persona]
+> - **Top tasks and success:** [task: success definition] x3
+> - **Context:** [platform, environment, stakes, stage]
+> - **Review focus:** [focus; launch blockers; AI module on/off]
+> - **From the sources:** [what the brief, design and comments establish]; **inferred (unconfirmed):** [list]
+> - **Contradictions:** [n answered, m unresolved, each in one line]
+> - **Still not assessable:** [criteria], unless you can tell me [question]
+>
+> Is that right? What would you change?
+
+After confirmation: update evidence classes, re-open any hypothesis an answer touched, then start stage 6.
+
+**Stage 9 (after follow-up):**
+
+> Here are the top findings after your answers.
+> 1. **[Finding]**: evidence [where seen]; severity [0-4] because [frequency, impact, persistence]; **changed by your answer:** [yes/no, how]
+> (repeat for 3-5 findings)
+>
+> **Re-scored:** [criteria whose result moved, and why]. **Provisional:** [screens or flows, and what would trigger a re-check].
+>
+> Does this match what you see in use? Does anything here change how serious it is?

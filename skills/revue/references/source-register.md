@@ -1,14 +1,120 @@
 # Source register
 
-**Status: outline only.** To fill from `workbench/research/00-synthesis.md` §6 and `workbench/research/07-source-reuse-terms.md`.
-
-## Contents (planned)
-For each cited source: name, URL, edition or date checked, confidence (cite as-is, cite with caveat, do not cite), and reuse class.
+**As of 2026-11-09.** Sources were read or checked in November 2026. Not legal advice.
 
 ## Reuse classes
-- **A. Permissive license.** Reuse under the license's attribution terms. Examples: WCAG (W3C notice), GOV.UK (OGL v3.0), USWDS (CC0), NIST, EUR-Lex.
-- **B. Short quotes with credit.** NN/g: a few lines with company, link, and author. Nielsen's ten heuristics may be used with credit to Jakob Nielsen and a link.
-- **C. Cite only.** Restrictive, silent, or unread terms. Cite by name, URL, and date; use our own words; no verbatim text or tables. Examples: Baymard, ISO, Microsoft Fluent, Apple HIG, Material 3.
-- **D. Pointer only.** CC BY-NC-ND or BY-NC-SA. Examples: Laws of UX, Shape of AI.
 
-ISO: its own copyright page prohibits copying of its content in whole or in part without written permission, so treat all ISO text as class C and cite by number, title, and edition.
+| Class | Meaning | Rule |
+|---|---|---|
+| **A** Permissive | Named license or notice (WCAG, GOV.UK, USWDS, EUR-Lex, NIST, CC-BY journals) | Follow the credit terms. Prefer own wording. Imply no endorsement |
+| **B** Short quotes with credit | NN/g | A few words or lines, with company, link and author. Otherwise own wording. No copied articles, figures or artwork |
+| **C** Cite only | Restrictive, silent or unread terms | Cite by name, URL and date. Own words. No verbatim text, tables or anchor wording |
+| **D** Pointer only | CC BY-NC-ND or BY-NC-SA (Laws of UX, Shape of AI) | Link as an index. Never copy or adapt. Cite the primary source |
+
+- **ISO: class C, strict.** Cite by number, title and edition. Own words; no ISO text of any length.
+- **Baymard: class C, link only.** Link with a fetch date. No paraphrased guidelines, figures, counts or ranges.
+- Verdicts: **As-is** (cite within the stated scope), **Caveat** (cite only with the caveat), **No** (do not cite). UNVERIFIED, INFERENCE and ANALOGY labels carry into the rubric.
+
+## Time-sensitive items
+
+Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Official Journal citation of EN 301 549 V4.1.1.
+
+| Item | Status |
+|---|---|
+| EU AI Act Art. 50 | Applies from 2 Aug 2026. Digital Omnibus (EU) 2026/1744 moves the Art. 50(2) transition end to 2 Dec 2026; confirm 50(1), (4), (5) unchanged |
+| ISO/IEC 40500:2025 (= WCAG 2.2); Fluent 2 | https://www.w3.org/WAI/news/2025-10-21/wcag22-iso ; https://fluent2.microsoft.design/accessibility | 40500 As-is (class A). Fluent: Caveat, possibly stale | A / C |
+| EN 301 549 V4.1.1 | Published 2 Sep 2026 (WCAG 2.2 A/AA). Not binding until cited in the Official Journal; 16 Dec 2026 is a national authority's expectation (UNVERIFIED beyond that). V3.2.1 stays the cited version meanwhile |
+| EU Digital Fairness Act | Sources conflict on whether a proposal exists. Do not cite |
+| MCP specification | 2025-06-18 read; a newer version may supersede it |
+| Other | ADA Title II dates moved to 2027 / 2028 (snippet level). FTC click-to-cancel rule vacated 8 Jul 2025 (secondary). Vercel AI Elements deprecation due end Nov 2026. axe-core 4.14.0 `target-size` may be off by default |
+
+## Heuristics, methods, standards
+
+| Source | URL | Verdict | Class |
+|---|---|---|---|
+| Nielsen's 10 heuristics (NN/g, reviewed 2024-01-30) | https://www.nngroup.com/articles/ten-usability-heuristics/ | As-is. Credit Jakob Nielsen, link the page | B |
+| NN/g severity ratings; heuristic-evaluation procedure; cognitive walkthroughs | https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ ; https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/ ; https://www.nngroup.com/articles/cognitive-walkthroughs/ | As-is | B |
+| Shneiderman, Eight Golden Rules | https://www.cs.umd.edu/users/ben/goldenrules.html | As-is | C |
+| Norman, Design of Everyday Things (2013) | https://jnd.org/the-design-of-everyday-things-revised-and-expanded-edition/ | As-is as explanations; "two gulfs" UNVERIFIED | C |
+| Tognazzini, First Principles (2014) | https://asktog.com/atc/principles-of-interaction-design/ | As-is (headings) | C |
+| Bastien and Scapin (1993) | https://indico.in2p3.fr/event/18767/contributions/72167/attachments/53427/69580/RT156.pdf | Caveat: abstract says 9 criteria, contents list 8; count from contents | C |
+| PURE (CHI 2016 EA paper) | https://measuringu.com/wp-content/uploads/2016/05/CHI-pure2016.pdf | As-is with the paper's numbers, not the web page's | C |
+| Hertzum and Jacobsen (2001); "HE finds 30-50% of test problems" | https://doi.org/10.1207/s15327590ijhc1304_05 | Caveat: snippet level; cite the range only "as cited in the PURE paper" | C |
+| LLM heuristic evaluation (CHI 2024; arXiv 2506.16345) | https://arxiv.org/abs/2506.16345 | As-is (abstract claims). Preprint 2507.02306: Caveat | C |
+| ISO 9241-11:2018; 9241-110:2020; ISO/IEC 25010:2023 | https://www.iso.org/standard/63500.html ; https://www.iso.org/standard/75258.html ; https://www.iso.org/standard/78176.html | Caveat: number, title, edition only; principle names with own descriptions | C |
+| Baymard Institute methodology | https://baymard.com/research/methodology | Caveat: link only. Formula unpublished, no inter-rater data | C |
+
+## Laws and UX research
+
+| Source | URL | Verdict | Class |
+|---|---|---|---|
+| Fitts, Shannon form (MacKenzie 1992); FFitts (Bi et al. 2013) | https://doi.org/10.1207/s15327051hci0701_3 ; https://research.google/pubs/ffitts-law-modeling-finger-touch-with-fitts-law/ | As-is, **relative** difficulty only; no absolute seconds | C |
+| Steering law (Accot and Zhai 1997) | https://www.nngroup.com/articles/steering-law/ | As-is, constant-width form | B |
+| Hick-Hyman; Larson and Czerwinski 1998 | https://doi.org/10.1145/274644.274649 | Caveat: narrow scope; never "keep to 7" | C |
+| Keystroke-level model (1980) | https://doi.org/10.1145/358886.358895 | Caveat: operator values secondary; relative counts only | C |
+| Miller 1956 | https://www.yorku.ca/pclassic/Miller/ | Caveat: recall only, not menus | C |
+| Cowan 2001, about 4 chunks | https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496 | As-is | C |
+| Nielsen response-time limits (0.1 / 1 / 10 s) | https://www.nngroup.com/articles/response-times-3-important-limits/ | As-is; rounded | B |
+| Weber-Fechner; serial position; Von Restorff | n/a | Caveat: ANALOGY (perception and memory findings, not UI click findings) | C |
+| Gestalt (Wagemans et al. 2012) | https://doi.org/10.1037/a0029333 | As-is for principles; gap ratios are INFERENCE | C |
+| Information foraging (Pirolli and Card 1999) | https://doi.org/10.1037/0033-295X.106.4.643 | As-is, qualitative | C |
+| NN/g F-pattern; progressive disclosure; aesthetic-usability | https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ ; https://www.nngroup.com/articles/progressive-disclosure/ ; https://www.nngroup.com/articles/aesthetic-usability-effect/ | Caveat: F-pattern is descriptive, participant count UNVERIFIED; "2 levels" is observation, not law; aesthetics is a bias warning, never scored | B |
+| Peak-end; goal-gradient | https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal | Caveat: UX use of peak-end is INFERENCE; goal-gradient is ANALOGY | C |
+| Jakob's, Tesler's, Postel's laws | https://www.rfc-editor.org/rfc/rfc761 | Caveat: explanation only, never a finding; Tesler quote UNVERIFIED | C |
+| Brysbaert 2019 (about 238 wpm) | https://doi.org/10.1016/j.jml.2019.104047 | As-is | C |
+| Parhi et al. 2006, thumb targets | https://www.microsoft.com/en-us/research/?p=155150 | As-is; quote the abstract as written (internally odd) | C |
+| Laws of UX | https://lawsofux.com | Index pointer only | D |
+
+## Accessibility, platforms, benchmarks
+
+| Source | URL | Verdict | Class |
+|---|---|---|---|
+| WCAG 2.2 (W3C Recommendation, current version 12 Dec 2024) | https://www.w3.org/TR/WCAG22/ | As-is. 2.4.13 is AAA. Wording of 1.4.1, 1.4.4, 1.3.5 not re-read: Caveat | A |
+| COGA Note (2021); WAI-ARIA 1.2; ARIA Authoring Practices | https://www.w3.org/TR/coga-usable/ ; https://www.w3.org/TR/wai-aria-1.2/ ; https://www.w3.org/WAI/ARIA/apg/ | ARIA As-is. COGA: non-normative, no numeric thresholds. Practices: status unstated | A |
+| European Accessibility Act (2019/882); EU DSA Art. 25 | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882 ; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065 | As-is; Art. 25 covers online platforms only | A |
+| EN 301 549 V4.1.1 | https://nda.ie/news/en301549-published | Caveat: see time-sensitive items | C |
+| Section 508; UK government WCAG 2.2 AA | https://www.section508.gov/manage/laws-and-policies/ ; https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag | As-is | A |
+| Apple Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines/ | Caveat: iOS 44 pt default and 28 pt stated minimum, yet another page says at least 44; contrast bold row ambiguous | C |
+| Android window size classes; Material Design 3 | https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes | Size classes As-is. 48 dp target: Caveat (secondary). Material grid and type scale: No (UNVERIFIED) | C |
+| NN/g: Liquid Glass; scrolling and attention; form guidelines (Seckler et al. 2014); touch targets (2019) | https://www.nngroup.com/articles/liquid-glass/ ; https://www.nngroup.com/articles/scrolling-and-attention/ | As-is; third-party contrast figures UNVERIFIED. Form and touch-target article URLs still to add | B |
+| GOV.UK Design System text input and error pattern | https://design-system.service.gov.uk/components/text-input/ | As-is | A |
+| USWDS typography and targets | https://designsystem.digital.gov/components/typography/ | Typography As-is. Targets: Caveat (24 and 44 px both used) | A |
+| Core Web Vitals | https://web.dev/articles/vitals | As-is (2.5 s, 200 ms, 0.1) | C |
+| deceptive.design; Gray et al. 2018; Mathur et al. 2019 | https://www.deceptive.design/types ; https://doi.org/10.1145/3173574.3174108 ; https://arxiv.org/abs/1907.07032 | Caveat: living list, cite as Brignull and Leiser, snapshot Nov 2026; papers read at secondary level | C |
+| FTC, Bringing Dark Patterns to Light (2022) | https://www.ftc.gov/reports/bringing-dark-patterns-light | Caveat: read at differing depth | A |
+
+## AI-native (used by the AI module)
+
+| Source | URL | Verdict | Class |
+|---|---|---|---|
+| Microsoft HAX, 18 guidelines (CHI 2019) | https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/ | As-is (titles). Phase grouping is INFERENCE | C |
+| Weisz et al., CHI 2024 | https://arxiv.org/abs/2401.14484 | As-is | C |
+| Apple HIG Generative AI; Machine Learning | https://developer.apple.com/design/human-interface-guidelines/generative-ai | Generative As-is. Machine Learning: Caveat, partly read | C |
+| Google PAIR guidebook v2; Salesforce agentic patterns | https://pair.withgoogle.com/guidebook-v2/ ; https://architect.salesforce.com/fundamentals/agentic-patterns | Caveat: PAIR generative update unverified; Salesforce undated | C |
+| IBM Carbon for AI (updated 12 Aug 2026) | https://carbondesignsystem.com/guidelines/carbon-for-ai/ | As-is; docs text has no stated license | C |
+| Anthropic: effective agents (Dec 2024); safe-agents framework (Aug 2025); computer-use docs; autonomy study (Feb 2026) | https://www.anthropic.com/engineering/building-effective-agents ; https://www.anthropic.com/research/measuring-agent-autonomy | Effective agents: Caveat (tooling changed). Safe agents, computer use: As-is. Autonomy: Caveat, one vendor and product; re-read before quoting numbers | C |
+| OpenAI practical guide to agents; MCP tools spec | https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf ; https://modelcontextprotocol.io/specification/2025-06-18/server/tools | Guide As-is. MCP: Caveat, see time-sensitive items | C |
+| NN/g AI articles (hallucinations, explainable AI, error-checking, PACED, evaluation) | https://www.nngroup.com/articles/ai-hallucinations/ | As-is. ChatGPT-agent test: Caveat (n=1) | B |
+| Horvitz 1999; Buçinca 2021; Vasconcelos 2023; Kim 2024 | https://doi.org/10.1145/302979.303030 ; https://arxiv.org/abs/2102.09692 ; https://arxiv.org/abs/2212.06823 ; https://arxiv.org/abs/2405.00623 | As-is (abstract claims) | C |
+| Bansal 2021; Liao and Vaughan; Parasuraman and Manzey; Lee and See; Feng et al. | https://arxiv.org/abs/2006.14779 ; https://arxiv.org/abs/2306.01941 | Caveat: bibliographic level only | C |
+| Tan et al., response latency (CHI 2026) | https://arxiv.org/abs/2604.06183 | Caveat: preprint, one model; never "9 s is optimal" | C |
+| Shape of AI | https://www.shapeof.ai/ | Vocabulary pointer only | D |
+| Magentic-UI; A2UI; Smashing agentic patterns; Vercel AI Elements | https://arxiv.org/abs/2507.22358 ; https://a2ui.org/ ; https://www.smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/ ; https://elements.ai-sdk.dev/ | Caveat: taxonomy and vocabulary only | C |
+| EU AI Act (OJ 2024/1689); Digital Omnibus 2026/1744 | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689 ; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744 | AI Act As-is; Omnibus Caveat. See time-sensitive items | A |
+| EU code of practice on AI-content marking; C2PA 2.2 | https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content ; https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html | Caveat: code status unverified; C2PA UX section unread | C |
+| NIST AI RMF; ISO/IEC 42001 | https://www.nist.gov/itl/ai-risk-management-framework | Caveat: interview context only; RMF under revision | A (NIST), C (ISO) |
+
+## Survey instruments (outcome evidence)
+
+| Source | URL | Verdict | Class |
+|---|---|---|---|
+| SUS scoring | https://measuringu.com/sus/ | As-is. "68 = average": Caveat, provenance conflicts; say "MeasuringU's historical mean". Curve grades: Caveat. Subscales: No | C |
+| UMUX-Lite; UX-Lite; SUPR-Q; UEQ and UEQ-S | https://measuringu.com/umux-lite/ ; https://www.ueq-online.org/Material/Handbook.pdf | Caveat: vendor norms, thin independent evidence; SUPR-Q for websites only | C |
+| SEQ | https://measuringu.com/seq10/ | As-is within one product; benchmark is pooled vendor data | C |
+| NPS, CSAT, CES | https://measuringu.com/customer-effort-score/ | Caveat: not usability measures | C |
+| HEART (Rodden et al. 2010) | https://research.google/pubs/pub36299/ | As-is as an interview scaffold | C |
+| Perrig et al. 2024 | https://www.frontiersin.org/articles/10.3389/fcomp.2024.1368860/full | As-is | A (CC-BY) |
+
+## Do not cite
+
+Baymard figures, guideline set and line-length range (link the methodology page only); contents of ISO 9241-210 and ISO/IEC 25019, 9241-112, -125, -143, -171 (unchecked); Doherty 400 ms; Zeigarnik, choice overload as a rule, three-click rule, 7 plus or minus 2 for menus, Parkinson, Pareto (not scoring bases); WCAG 3.0 draft and APCA; "2026 Core Web Vitals tightening"; Cooper principles; Gerhardt-Powals wording; GitLab scorecard grades; Figma accessibility plugins; GOV.UK typography numbers; Bringhurst "45-75"; Material grid and type scale; Digital Fairness Act; NN/g "half the population" figure and "autonomy spectrum"; Smashing acceptance thresholds; "streaming feels 40-60% faster"; Atlassian, Adobe, Shopify and OpenAI product-design guidance; Kano, BUS, TIAS, HAITS, TAI-E, TAIS; LLM-simulated respondents (never).
