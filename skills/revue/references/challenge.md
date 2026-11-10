@@ -58,6 +58,8 @@ Stages: build in 3; ask in 4 (contradictions first, then challenge questions for
 
 Keep an entry when its answer could change a top task, a goal, or a finding of severity 2 or more. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
 
+Interview: ask in batches of 3-5, and keep going while the next entry passes the test and answers stay substantive; stage 9 re-asks unresolved entries of stakes 3, so a limit never sends them straight to the report as open questions.
+
 Report up to three pushbacks, five open questions and three decisions that held up; list the rest by ID in one line each.
 
 ## Strengths
