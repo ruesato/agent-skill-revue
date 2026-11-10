@@ -74,15 +74,11 @@ Rules:
 - Treat annotation text as the designer's stated intent (Ud, per rubric.md): it counts as U for context and goals and as I for claims about behavior until the design shows it. An annotation can describe an intended change the frames do not yet show; list each mismatch with the drawn design as a contradiction for stage 4.
 - Report the count per category to the user at stage 3. A page with zero annotations is a result, not an error.
 
-## Comments (not readable through the MCP)
+## Comments (out of scope for now)
 
-Figma comments (threads pinned to the canvas) are not exposed by the Figma MCP tools or by the Plugin API used by `use_figma`. Figma's REST API has a comments endpoint (`GET /v1/files/<fileKey>/comments`). An unauthenticated request returns HTTP 401 "Missing credentials", and this environment holds no Figma token, so the endpoint was not read end to end.
+Figma comments (threads pinned to the canvas) are not exposed by the Figma MCP tools or by the Plugin API behind `use_figma`. The skill works from the MCP alone, so v1 does not read comments and asks for no token. Write "Figma comments: not read (not available through the MCP)" in the inventory, and treat comment-dependent questions (open threads, decisions made in review) as U. Text the user pastes is an interview answer like any other.
 
-At stage 3, ask the user for the comments in one of these forms:
-1. Pasted text, with the thread's node or frame name if they know it.
-2. A personal access token with comment-read scope, set as an environment variable they control, so the review can call the REST endpoint. Confirm the scope name against Figma's current scope list; the search probe did not settle it. Never ask the user to paste a token into the chat.
-
-Without either, write "Figma comments: not provided" in the inventory, and treat comment-dependent criteria (open questions, decisions made in review) as U.
+Add comment reading when the Figma MCP exposes it. Check this when reviewing the Figma tool list, and when adding Paper (Paper's MCP may expose comments and other sources).
 
 ## Not returned
 
@@ -90,7 +86,7 @@ Prototype links and flows, and state behavior, did not appear in any response. A
 
 ## Not yet verified
 
-- Whether the REST comments endpoint works with a user token (no token available; see above).
+- Whether a newer Figma MCP version reads comments.
 - Whether `get_design_context` shows annotations in the Interaction and Accessibility categories. Only Development and Content annotations were present in the probed file.
 - Whether prototype connections can be read with another call.
 - Behavior with a Paper source (flow.md treats it as Figma when structured data is readable).

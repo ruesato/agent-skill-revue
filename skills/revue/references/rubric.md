@@ -41,7 +41,7 @@ Each criterion lists its class per source type. With several sources, take the s
 
 | | Figma | Screenshots | Doc (brief, PRD, spec) | Code (not in v1) |
 |---|---|---|---|---|
-| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, comments and annotations, prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Semantics, states, validation, keyboard behavior |
+| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, annotations (comments are not readable through the MCP), prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Semantics, states, validation, keyboard behavior |
 | Cannot show | Hit areas unless drawn, real behavior, semantics, latency, keyboard model | Frame scale (ask), hidden states, exact tokens, behavior | Whether the design delivers it | Field performance, real users |
 
 Treat Paper as Figma when its structured data is readable, otherwise as screenshots (design choice).
