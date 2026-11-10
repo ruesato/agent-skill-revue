@@ -35,6 +35,8 @@ Required fields (Nielsen's three factors; labels are a design choice):
 
 No formula turns the factors into severity until calibration. Judge severity on Nielsen's 0-4 scale, in our words: 0 not a problem (drop it), 1 cosmetic, 2 minor, 3 major, 4 catastrophe that must be fixed before release. In the rationale, use one or two sentences to name each factor and the context-card fact that drove the rating (primary task, stakes, user group).
 
+When the user disputes a severity, ask for frequency, impact and persistence facts. Re-rate on new facts. Without them, keep the rating and record the user's view in the rationale as "user disagrees: [reason]". ("Disputed" is reserved for passes two or more levels apart, §3.)
+
 **Severity to criterion score.** Score from the anchor in [rubric.md](rubric.md), no higher than the worst finding allows. This inverse mapping is a design choice, uncalibrated.
 
 | Worst finding | none | 1 | 2 | 3 | 4 |

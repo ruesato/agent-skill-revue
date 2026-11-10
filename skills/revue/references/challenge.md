@@ -59,3 +59,7 @@ Stages: build in 3; ask in 4 (contradictions first, then challenge questions for
 Keep an entry when its answer could change a top task, a goal, or a finding of severity 2 or more. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
 
 Report up to three pushbacks, five open questions and three decisions that held up; list the rest by ID in one line each.
+
+## Strengths
+
+Name a strength when a decision held up under a challenge or a walkthrough step: cite the element and what it protects against. Strengths go in the report's Challenges section, after the pushbacks and questions.

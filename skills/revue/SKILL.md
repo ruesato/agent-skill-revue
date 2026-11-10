@@ -1,7 +1,7 @@
 ---
 name: revue
 description: >
-  Score the UX of a design. Invoke for: a Figma link or frames to critique;
+  Score and challenge the UX of a design. Invoke for: a Figma link or frames to critique;
   screenshots to evaluate; a heuristic evaluation or UX audit; checking a design
   against a product brief. Not for building a UI or reviewing code.
 ---
@@ -29,6 +29,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 - Score only observed or answered evidence. No evidence: "not assessable", unscored. Interview-dependent and unanswered: capped at 2.
 - Challenges stay unscored questions until evidence arrives ([challenge.md](references/challenge.md)).
+- Change a severity for new facts about frequency, impact or persistence; record disagreement beside it.
 - Laws and maxims explain a finding; they are never the finding.
 - Cite by name, URL, and date, in your own words ([source-register.md](references/source-register.md)).
 

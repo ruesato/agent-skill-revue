@@ -171,4 +171,4 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 >
 > **Re-scored:** [criteria whose result moved, and why]. **Provisional:** [screens or flows, and what would trigger a re-check].
 >
-> Does this match what you see in use? Does anything here change how serious it is?
+> Does this match what you see in use? What do you know about how often this happens, or what it costs, that I haven't seen?
