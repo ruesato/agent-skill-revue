@@ -14,7 +14,7 @@ Read Figma through the Figma MCP when it is available, following [figma-intake.m
 The context-of-use card holds: users, goals, top tasks, environment, success, platform and risk, and what the user wants reviewed.
 
 ## 3. Inventory
-Read every source. List screens, flows, states, components, annotations, and comments. Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files). Write each concern as a hypothesis framed as a question: "I see X, which would be a problem if Y." List every contradiction between the brief and the design. Assign no scores.
+Read every source. List screens, flows, states, components, annotations, and comments (for Figma, [figma-intake.md](figma-intake.md) says how to read each). Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files). Write each concern as a hypothesis framed as a question: "I see X, which would be a problem if Y." List every contradiction between the brief and the design. Assign no scores.
 
 ## 4. Clarify
 Ask in batches. Contradictions first, then the questions that would lift a criterion from "not assessable" or "capped at 2" to observed, ordered by importance times evidence gap. Keep questions neutral and open.
