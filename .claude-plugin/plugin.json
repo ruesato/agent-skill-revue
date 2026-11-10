@@ -1,0 +1,16 @@
+{
+  "name": "revue",
+  "description": "Expert UX design review. Reads a design (Figma, screenshots) and any product docs, interviews you about what they leave out, evaluates the design against heuristics, UX laws and measurable guidelines, and returns a scored assessment with findings by severity. Adds an AI-native module when the product has AI behavior.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ryan Uesato"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "design-review",
+    "heuristic-evaluation",
+    "accessibility",
+    "figma"
+  ]
+}

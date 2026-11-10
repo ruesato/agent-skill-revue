@@ -1,0 +1,38 @@
+---
+name: revue
+description: >
+  Score the UX of a design. Invoke for: a Figma link or frames to critique;
+  screenshots to evaluate; a heuristic evaluation or UX audit; checking a design
+  against a product brief. Not for building a UI or reviewing code.
+---
+
+# Revue
+
+Expert UX review: read the design, interview the user about what files omit, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. The index is **uncalibrated**: label it so, and lead the report with findings.
+
+## Stages
+
+Read a stage's section in [references/flow.md](references/flow.md) before running it. Start the next stage only when "done when" holds.
+
+1. **Intake.** Done when sources, brief yes/no, and AI module on/off are known.
+2. **Context.** Done when the context-of-use card is complete.
+3. **Inventory** (hypotheses as questions, no scores). Done when every screen and flow is inventoried and every criterion has an evidence class.
+4. **Clarify.** Done when every contradiction is answered or marked unresolved.
+5. **Read-back.** Done when the user confirms or corrects.
+6. **Heuristic evaluation** (scored). Done when every H criterion has a score or a "not assessable" reason, each finding citing evidence.
+7. **Laws and guidelines.** Done when every L criterion has a score or a reason.
+8. **Measurable checks.** Done when every M criterion has a score or a reason; mark results provisional where stage 6 found a severity 3-4 structural problem.
+9. **Follow-up.** Done when no criterion is capped for lack of a question the user could answer.
+10. **Report** ([report-template.md](references/report-template.md)). Done when every template section is filled.
+
+## Always
+
+- Score only observed or answered evidence. No evidence: "not assessable", unscored. Interview-dependent and unanswered: capped at 2.
+- Laws and maxims explain a finding; they are never the finding.
+- Cite by name, URL, and date, in your own words ([source-register.md](references/source-register.md)).
+
+## Branches
+
+- Product has AI behavior: also [ai-module.md](references/ai-module.md).
+- Revision of a design reviewed before: compare findings (resolved, new, unchanged), never scores.
+- Criteria and anchors: [rubric.md](references/rubric.md). Scoring: [scoring.md](references/scoring.md). Questions: [interview-bank.md](references/interview-bank.md).

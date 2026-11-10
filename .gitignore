@@ -1,0 +1,8 @@
+# Private workbench: its own git repo (research, decisions, test runs, client material)
+workbench/
+
+# Local-only
+CLAUDE.local.md
+.beads/
+.beads.gate.lock
+.DS_Store
