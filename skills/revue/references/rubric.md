@@ -37,6 +37,8 @@ AI criteria (AI01-AI12) are in [ai-module.md](ai-module.md).
 
 Each criterion lists its class per source type. With several sources, take the strongest class (design choice).
 
+Challenge entries use these classes plus **J**, reviewer judgment. J is report-only and never scored ([challenge.md](challenge.md)).
+
 ## Evidence by source type
 
 | | Figma | Screenshots | Doc (brief, PRD, spec) | Code (not in v1) |

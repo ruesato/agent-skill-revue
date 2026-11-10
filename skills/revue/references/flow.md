@@ -13,17 +13,19 @@ Read Figma through the Figma MCP when it is available, following [figma-intake.m
 
 The context-of-use card holds: users, goals, top tasks, environment, success, platform and risk, and what the user wants reviewed.
 
+Enter the review focus and any expected problems in the challenge register ([challenge.md](challenge.md)) as hypotheses. Focus sets the order of work; the sweep still covers every screen and flow.
+
 ## 3. Inventory
-Read every source. List screens, flows, states, components, annotations, and comments (for Figma, [figma-intake.md](figma-intake.md) says how to read each). Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files). Write each concern as a hypothesis framed as a question: "I see X, which would be a problem if Y." List every contradiction between the brief and the design. Assign no scores.
+Read every source. List screens, flows, states, components, annotations, and comments (for Figma, [figma-intake.md](figma-intake.md) says how to read each). Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files). Write each concern as a hypothesis framed as a question: "I see X, which would be a problem if Y." Build the challenge register ([challenge.md](challenge.md)): record every contradiction between the brief and the design under Conflicts, then read the sources for each challenge group, steelman each key decision, and run the pre-mortem. Assign no scores.
 
 ## 4. Clarify
-Ask in batches. Contradictions first, then the questions that would lift a criterion from "not assessable" or "capped at 2" to observed, ordered by importance times evidence gap. Keep questions neutral and open.
+Ask in batches. Contradictions first, then challenge questions for the top-ranked register entries ([challenge.md](challenge.md)), then the questions that would lift a criterion from "not assessable" or "capped at 2" to observed, ordered by importance times evidence gap. State each concern and ask openly. Set each register entry's status from the answer.
 
 ## 5. Read-back
-Play back your understanding of the product, users, and top tasks. Update the evidence classes and re-open any hypothesis an answer touched.
+Play back your understanding of the product, users, and top tasks. Say where your read differs from the user's answers or the sources, and which assumption in your read you are least sure of. Update the evidence classes and re-open any hypothesis an answer touched.
 
 ## 6. Heuristic evaluation
-Criteria: [criteria-heuristic.md](criteria-heuristic.md). Two passes: a heuristic sweep (Nielsen's ten heuristics and the ISO 9241-110 categories, in your own words), then a cognitive walkthrough of each key task. Add persona passes when the context card shows high stakes or several distinct user groups. Triage structural accessibility inside both passes. Merge the passes. Rate each finding's severity from frequency, impact, and persistence, with a written rationale. When the AI module is on, score its criteria here ([ai-module.md](ai-module.md)).
+Criteria: [criteria-heuristic.md](criteria-heuristic.md). Two passes: a heuristic sweep (Nielsen's ten heuristics and the ISO 9241-110 categories, in your own words), then a cognitive walkthrough of each key task. Add persona passes when the context card shows high stakes or several distinct user groups. Triage structural accessibility inside both passes. Add register entries for conflicts, states and consequences the passes surface. Merge the passes. Rate each finding's severity from frequency, impact, and persistence, with a written rationale. When the AI module is on, score its criteria here ([ai-module.md](ai-module.md)).
 
 ## 7. Laws and guidelines
 Criteria: [criteria-laws.md](criteria-laws.md). Apply the L criteria. Cite laws as explanations inside observable findings.
@@ -32,7 +34,7 @@ Criteria: [criteria-laws.md](criteria-laws.md). Apply the L criteria. Cite laws 
 Criteria: [criteria-measurable.md](criteria-measurable.md). Apply the M criteria: contrast, target size, typography, reflow, and the rest. Mark a result provisional for any screen or flow where stage 6 found a severity 3-4 structural problem, and say what would trigger a re-check.
 
 ## 9. Follow-up
-Ask about remaining capped criteria, pass disagreements of two or more severity levels, and provisional items. Ask where any existing outcome metrics came from before using them (outcome-evidence section of [interview-bank.md](interview-bank.md)). Re-score what the answers affect, then read back the top findings.
+Ask about remaining capped criteria, pass disagreements of two or more severity levels, and provisional items. Ask where any existing outcome metrics came from before using them (outcome-evidence section of [interview-bank.md](interview-bank.md)). Close the register: each entry holds, became a finding, stands as a pushback, is unresolved, or was dropped because the answer removed the stake. Re-score what the answers affect, then read back the top findings.
 
 ## 10. Report
 Follow [report-template.md](report-template.md) and [scoring.md](scoring.md). Show the index with its confidence range and the "uncalibrated" label.

@@ -8,7 +8,7 @@ description: >
 
 # Revue
 
-Expert UX review: read the design, interview the user about what files omit, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. The index is **uncalibrated**: label it so, and lead the report with findings.
+Principal-designer UX review: read the design, interview the user about what files omit, challenge its goals, framing and decisions, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. The index is **uncalibrated**: label it so, and lead the report with findings.
 
 ## Stages
 
@@ -16,9 +16,9 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 1. **Intake.** Done when sources, brief yes/no, and AI module on/off are known.
 2. **Context.** Done when the context-of-use card is complete.
-3. **Inventory** (hypotheses as questions, no scores). Done when every screen and flow is inventoried and every criterion has an evidence class.
-4. **Clarify.** Done when every contradiction is answered or marked unresolved.
-5. **Read-back.** Done when the user confirms or corrects.
+3. **Inventory** (hypotheses as questions, no scores). Done when every screen and flow is inventoried, every criterion has an evidence class, and every group in [challenge.md](references/challenge.md) has a register entry or "none found".
+4. **Clarify.** Done when every contradiction and every challenge question asked is answered or marked unresolved.
+5. **Read-back.** Done when the user confirms or corrects, including each point where your read differs.
 6. **Heuristic evaluation** (scored). Done when every H criterion has a score or a "not assessable" reason, each finding citing evidence.
 7. **Laws and guidelines.** Done when every L criterion has a score or a reason.
 8. **Measurable checks.** Done when every M criterion has a score or a reason; mark results provisional where stage 6 found a severity 3-4 structural problem.
@@ -28,6 +28,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 ## Always
 
 - Score only observed or answered evidence. No evidence: "not assessable", unscored. Interview-dependent and unanswered: capped at 2.
+- Challenges stay unscored questions until evidence arrives ([challenge.md](references/challenge.md)).
 - Laws and maxims explain a finding; they are never the finding.
 - Cite by name, URL, and date, in your own words ([source-register.md](references/source-register.md)).
 
