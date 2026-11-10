@@ -21,7 +21,7 @@ Fill the sections in this order. Replace every `{placeholder}`. If a section's c
 
 | Index | Range | Coverage | Confidence | Caps triggered |
 |---|---|---|---|---|
-| {n, or "no headline number: coverage below 50%"} | {low}-{high} | {n}% | {high / provisional index / low} | {ID: cap, or none} |
+| {n, or "no headline number: coverage below 50%"} | {low}-{high} | {n}% | {index and range / provisional index / no headline number} | {ID: cap, or none} |
 
 Weights: {TF 0.xx, CF 0.xx, …}. Context multipliers: {confirmed context, or none}.
 

@@ -54,19 +54,19 @@ Vendor, standards and academic sources: paraphrase, no quotes. NN/g: credit and 
 
 ## 5. Interview questions
 
-IDs match interview-bank.md. Ask only for criteria in scope. Neutral, open wording; batch by criterion. Questions marked ‡ lift the criteria shown but are not in the Lift column above; confirm the mapping against interview-bank.md.
+These questions are defined here, not in interview-bank.md. Ask only for criteria in scope. Neutral, open wording; batch by criterion.
 
 | ID | Question | Ask when | Lifts |
 |---|---|---|---|
 | C-AI01 | What user problem does the AI solve, with what evidence? What happens when AI is off or unavailable? | Always (gate on) | AI01 |
 | C-AI04 | When does the system ask clarifying questions rather than guess? | Open-ended input on a task with real stakes | AI04 |
-| Q-AI1 ‡ | What is the observed error rate on real tasks, how many inputs and repeated runs, how measured? | AI06-08 in scope | AI06, AI07, AI08 |
+| Q-AI1 | What is the observed error rate on real tasks, how many inputs and repeated runs, how measured? | AI06-08 in scope | AI06, AI07, AI08 |
 | Q-AI2 | What are the three worst failures seen, and what did the user see? | AI08 in scope | AI08 |
 | Q-AI3 | Is model confidence calibrated? How is any High/Medium/Low label derived? | Design shows any confidence signal | AI06 |
 | Q-AI4 | How often are citations wrong, missing or fabricated? Is support for the claim checked? | Design shows citations | AI07 |
 | Q-AI5 | What does the UI do on refusal, timeout, empty or off-topic output? | States not drawn | AI08 |
 | Q-AI6 | Has sycophancy been tested (a correct answer dropped under pushback)? | Conversational output, factual or advisory | AI03 |
-| Q-AI7 ‡ | Which model and version, and what changes on upgrade? Are users told? | Always when on | AI06, AI07, AI08 |
+| Q-AI7 | Which model and version, and what changes on upgrade? Are users told? | Always when on | AI06, AI07, AI08 |
 | Q-AI8 | Time to first output and total time, median and slow tail? | Agentic, or any visible wait | AI10 |
 | Q-AI9 | Is any delay added on purpose? Is that disclosed? | Pacing or typing animation seen | AI10 |
 | Q-AI10 | Longest task? What happens if the user leaves or the session expires? | Agentic | AI10 |
@@ -83,10 +83,10 @@ IDs match interview-bank.md. Ask only for criteria in scope. Neutral, open wordi
 | Q-AI21 | When does the system escalate to a human, with what context? | Escalation drawn or claimed | AI08 |
 | Q-AI22 | Who reviews outputs before they reach third parties, and how often do they override? | Output leaves the product | AI07 |
 | Q-AI23 | What happens to feedback, how fast, and has it changed outputs? | Feedback control shown | AI05 |
-| Q-AI24 ‡ | How is unfavorable feedback on safety-relevant output handled? | Stakes are high | AI05 |
+| Q-AI24 | How is unfavorable feedback on safety-relevant output handled? | Stakes are high | AI05 |
 | Q-AI25 | Have disclaimers, uncertainty labels or friction steps been tested for effect on behavior, including backfire? | AI06 or AI07 anchor 4 | AI06, AI07 |
 | Q-AI26 | What did users believe the system could do before and after use? | AI03 | AI03 |
-| Q-AI27 ‡ | Evaluated across user groups (non-native speakers, assistive-tech users, domain novices)? | Stakes are high | AI03, AI06, AI07 |
+| Q-AI27 | Evaluated across user groups (non-native speakers, assistive-tech users, domain novices)? | Stakes are high | AI03, AI06, AI07 |
 | Q-AI28 | EU users? Provider or deployer under the AI Act? | Markets unknown or include the EU | AI02 |
 | Q-AI29 | Is generated audio, image, video or text marked machine-readably? When was the system first placed on the market (before or after 2 Aug 2026)? | EU exposure and generated media or text | AI02 |
 | Q-AI30 | Is generated content published to inform the public, and is there human editorial review? | Public-facing generated text | AI02 |
@@ -115,7 +115,7 @@ As of 2026-11-09. Treat these as provisional and say so in the report.
 | NNg-Paradigm | NN/g, AI: First New UI Paradigm in 60 Years. https://www.nngroup.com/articles/ai-paradigm/ | 18 Jun 2023; cite the paradigm claim only, not its population estimate | Superseding articles |
 | NNg-Halluc | NN/g, AI Hallucinations: What Designers Need to Know. https://www.nngroup.com/articles/ai-hallucinations/ | 7 Feb 2025; VERIFIED-PAGE | Revisions |
 | NNg-Explain | NN/g, Explainable AI in Chat Interfaces. https://www.nngroup.com/articles/explainable-ai/ ; also Chatbots Discourage Error Checking (16 May 2025), https://www.nngroup.com/articles/ai-chatbots-discourage-error-checking/ | 12 Dec 2025; VERIFIED-PAGE | Revisions |
-| NNg-RT | NN/g, Response Times: The 3 Important Limits. https://www.nngroup.com/articles/response-times-3-important-limits/ | Date not recorded; classic limits, pre-LLM | None expected |
+| NNg-RT | NN/g, Response Times: The 3 Important Limits. https://www.nngroup.com/articles/response-times-3-important-limits/ | Published 1993, modified 2024-01-31 (page metadata, checked 2026-11-10); classic limits, pre-LLM | None expected |
 | NNg-other | NN/g Sycophancy (12 Jan 2024); eval of AI output (14 Aug 2026); PACED disclosure (25 Sep 2026); 10 chatbot guidelines (24 Apr 2026, SEARCH-ONLY snippet) | VERIFIED-PAGE except the chatbot item | Read the chatbot page before citing. The autonomy-spectrum attribution to NN/g is UNVERIFIED: do not cite |
 | Kim24 | Kim et al., "I'm Not Sure, But...", FAccT 2024. arXiv 2405.00623 | VERIFIED-PAGE (abstract) | Effect holds outside the medical-question setting only if tested |
 | Bucinca21 | Buçinca, Malaya, Gajos, To Trust or to Think, CSCW 2021. arXiv 2102.09692 | VERIFIED-PAGE (abstract) | None |

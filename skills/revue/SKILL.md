@@ -22,7 +22,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 6. **Heuristic evaluation** (scored). Done when every H criterion has a score or a "not assessable" reason, each finding citing evidence.
 7. **Laws and guidelines.** Done when every L criterion has a score or a reason.
 8. **Measurable checks.** Done when every M criterion has a score or a reason; mark results provisional where stage 6 found a severity 3-4 structural problem.
-9. **Follow-up.** Done when no criterion is capped for lack of a question the user could answer.
+9. **Follow-up.** Done when no criterion is capped for lack of a question the user could answer and has not yet been asked (a "don't know" answer ends the question).
 10. **Report** ([report-template.md](references/report-template.md)). Done when every template section is filled.
 
 ## Always

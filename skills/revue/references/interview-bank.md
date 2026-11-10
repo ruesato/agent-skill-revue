@@ -1,12 +1,13 @@
 # Interview bank
 
-Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defined in [rubric.md](rubric.md).
+Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defined in the three criteria files and indexed in [rubric.md](rubric.md).
 
 ## A. How to run interviews
 
 - **Read first, ask second.** Ask only what the brief, design, comments and annotations cannot answer. If a source already states it, quote it and ask for confirmation.
 - **Batch by flow**, 3-5 questions per batch (design choice, no source), so the user answers in context. No long forms.
 - **Carry the hypothesis.** Each question names what you saw and why it might matter: "I see X. That would be a problem if Y. Is Y true?"
+- **One ask per question.** A question holds one ask. Probes listed with it are asked only when the answer leaves the point open; they do not count toward the cap of 7 or the batch size.
 - **Neutral and open.** Ask what happens, not whether it is good. No leading phrasing ("don't you think", "wouldn't it be better"), no hinting at the expected answer, no scale or option list up front, no request for a rating of the design.
 - **"I don't know" is an answer.** Record it, do not press, do not fill the gap yourself. The criterion stays capped or not assessable.
 - **Record every answer** in this form:
@@ -28,11 +29,11 @@ Use when no brief exists. At most 7 questions, asked in one or two batches. Skip
 
 | ID | Exact wording | Informs |
 |---|---|---|
-| G1 | "Who uses this product? Tell me about their role, how expert they are, how often they use it, and anything about their abilities, language or situation that matters." | H01, H05, H10, L04; frequency ratings in every finding |
+| G1 | "Who uses this product?" Probes: "How often do they use it, and how expert are they?" "What about their abilities, language or situation matters?" | H01, H05, H10, L04; frequency ratings in every finding |
 | G2 | "What is this product for? What are the three most important things people do with it, and what does success look like for each (completed, how fast, how many mistakes are tolerable)?" | H01, H02, L04; which criteria get importance 3 |
-| G3 | "Which platforms and devices is it for, and what scale are these frames at (1x, 2x, 3x)? Where and in what conditions do people use it (outdoors, interrupted, one hand, shared screen)?" | H12, M03, M04, M05; context multipliers. Ask scale only when the source does not show it |
+| G3 | "Which platforms and devices is it for?" Probes: "Where and in what conditions do people use it?" "What scale are these frames at?" (only when the source does not show it) | H12, M03, M04, M05; context multipliers. Ask scale only when the source does not show it |
 | G4 | "What stage is this design at, and what has been decided versus still open?" | Which findings are actionable; scope |
-| G5 | "Does any part of the product generate content, recommend, act for the user or classify people using a model? Which markets or rules apply (for example EU users, a US public body, UK government)?" | AI module on/off; H13, AI02; accessibility bar |
+| G5 | "Does any part of the product generate content, recommend, act for the user or classify people using a model?" Probe: "Which markets or rules apply?" | AI module on/off; H13, AI02; accessibility bar |
 | G6 | "What do you want this review to focus on, and what would stop a launch?" | Scope; what counts as severity 4 |
 | G7 | "If someone gets something wrong or misreads this, what happens to them and to you?" | Risk level; persona-pass decision; context multipliers |
 
@@ -78,7 +79,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 | C-H09 | "What does 'done' look like to the user in each flow? Which moments do users remember as the worst?" | H09 | A flow ends with no completion state, or the brief names none |
 | C-H10 | "Are users interrupted mid-task? Must they carry information between screens or devices?" | H10 | A task needs data from an earlier or other screen |
 | C-H11 | "What onboarding, documentation and support exist outside these screens? What do users already believe about how this works?" | H11 | No help or guiding empty states drawn, or the audience is new to the product |
-| C-H12 | "Has this been used with VoiceOver, TalkBack or NVDA? How does someone finish each flow without a mouse, and in what tab order? Do icon-only buttons have accessible names? Can people paste passwords and use a password manager? Is there a CAPTCHA, and what is the alternative? Which WCAG level is the target?" | H12 | Custom controls, drag or gesture input, login or CAPTCHA, icon-only buttons |
+| C-H12 | "How does someone finish each flow without a mouse, and in what order do they move through it?" Probes: "Has it been used with a screen reader or other assistive technology?" "Do icon-only buttons have accessible names?" "What happens with paste, password managers and any CAPTCHA?" "Which WCAG level is the target?" | H12 | Custom controls, drag or gesture input, login or CAPTCHA, icon-only buttons |
 | C-H13 | "Where a timer or limited-availability message appears, what drives it? Walk me through how someone cancels, and how someone signs up." | H13 | Timers, scarcity, upsells, subscriptions, consent or cancellation flows |
 | C-L01 | "How familiar are users with these options? Which options do people pick most (usage data)?" | L01 | A decision point offers 8 or more peer options |
 | C-L02 | "Which action is primary in this view?" | L02 | Two or more actions have equal emphasis |
@@ -90,7 +91,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 | C-M02 | "Are focus states designed? Do sticky headers, footers or cookie banners overlay content?" | M02 | Interactive components have no focus variant |
 | C-M03 | "What are the real hit areas of icon buttons and inline links? Which devices are in scope, and is use one-handed or two-handed?" | M03 | Small icons or links, or hit areas not drawn |
 | C-M04 | "Do you use platform text styles and dynamic type? What happens at 200% text size?" | M04 | Fixed type sizes, or no large-type frame |
-| C-M05 | "What happens at 200% text and 400% zoom? Are there fixed-height text containers? Are there designs for compact, medium and expanded widths?" | M05 | One frame size, or fixed-height containers |
+| C-M05 | "What happens to the layout at 200% text size and at 400% zoom?" Probes: "Do any text containers have a fixed height?" "Are there designs for compact, medium and expanded widths?" | M05 | One frame size, or fixed-height containers |
 | C-M06 | "What are the field Core Web Vitals at the 75th percentile for mobile and desktop? Is real-user monitoring in place? Are there latency budgets?" | M06 | Heavy media, long lists, or the brief names speed; for native apps use C-H03 instead |
 | C-AI01 | "What user problem does the AI solve, and what evidence shows it? What happens when AI is off or unavailable?" | AI01 | AI module on and the brief gives no problem or fallback |
 | C-AI04 | "When does the system ask clarifying questions?" | AI04 | AI module on and the input is open-ended |

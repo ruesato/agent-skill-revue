@@ -38,8 +38,8 @@ Tags: Nielsen 1 Visibility of system status; ISO self-descriptiveness. **Look at
 | 4 | Every async action has a state matching its duration class; error and empty states exist; multi-step flows show step x of y. |
 | 3 | Most states present; long operations lack cancel. |
 | 2 | Spinners only, with no determinate progress for long operations, or progress shown with the total unknown. |
-| 1 | Loading states missing for operations known to be slow. |
-| 0 | No feedback states, or no progress shown in a flow of 4+ steps. |
+| 1 | Loading states missing for operations known to be slow, or no progress shown in a flow of 4+ steps. |
+| 0 | No feedback states on a key task, so users cannot tell whether an action worked. |
 
 Evidence: Fig O when states are drawn; missing states are X, not a pass · Shot O~ · Doc I. Lift: C-H03. Sources: [NNG-H], [NNG-RT].
 
@@ -51,8 +51,8 @@ Tags: Nielsen 2 Match between system and the real world; significance of codes [
 | 4 | Labels specific, mutually distinct and in task vocabulary; buttons name the action; copy plain. |
 | 3 | One or two vague labels. |
 | 2 | Several overlapping or catch-all labels ("More", "Misc"), or plain and dense copy mixed. |
-| 1 | Key tasks require guessing which label leads where. |
-| 0 | Labels are jargon or brand names that give no cue. |
+| 1 | Key tasks require guessing which label leads where, or labels are jargon or brand names that give no cue. |
+| 0 | Labels leave a key task impossible to find or finish without outside help. |
 
 A static review flags findability risk only; tree tests or first-click data confirm it. A readability formula (e.g. Flesch Reading Ease 60+) is a rough proxy for running text only, meaningless under about 100 words. Evidence: Fig O · Shot O · Doc O (copy deck). Lift: C-H04. Sources: [NNG-H], [PC], [COGA].
 

@@ -17,7 +17,7 @@ M01-M06. Score each 0-4, or mark it not assessable with a reason. **Mark a resul
 | 1 | Systematic failure from a brand choice (e.g. light gray body copy). |
 | 0 | Most text fails. |
 
-Contrast you cannot determine is X, not 0. Score the WCAG 2 ratio; treat APCA as informational. For clear glass over bright content Apple suggests a dark dimming layer (about 35% opacity) [APPLE]; check Reduce Transparency and Increase Contrast variants. Evidence: Fig O · Shot O~ (sampled) · Doc X. Lift: C-M01. Sources: [WCAG], [APPLE], [NNG-LG].
+Contrast you cannot determine is X, not 0. Score the WCAG 2 ratio; treat APCA as informational. For clear glass over bright content Apple suggests a dark dimming layer (about 35% opacity; figure not re-verified) [APPLE]; check Reduce Transparency and Increase Contrast variants. Evidence: Fig O · Shot O~ (sampled) · Doc X. Lift: C-M01. Sources: [WCAG], [APPLE], [NNG-LG].
 
 ### M02 Non-text contrast, state and focus indication · AX
 **Look at:** control boundaries, icons, selected and error states, and the focus indicator against adjacent colors; a designed focus state for each interactive type; sticky headers, footers and banners over focused items. **Thresholds:** 3:1 (1.4.11, AA); focus visible (2.4.7, AA); focus not entirely hidden by author content (2.4.11, AA). 2.4.13 Focus Appearance is AAA: aspirational, not the pass bar.
@@ -33,7 +33,7 @@ Contrast you cannot determine is X, not 0. Score the WCAG 2 ratio; treat APCA as
 Evidence: Fig O if states are drawn, else X · Shot O~ · Doc X. Lift: C-M02. Sources: [WCAG].
 
 ### M03 Target size and pointing efficiency · AX/TF
-**Look at:** each target's smaller dimension at 1x and its gap to neighbors; the size and nearness of primary and frequent actions; separation of destructive actions. **Values:** floor 24×24 CSS px, or an undersized target whose 24 px circle meets no other target or circle (2.5.8, AA; exceptions: inline, equivalent control, user-agent, essential). Platform default: web 44 CSS px (2.5.5, AAA); iOS 44×44 pt default, 28 pt stated minimum [APPLE]; Android 48×48 dp (reported for Material; re-check before relying on it).
+**Look at:** each target's smaller dimension at 1x and its gap to neighbors; the size and nearness of primary and frequent actions; separation of destructive actions. **Values:** floor 24×24 CSS px, or an undersized target whose 24 px circle meets no other target or circle (2.5.8, AA; exceptions: inline, equivalent control, user-agent, essential). Platform default: web 44 CSS px (2.5.5, AAA); iOS 44×44 pt default, 28 pt stated minimum (one Apple page conflicts with it; treat 28 pt as unverified) [APPLE]; Android 48×48 dp (reported for Material; re-check before relying on it).
 
 | Score | Anchor |
 |---|---|
@@ -43,7 +43,7 @@ Evidence: Fig O if states are drawn, else X · Shot O~ · Doc X. Lift: C-M02. So
 | 1 | Clusters under 24 px without spacing, or undersized primary-path targets. |
 | 0 | Pervasive tiny targets, or a destructive action beside a common one with no safeguard. |
 
-Fitts's law explains why size and distance matter; compare relative difficulty only (Shannon form), never seconds [MACK]. Plain Fitts underpredicts the difficulty of small finger targets. NN/g's physical guide (about 1 cm) needs device size. Evidence: Fig O (needs frame scale; hit areas often not drawn) · Shot O~ (scale unknown) · Doc X. Lift: G3, C-M03. Sources: [WCAG], [APPLE], [MACK].
+Fitts's law explains why size and distance matter; compare relative difficulty only (Shannon form), never seconds [MACK]. Plain Fitts underpredicts the difficulty of small finger targets. NN/g's physical guide (about 1 cm) needs device size. Evidence: Fig O (frame scale is readable from the frame size; hit areas often not drawn) · Shot O~ (scale unknown) · Doc X. Lift: G3, C-M03. Sources: [WCAG], [APPLE], [MACK].
 
 ### M04 Typography and readability · AX/CF
 **Look at:** body size, line height, characters per line and alignment of each text style; frames at large text sizes. **Values:** USWDS: body at least 16 px, line height at least 1.5 for longer text, most lines 45-90 characters, 66 for long text [USWDS]. WCAG 1.4.8 (AAA): at most 80 characters, not justified. iOS: 17 pt default, 11 pt minimum; let people enlarge text to at least 200% [APPLE].
@@ -53,8 +53,8 @@ Fitts's law explains why size and distance matter; compare relative difficulty o
 | 4 | Body at least 16 px (web) or the platform default; line height at least 1.5; measure 45-80 characters, about 66 ideal; not justified; large-type frames show no critical truncation. |
 | 3 | One value outside the range. |
 | 2 | Lines of 80+ characters, tight leading, or no large-type adaptation. |
-| 1 | Body under 14 px (inference) or under the platform minimum. |
-| 0 | Long text that is small, justified and fixed-size. |
+| 1 | Body under 14 px (inference) or under the platform minimum, or long text that is small, justified and fixed-size. |
+| 0 | Text the primary task needs cannot be read at any supported setting. |
 
 The 45-80 range caps USWDS's range at the WCAG 1.4.8 limit (design choice). Evidence: Fig O (text styles) · Shot O~ · Doc X. Lift: C-M04. Sources: [USWDS], [WCAG], [APPLE].
 
@@ -78,11 +78,11 @@ Evidence: Fig O~ (constraints, multiple frames) · Shot O~ · Doc I. Above 2 nee
 |---|---|
 | 4 | Field data "good" on all three; space reserved for media; skeleton and feedback states. |
 | 3 | No metric "poor", at most one "needs improvement"; media space reserved. |
-| 2 | No data; plausible LCP or CLS risks flagged. |
+| 2 | Two or more metrics "needs improvement", none "poor". |
 | 1 | One metric known "poor". |
 | 0 | Several metrics "poor", or "poor" on the primary task's page. |
 
-For native apps, use Nielsen's 0.1 / 1 / 10 s limits through the interview (design choice) [NNG-RT]. Evidence: Fig I · Shot I · Doc Ud (if metrics are reported). Above 2 needs U data. Lift: C-M06. Sources: [CWV], [NNG-RT].
+For native apps, use Nielsen's 0.1 / 1 / 10 s limits through the interview (design choice) [NNG-RT]. Evidence: Fig X · Shot X · Doc Ud (if metrics are reported). Without field data the criterion is not assessable (excluded); list design smells as hypotheses for C-M06 and score only after it. Lift: C-M06. Sources: [CWV], [NNG-RT].
 
 ## Sources
 

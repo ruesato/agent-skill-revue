@@ -64,8 +64,8 @@ Report operator counts and relative differences between variants, never seconds 
 | 4 | Core features shown by default, advanced behind a labeled affordance; at most two disclosure levels; at most one flyout level, tall rows, tolerant path; current location visible; no dead ends. |
 | 3 | Good split, one extra level. |
 | 2 | Advanced mixed with core on the first screen, or two flyout levels with narrow rows. |
-| 1 | A required step hidden behind disclosure. |
-| 0 | Three or more levels, critical information hidden, or hover paths under 24 px that need precision. |
+| 1 | A required step hidden behind disclosure, three or more levels, or hover paths under 24 px that need precision. |
+| 0 | Critical information or a key task cannot be reached through the navigation. |
 
 The two-level limit is an NN/g guideline based on observation [NNG-PD]. The steering law applies only to nested menus, sliders and narrow tracks; otherwise that part is N/A [NNG-SL]. The 24 px path cut-off borrows the WCAG target floor (inference). Evidence: Fig O~ (hover-intent behavior X) · Shot O~ · Doc I. Lift: C-L05. Sources: [NNG-PD], [NNG-SL], [LC98].
 
@@ -90,10 +90,10 @@ N/A without forms. **Look at:** column layout; label position and persistence; p
 | 4 | Single column; visible labels above fields; no placeholder as label; optional fields few and marked; requirements stated up front; every field justified by a stated need; for commerce, total cost shown before payment. |
 | 3 | One lapse. |
 | 2 | Two or three lapses, or fields the task doesn't need. |
-| 1 | Unneeded fields plus inline-only or vanishing labels, and no specific error text. |
-| 0 | Placeholder-only labels, color-only errors and unneeded fields together. |
+| 1 | Unneeded fields plus inline-only or vanishing labels and no specific error text, or placeholder-only labels with color-only errors and unneeded fields together. |
+| 0 | The form cannot be completed or submitted with the information the user has (for example, errors the user cannot perceive block submission). |
 
-No field-count threshold (no citable source). Guideline-compliant forms were submitted error-free on the first try 78% of the time versus 42% (Seckler et al., CHI 2014, as reported by NN/g) [NNG-F]. Total cost before payment is our own conclusion, consistent with H13. Evidence: Fig O · Shot O · Doc I. Lift: C-L07. Sources: [NNG-F], [GOVUK].
+No field-count threshold (no citable source). Guideline-compliant forms were submitted error-free on the first try 78% of the time versus 42% (Seckler et al., CHI 2014, one-try submissions; as reported on the NN/g page, not checked against the paper) [NNG-F]. Total cost before payment is our own conclusion, consistent with H13. Evidence: Fig O · Shot O · Doc I. Lift: C-L07. Sources: [NNG-F], [GOVUK].
 
 ## Sources
 
@@ -109,7 +109,7 @@ No field-count threshold (no citable source). Guideline-compliant forms were sub
 | KLM | Card, Moran, Newell, "The keystroke-level model for user performance time with interactive systems", Communications of the ACM 23(7), 1980, https://doi.org/10.1145/358886.358895. |
 | NNG-PD | Jakob Nielsen, "Progressive Disclosure", NN/g, https://www.nngroup.com/articles/progressive-disclosure/, 2006-12-03. |
 | NNG-SL | Page Laubheimer, "Accot-Zhai Steering Law: Implications for UI Design", NN/g, https://www.nngroup.com/articles/steering-law/, 2019, last reviewed 2024-08-07. |
-| NNG-FP | "F-Shaped Pattern of Reading on the Web", NN/g, https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/, 2017, last reviewed 2026-08-19. |
+| NNG-FP | "F-Shaped Pattern of Reading: Misunderstood, But Still Relevant", NN/g, https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/, published 2017-11-12, modified 2026-08-19 (page metadata, checked 2026-11-10). |
 | BRYS | Brysbaert, adult silent reading rate meta-analysis, Journal of Memory and Language 109, article 104047, 2019, https://doi.org/10.1016/j.jml.2019.104047. |
-| NNG-F | "Web Form Design Guidelines", NN/g, https://www.nngroup.com/articles/web-form-design/, 2016-05-01. |
+| NNG-F | "Website Forms Usability: Top 10 Recommendations", NN/g, https://www.nngroup.com/articles/web-form-design/, published 2016-05-01, modified 2024-10-24 (page metadata and the 78% / 42% figures checked 2026-11-10). |
 | GOVUK | GOV.UK Design System, Text input, https://design-system.service.gov.uk/components/text-input/, checked 2026-11-06. Open Government Licence v3.0. |

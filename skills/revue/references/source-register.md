@@ -22,7 +22,7 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | Item | Status |
 |---|---|
 | EU AI Act Art. 50 | Applies from 2 Aug 2026. Digital Omnibus (EU) 2026/1744 moves the Art. 50(2) transition end to 2 Dec 2026; confirm 50(1), (4), (5) unchanged |
-| ISO/IEC 40500:2025 (= WCAG 2.2); Fluent 2 | https://www.w3.org/WAI/news/2025-10-21/wcag22-iso ; https://fluent2.microsoft.design/accessibility | 40500 As-is (class A). Fluent: Caveat, possibly stale | A / C |
+| ISO/IEC 40500:2025 (= WCAG 2.2); Fluent 2 | 40500: as-is, class A (https://www.w3.org/WAI/news/2025-10-21/wcag22-iso). Fluent: caveat, possibly stale, class C (https://fluent2.microsoft.design/accessibility) |
 | EN 301 549 V4.1.1 | Published 2 Sep 2026 (WCAG 2.2 A/AA). Not binding until cited in the Official Journal; 16 Dec 2026 is a national authority's expectation (UNVERIFIED beyond that). V3.2.1 stays the cited version meanwhile |
 | EU Digital Fairness Act | Sources conflict on whether a proposal exists. Do not cite |
 | MCP specification | 2025-06-18 read; a newer version may supersede it |
@@ -75,8 +75,9 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | EN 301 549 V4.1.1 | https://nda.ie/news/en301549-published | Caveat: see time-sensitive items | C |
 | Section 508; UK government WCAG 2.2 AA | https://www.section508.gov/manage/laws-and-policies/ ; https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag | As-is | A |
 | Apple Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines/ | Caveat: iOS 44 pt default and 28 pt stated minimum, yet another page says at least 44; contrast bold row ambiguous | C |
+| Apple WWDC25 session 238 and WWDC23 session 10032 (Assistive Access advice on hard-to-reverse actions) | https://developer.apple.com/videos/play/wwdc2025/238/ ; https://developer.apple.com/videos/play/wwdc2023/10032/ | Caveat: pages return 200 (checked 2026-11-10); session text known only from search snippets until the re-review reads it | C |
 | Android window size classes; Material Design 3 | https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes | Size classes As-is. 48 dp target: Caveat (secondary). Material grid and type scale: No (UNVERIFIED) | C |
-| NN/g: Liquid Glass; scrolling and attention; form guidelines (Seckler et al. 2014); touch targets (2019) | https://www.nngroup.com/articles/liquid-glass/ ; https://www.nngroup.com/articles/scrolling-and-attention/ | As-is; third-party contrast figures UNVERIFIED. Form and touch-target article URLs still to add | B |
+| NN/g: Liquid Glass; scrolling and attention; form guidelines (Seckler et al. 2014); touch targets (2019) | https://www.nngroup.com/articles/liquid-glass/ ; https://www.nngroup.com/articles/scrolling-and-attention/ | As-is; third-party contrast figures UNVERIFIED. Form article: https://www.nngroup.com/articles/web-form-design/ ; touch-target article URL still to add | B |
 | GOV.UK Design System text input and error pattern | https://design-system.service.gov.uk/components/text-input/ | As-is | A |
 | USWDS typography and targets | https://designsystem.digital.gov/components/typography/ | Typography As-is. Targets: Caveat (24 and 44 px both used) | A |
 | Core Web Vitals | https://web.dev/articles/vitals | As-is (2.5 s, 200 ms, 0.1) | C |

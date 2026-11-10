@@ -58,7 +58,7 @@ Use when a criterion's own anchors don't settle the case.
 | 1 | A major problem on a core path | severity 3 |
 | 0 | A catastrophe: blocks a task or causes serious harm | severity 4 |
 
-Severity levels follow Jakob Nielsen's 0-4 severity ratings (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994). Mapping them to scores is a design choice and uncalibrated.
+Severity levels follow Jakob Nielsen's 0-4 severity ratings (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994). Mapping them to scores is a design choice and uncalibrated. An anchor of 0 describes a blocker or serious harm (severity 4). Anchors for lesser problems stop at 1.
 
 ## Laws and maxims
 

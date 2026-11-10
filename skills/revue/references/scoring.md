@@ -76,7 +76,7 @@ All values in this section are design choices, uncalibrated, except the equal we
 |---|---|---|---|---|---|
 | Points (convex: major problems cost more) | 100 | 85 | 60 | 25 | 0 |
 
-- **Importance weight** per criterion: 3 on a primary task the user named, 1 on peripheral surfaces, otherwise 2.
+- **Importance weight** per criterion: 3 on a primary task the user named, 1 on peripheral surfaces, otherwise 2. A criterion that spans several screens or flows takes the highest weight among those where it has a finding or a score.
 - **Dimension score:** the importance-weighted mean of points over the dimension's scored criteria. A criterion tagged with two dimensions counts in both. A dimension under 50% coverage is shown but left out of the index.
 - **Dimension weights:** equal (1/8) by default, because no source supports other weights. Renormalize over the dimensions in the index.
 - **Context multipliers:** apply only when the user confirmed the context in the interview or read-back. A doc or the design alone is not enough. Safety, finance or health: CE ×1.5. Public sector or regulated: AX ×1.5. Consumer onboarding: LD ×1.5. Data-dense expert tool: TF and CL ×1.5. Renormalize to 1 and print the final weights.
