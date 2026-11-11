@@ -8,7 +8,7 @@ description: >
 
 # Revue
 
-Principal-designer UX review: read the design, interview the user about what files omit, challenge its goals, framing and decisions, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. The index is **uncalibrated**: label it so, and lead the report with findings.
+Principal-designer UX review: read the design, interview the user about what files omit, challenge its goals, framing and decisions, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. Label the index **uncalibrated**; lead the report with findings.
 
 ## Stages
 
@@ -17,12 +17,12 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 1. **Intake.** Done when sources, brief yes/no, and AI module on/off are known.
 2. **Context.** Done when the context-of-use card is complete.
 3. **Inventory** (hypotheses as questions, no scores). Done when every screen and flow is inventoried, every criterion has an evidence class, and every group in [challenge.md](references/challenge.md) has a register entry or "none found".
-4. **Clarify.** Done when every contradiction and every challenge question asked is answered or marked unresolved.
+4. **Clarify.** Done when every contradiction and challenge question asked is answered or marked unresolved, none parked.
 5. **Read-back.** Done when the user confirms or corrects, including each point where your read differs.
 6. **Heuristic evaluation** (scored). Done when every H criterion has a score or a "not assessable" reason, each finding citing evidence.
 7. **Laws and guidelines.** Done when every L criterion has a score or a reason.
 8. **Measurable checks.** Done when every M criterion has a score or a reason; mark results provisional where stage 6 found a severity 3-4 structural problem.
-9. **Follow-up.** Done when no criterion is capped for lack of a question the user could answer and has not yet been asked (a "don't know" answer ends the question).
+9. **Follow-up.** Done when no criterion is capped for a question the user could answer and was never asked (a "don't know" ends the question; "answer later" does not).
 10. **Report** ([report-template.md](references/report-template.md)). Done when every template section is filled.
 
 ## Always

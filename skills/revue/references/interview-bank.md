@@ -5,9 +5,12 @@ Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defi
 ## A. How to run interviews
 
 - **Read first, ask second.** Ask only what the brief, design, comments and annotations cannot answer. If a source already states it, quote it and ask for confirmation.
-- **Batch by flow**, 3-5 questions per batch (design choice, no source), so the user answers in context. No long forms.
+- **One question per turn** (design choice, no source). Ask one adaptive question, wait for the reply, then ask the next. Two exceptions: the stage 2 intake, a few fixed questions sent in one message; and the stage 5 and 9 read-backs, one message each.
+- **The queue.** Candidate questions wait in one ranked queue (section E). Any stage may add to it; each turn asks the top one. A question the sources already answer never enters it. Tell the user once, when the first question is asked, that they can answer later.
+- **Answers.** An answer ends the question, and so does "I don't know". "Answer later" does not: park the question, say you will come back to it, and move on. One reply may answer several queued questions; map each answer to its question and do not re-ask it. Put no options or example answers in a question. If the user asks for suggestions, give examples and say they are examples, not a recommended pick.
+- **Parked questions.** Keep a list. Re-ask each once, before stage 9 is done and before the report. A question still parked at report time is unresolved, and the criteria it would lift stay capped at 2.
 - **Carry the hypothesis.** Each question names what you saw and why it might matter: "I see X. That would be a problem if Y. Is Y true?"
-- **One ask per question.** A question holds one ask. Probes listed with it are asked only when the answer leaves the point open; they do not count toward the cap of 7 or the batch size.
+- **One ask per question.** A question holds one ask. Probes listed with it are asked only when the answer leaves the point open; they do not count toward the cap of 7.
 - **Neutral and open.** Ask what happens, not whether it is good. No leading phrasing ("don't you think", "wouldn't it be better"), no hinting at the expected answer, no scale or option list up front, no request for a rating of the design.
 - **Stated concern, open question.** Say what you saw and why it might matter, then ask openly. Neutral wording means the answer is not hinted at; it does not mean hiding your view.
 - **"I don't know" is an answer.** Record it, do not press, do not fill the gap yourself. The criterion stays capped or not assessable. For a challenge question, record "not known" in the register as an open question for the report.
@@ -26,7 +29,7 @@ Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defi
 
 ## B. Goals and context interview
 
-Use when no brief exists. At most 7 questions, asked in one or two batches. Skip any question the sources already answer.
+Use when no brief exists. At most 7 questions, sent together as one short intake. Skip any question the sources already answer.
 
 | ID | Exact wording | Informs |
 |---|---|---|
@@ -61,7 +64,7 @@ Fill the card from the brief first, marking fields "intent in doc". Then ask at 
 | CF1 | "I read the brief as: [the fields it states]. It does not state [the fields it leaves out]; I'll ask about those after reading the design. What in that is still true, and what has changed?" |
 | CF2 | "What should this review focus on, and does any of it involve AI behavior?" |
 
-A card field the brief leaves empty goes into the stage 4 batch, not into this step. Treat brief claims about design behavior as unconfirmed until the design shows them.
+A card field the brief leaves empty goes into the stage 4 queue, not into this step. Treat brief claims about design behavior as unconfirmed until the design shows them.
 
 ## D. Clarification bank
 
@@ -102,7 +105,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 Design choice, uncalibrated. This orders questions; it produces no score.
 
 1. **Contradictions first.** Any conflict between brief, design, comments and annotations, and every register entry under Conflicts, goes first, each as its own question. Unanswered contradictions stay marked unresolved.
-2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)), in batches of 3-5. They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" is such an answer. Design choice, uncalibrated.
+2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)). They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" and "answer later" are such answers. Design choice, uncalibrated.
 3. **Then importance times evidence gap**, tallied per candidate question:
    - Importance of each criterion the question lifts: 3 if it sits on a top task or the card shows high stakes; 2 default; 1 for peripheral screens.
    - Evidence gap: 2 if the criterion is not assessable, inferable only, or capped at 2 awaiting an answer; 1 if partly observable or only stated in a doc; 0 if observed.
@@ -118,7 +121,7 @@ Design choice, uncalibrated. This orders questions; it produces no score.
 | Provisional measurable result | "Will [screens S] change because of [finding F]? If so, I will mark their measurable results provisional until new frames exist." |
 | Outcome numbers offered | Section G |
 
-Order: capped criteria, unresolved register entries, disagreements, provisional items, outcome evidence. Then read back the top findings (section H).
+Order: parked questions, capped criteria, unresolved register entries, disagreements, provisional items, outcome evidence. Ask each one at a time. Then read back the top findings (section H).
 
 ## G. Outcome-evidence provenance
 
@@ -180,7 +183,7 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 
 ## I. Challenge questions
 
-Ask in stage 4 from the register ([challenge.md](challenge.md)), wording adapted to the screens. One ask each; probes only when the answer leaves the point open. Each names what you saw or the user's stated position, so none is a bare opinion request. Ask CH7 once, in the first batch.
+Ask in stage 4 from the register ([challenge.md](challenge.md)), wording adapted to the screens. One ask each; probes only when the answer leaves the point open. Each names what you saw or the user's stated position, so none is a bare opinion request. Ask CH7 once, among the first questions.
 
 | ID | Question | Group | Ask when |
 |---|---|---|---|
@@ -190,7 +193,7 @@ Ask in stage 4 from the register ([challenge.md](challenge.md)), wording adapted
 | CH4 | "Who uses or is affected by this product but isn't the person these screens were drawn for?" Probe: "What does [group] need here that the design doesn't give them?" | People | The card names one user group, or the design assumes one level of skill, access or role |
 | CH5 | "On [screen] you chose [X] over [alternative]. What drove that?" Probe: "What would make you revisit it?" | Decisions | A decision shapes a top task and no source gives its reason |
 | CH6 | "The design assumes [assumption]. What happens to someone for whom that isn't true?" Probe: "What tells you it holds for most people?" | Decisions | An implicit assumption carries a top task |
-| CH7 | "Imagine this launched and six months later it hasn't worked. What's your first guess at why?" | Consequences | Once per review, in the first stage 4 batch |
+| CH7 | "Imagine this launched and six months later it hasn't worked. What's your first guess at why?" | Consequences | Once per review, among the first questions asked in stage 4 |
 | CH8 | "You expect [problem] to be the main issue. What have you seen that points there?" Probe: "Which part are you most confident in, and what is that based on?" | Review focus | The user named expected problems or a focus |
 | CH9 | "The brief doesn't cover [topic]. Is that out of scope, or not decided yet?" | Framing, States | A register entry under Framing or States |
 | CH10 | "If this works as intended and use grows tenfold, what or who strains first?" | Consequences | The design depends on shared resources, moderation, people's attention or another team |
