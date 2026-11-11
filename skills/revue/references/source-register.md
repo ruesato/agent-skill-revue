@@ -54,6 +54,17 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | GOV.UK Service Standard, point 5, Make sure everyone can use the service | https://www.gov.uk/service-manual/service-standard/point-5-make-sure-everyone-can-use-the-service | updated 2022-05-30 | As-is. Used for: challenges about people the design excludes. Same OGL v3.0 notice | A |
 | UK Ministry of Defence (DCDC), Red Teaming Handbook, 3rd edition | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1027158/20210625-Red_Teaming_Handbook.pdf | 2021-06 | Caveat: Crown copyright, not OGL despite the gov.uk host. Paraphrase only (assumptions check; challenge that stays constructive). No verbatim text | C |
 
+## Interview pacing (used by interview-bank.md; analogies, none tests an LLM interviewer)
+
+| Source | URL | Date | Verdict | Class |
+|---|---|---|---|---|
+| GOV.UK Design System, Question pages | https://design-system.service.gov.uk/patterns/question-pages/ | no date shown; checked 2026-11-10 | As-is. Used for: one question per page by default, grouping when research supports it. OGL v3.0 notice | A |
+| Paul, GDS, One thing per page | https://designnotes.blog.gov.uk/2015/07/03/one-thing-per-page/ | 2015-07-03 | As-is. Qualitative evidence only. OGL v3.0 notice | A |
+| GOV.UK Design System, Complete multiple tasks | https://design-system.service.gov.uk/patterns/complete-multiple-tasks/ | no date shown; checked 2026-11-10 | As-is. Used for: return later, any order, status per task. OGL v3.0 notice | A |
+| Rosala, NN/g, 6 Mistakes When Crafting Interview Questions | https://www.nngroup.com/articles/interview-questions-mistakes/ | 2022-03-06 | As-is. Used for: compound questions burden working memory. Credit NN/g and the author | B |
+| Flaherty, NN/g, Contextual Inquiry | https://www.nngroup.com/articles/contextual-inquiry/ | 2020-12-06 | As-is. Used for: ask at the moment of confusion; keep interpretations for a wrap-up | B |
+| Nosek, Sriram and Umansky, PLoS One 7(5) e36771 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3355147 | 2012 | Caveat: web survey volunteers; licence not confirmed, cite only | C |
+
 ## Laws and UX research
 
 | Source | URL | Verdict | Class |
