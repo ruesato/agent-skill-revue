@@ -11,7 +11,7 @@ Read Figma through the Figma MCP when it is available, following [figma-intake.m
 - **No brief:** goals interview, at most 7 questions (goals section of [interview-bank.md](interview-bank.md)).
 - **Brief exists:** 1-2 confirmation questions: what is still true, and what the user wants reviewed.
 
-The context-of-use card holds: users, goals, top tasks, environment, success, platform and risk, and what the user wants reviewed.
+The card is complete when every field is filled or marked "ask in stage 4". The context-of-use card holds: users, goals, top tasks, environment, success, platform and risk, and what the user wants reviewed.
 
 Enter the review focus and any expected problems in the challenge register ([challenge.md](challenge.md)) as hypotheses. Focus sets the order of work; the sweep still covers every screen and flow.
 
@@ -34,7 +34,7 @@ Criteria: [criteria-laws.md](criteria-laws.md). Apply the L criteria. Cite laws 
 Criteria: [criteria-measurable.md](criteria-measurable.md). Apply the M criteria: contrast, target size, typography, reflow, and the rest. Mark a result provisional for any screen or flow where stage 6 found a severity 3-4 structural problem, and say what would trigger a re-check.
 
 ## 9. Follow-up
-Ask about remaining capped criteria, pass disagreements of two or more severity levels, and provisional items. Ask where any existing outcome metrics came from before using them (outcome-evidence section of [interview-bank.md](interview-bank.md)). Re-ask each unresolved register entry of stakes 3 once. Close the register: each entry holds, became a finding, stands as a pushback, is unresolved, or was dropped because the answer removed the stake. Re-score what the answers affect, then read back the top findings.
+Ask about remaining capped criteria, pass disagreements of two or more severity levels, and provisional items. Ask where any existing outcome metrics came from before using them (outcome-evidence section of [interview-bank.md](interview-bank.md)). Ask each stakes-3 register entry that stage 4 left unasked once; an entry answered "not known" stays unresolved and is not re-asked. Close the register: each entry holds, became a finding, stands as a pushback, is unresolved, or was dropped because the answer removed the stake. Re-score what the answers affect, then read back the top findings.
 
 ## 10. Report
 Follow [report-template.md](report-template.md) and [scoring.md](scoring.md). Write sections 1-3 in plain words with reference IDs trailing; keep codes and arithmetic for section 5 on. Report the closed register in the Challenges section. Show the index with its confidence range and the "uncalibrated" label.

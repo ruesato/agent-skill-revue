@@ -102,7 +102,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 Design choice, uncalibrated. This orders questions; it produces no score.
 
 1. **Contradictions first.** Any conflict between brief, design, comments and annotations, and every register entry under Conflicts, goes first, each as its own question. Unanswered contradictions stay marked unresolved.
-2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)), in batches of 3-5. They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision. Design choice, uncalibrated.
+2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)), in batches of 3-5. They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" is such an answer. Design choice, uncalibrated.
 3. **Then importance times evidence gap**, tallied per candidate question:
    - Importance of each criterion the question lifts: 3 if it sits on a top task or the card shows high stakes; 2 default; 1 for peripheral screens.
    - Evidence gap: 2 if the criterion is not assessable, inferable only, or capped at 2 awaiting an answer; 1 if partly observable or only stated in a doc; 0 if observed.
@@ -114,7 +114,7 @@ Design choice, uncalibrated. This orders questions; it produces no score.
 |---|---|
 | Criterion still capped or partly observable, importance 3 | Re-ask its bank question, naming what the earlier answer left open |
 | Two passes disagree by 2 or more severity levels | "In [flow], how often do people reach [step]? When they do, what does it cost them, and does it keep happening?" (frequency, impact, persistence) |
-| Register entry still unresolved, stakes 3 | Re-ask it once, naming what the earlier answer left open |
+| Register entry of stakes 3 left unresolved because stage 4 never asked it | Ask it once. An entry answered "not known" is not re-asked |
 | Provisional measurable result | "Will [screens S] change because of [finding F]? If so, I will mark their measurable results provisional until new frames exist." |
 | Outcome numbers offered | Section G |
 

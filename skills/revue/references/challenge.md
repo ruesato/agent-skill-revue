@@ -46,7 +46,7 @@ At the end of stage 3, assume the design shipped and six months later it has fai
 |---|---|---|---|---|---|---|
 | C1 | … | … | … | … | … | open |
 
-Status: **open**, **asked**, **holds** (the answer supports the design), **finding** (now O or U evidence on a criterion; score it under scoring.md and link the finding ID), **pushback** (answered; the concern stands), **unresolved** (no answer, or "not known"), **dropped** (the answer removed the stake).
+Status: **open**, **asked**, **holds** (the answer supports the design), **finding** (now O or U evidence on a criterion, whatever the answer; score it under scoring.md and link the finding ID), **pushback** (answered; the concern stands and nothing seen confirms it as a defect; a defect you can see is a finding, even when the user places the fix elsewhere), **unresolved** (no answer, or "not known"), **dropped** (the answer removed the stake).
 
 A challenge that became a finding appears once, as the finding.
 
@@ -58,7 +58,7 @@ Stages: build in 3; ask in 4 (contradictions first, then challenge questions for
 
 Keep an entry when its answer could change a top task, a goal, or a finding of severity 2 or more. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
 
-Interview: ask in batches of 3-5, and keep going while the next entry passes the test and answers stay substantive; stage 9 re-asks unresolved entries of stakes 3, so a limit never sends them straight to the report as open questions.
+Interview: ask in batches of 3-5, and keep going while the next entry passes the test and answers stay substantive; stage 9 asks stakes-3 entries that stage 4 left unasked, so a limit never sends them straight to the report as open questions.
 
 Report up to three pushbacks, five open questions and three decisions that held up; list the rest by ID in one line each.
 
