@@ -44,6 +44,16 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | ISO 9241-11:2018; 9241-110:2020; ISO/IEC 25010:2023 | https://www.iso.org/standard/63500.html ; https://www.iso.org/standard/75258.html ; https://www.iso.org/standard/78176.html | Caveat: number, title, edition only; principle names with own descriptions | C |
 | Baymard Institute methodology | https://baymard.com/research/methodology | Caveat: link only. Formula unpublished, no inter-rater data | C |
 
+## Challenge stance (used by challenge.md)
+
+| Source | URL | Date | Verdict | Class |
+|---|---|---|---|---|
+| Gibbons, Design Critiques, Nielsen Norman Group | https://www.nngroup.com/articles/design-critiques/ | 2016-10-23 | As-is. Used for: feedback is objective only against agreed goals and users, so challenge the goals first. Credit NN/g and the author; link the page | B |
+| Klein, Performing a Project Premortem, Harvard Business Review | https://hbr.org/2007/09/performing-a-project-premortem | 2007-09 | Caveat: the body is paywalled and was not read; cite by name and URL only, with no claims from it. The pre-mortem step is described in our own words | C |
+| GOV.UK Service Standard, point 2, Solve a whole problem for users | https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem | updated 2026-01-29 | As-is. Used for: framing and whole-journey challenges. Contains public sector information licensed under the Open Government Licence v3.0 | A |
+| GOV.UK Service Standard, point 5, Make sure everyone can use the service | https://www.gov.uk/service-manual/service-standard/point-5-make-sure-everyone-can-use-the-service | updated 2022-05-30 | As-is. Used for: challenges about people the design excludes. Same OGL v3.0 notice | A |
+| UK Ministry of Defence (DCDC), Red Teaming Handbook, 3rd edition | https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1027158/20210625-Red_Teaming_Handbook.pdf | 2021-06 | Caveat: Crown copyright, not OGL despite the gov.uk host. Paraphrase only (assumptions check; challenge that stays constructive). No verbatim text | C |
+
 ## Laws and UX research
 
 | Source | URL | Verdict | Class |
@@ -118,4 +128,4 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 
 ## Do not cite
 
-Baymard figures, guideline set and line-length range (link the methodology page only); contents of ISO 9241-210 and ISO/IEC 25019, 9241-112, -125, -143, -171 (unchecked); Doherty 400 ms; Zeigarnik, choice overload as a rule, three-click rule, 7 plus or minus 2 for menus, Parkinson, Pareto (not scoring bases); WCAG 3.0 draft and APCA; "2026 Core Web Vitals tightening"; Cooper principles; Gerhardt-Powals wording; GitLab scorecard grades; Figma accessibility plugins; GOV.UK typography numbers; Bringhurst "45-75"; Material grid and type scale; Digital Fairness Act; NN/g "half the population" figure and "autonomy spectrum"; Smashing acceptance thresholds; "streaming feels 40-60% faster"; Atlassian, Adobe, Shopify and OpenAI product-design guidance; Kano, BUS, TIAS, HAITS, TAI-E, TAIS; LLM-simulated respondents (never).
+Card (BMJ, 2017) and Toyota-origin pages on challenge or questioning methods (neither was read at the primary source; BMJ blocked the fetch). Baymard figures, guideline set and line-length range (link the methodology page only); contents of ISO 9241-210 and ISO/IEC 25019, 9241-112, -125, -143, -171 (unchecked); Doherty 400 ms; Zeigarnik, choice overload as a rule, three-click rule, 7 plus or minus 2 for menus, Parkinson, Pareto (not scoring bases); WCAG 3.0 draft and APCA; "2026 Core Web Vitals tightening"; Cooper principles; Gerhardt-Powals wording; GitLab scorecard grades; Figma accessibility plugins; GOV.UK typography numbers; Bringhurst "45-75"; Material grid and type scale; Digital Fairness Act; NN/g "half the population" figure and "autonomy spectrum"; Smashing acceptance thresholds; "streaming feels 40-60% faster"; Atlassian, Adobe, Shopify and OpenAI product-design guidance; Kano, BUS, TIAS, HAITS, TAI-E, TAIS; LLM-simulated respondents (never).
