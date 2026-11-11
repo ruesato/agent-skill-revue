@@ -6,7 +6,7 @@ Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defi
 
 - **Read first, ask second.** Ask only what the brief, design, comments and annotations cannot answer. If a source already states it, quote it and ask for confirmation.
 - **One question per turn** (design choice, no source). Ask one adaptive question, wait for the reply, then ask the next. Two exceptions: the stage 2 intake, a few fixed questions sent in one message; and the stage 5 and 9 read-backs, one message each.
-- **The queue.** Candidate questions wait in one ranked queue (section E). Any stage may add to it; each turn asks the top one. A question the sources already answer never enters it. Tell the user once, when the first question is asked, that they can answer later.
+- **The queue.** Candidate questions wait in one ranked queue (section E). Any stage may add to it; each turn asks the top one. In stage 3 the queue holds the current flow's questions; the rest wait for stage 4. A question the sources already answer never enters it. Tell the user once, when the first question is asked, that they can answer later.
 - **Answers.** An answer ends the question, and so does "I don't know". "Answer later" does not: park the question, say you will come back to it, and move on. One reply may answer several queued questions; map each answer to its question and do not re-ask it. Put no options or example answers in a question. If the user asks for suggestions, give examples and say they are examples, not a recommended pick.
 - **Parked questions.** Keep a list. Re-ask each once, before stage 9 is done and before the report. A question still parked at report time is unresolved, and the criteria it would lift stay capped at 2.
 - **Carry the hypothesis.** Each question names what you saw and why it might matter: "I see X. That would be a problem if Y. Is Y true?"
@@ -102,7 +102,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 
 ## E. Ranking rule
 
-Design choice, uncalibrated. This orders questions; it produces no score.
+Design choice, uncalibrated. This orders questions; it produces no score. Apply it within each flow in stage 3 and again in the cross-flow pass in stage 4.
 
 1. **Contradictions first.** Any conflict between brief, design, comments and annotations, and every register entry under Conflicts, goes first, each as its own question. Unanswered contradictions stay marked unresolved.
 2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)). They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" and "answer later" are such answers. Design choice, uncalibrated.

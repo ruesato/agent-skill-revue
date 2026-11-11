@@ -16,7 +16,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 1. **Intake.** Done when sources, brief yes/no, and AI module on/off are known.
 2. **Context.** Done when the context-of-use card is complete.
-3. **Inventory** (hypotheses as questions, no scores). Done when every screen and flow is inventoried, every criterion has an evidence class, and every group in [challenge.md](references/challenge.md) has a register entry or "none found".
+3. **Inventory** flow by flow, asking each flow's questions before the next (hypotheses as questions, no scores). Done when every screen and flow is inventoried, every criterion has an evidence class, and every group in [challenge.md](references/challenge.md) has a register entry or "none found".
 4. **Clarify.** Done when every contradiction and challenge question asked is answered or marked unresolved, none parked.
 5. **Read-back.** Done when the user confirms or corrects, including each point where your read differs.
 6. **Heuristic evaluation** (scored). Done when every H criterion has a score or a "not assessable" reason, each finding citing evidence.
