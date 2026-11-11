@@ -171,7 +171,7 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 **Stage 9 (after follow-up):**
 
 > Here are the top findings after your answers.
-> 1. **[Finding]**: evidence [where seen]; severity [0-4] because [frequency, impact, persistence]; **changed by your answer:** [yes/no, how]
+> 1. **[What people see and what it costs them]** ([finding ID]): seen at [where]; severity [0-4] because [how often, how much it costs, whether it repeats]; **changed by your answer:** [yes/no, how]
 > (repeat for 3-5 findings)
 >
 > **Re-scored:** [criteria whose result moved, and why]. **Provisional:** [screens or flows, and what would trigger a re-check].

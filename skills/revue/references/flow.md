@@ -37,4 +37,4 @@ Criteria: [criteria-measurable.md](criteria-measurable.md). Apply the M criteria
 Ask about remaining capped criteria, pass disagreements of two or more severity levels, and provisional items. Ask where any existing outcome metrics came from before using them (outcome-evidence section of [interview-bank.md](interview-bank.md)). Re-ask each unresolved register entry of stakes 3 once. Close the register: each entry holds, became a finding, stands as a pushback, is unresolved, or was dropped because the answer removed the stake. Re-score what the answers affect, then read back the top findings.
 
 ## 10. Report
-Follow [report-template.md](report-template.md) and [scoring.md](scoring.md). Show the index with its confidence range and the "uncalibrated" label.
+Follow [report-template.md](report-template.md) and [scoring.md](scoring.md). Write sections 1-3 in plain words with reference IDs trailing; keep codes and arithmetic for section 5 on. Report the closed register in the Challenges section. Show the index with its confidence range and the "uncalibrated" label.
