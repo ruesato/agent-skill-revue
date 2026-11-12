@@ -8,7 +8,7 @@ Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defi
 - **One question per turn** (design choice, no source). Ask one adaptive question, wait for the reply, then ask the next. Two exceptions: the stage 2 intake, a few fixed questions sent in one message; and the stage 5 and 9 read-backs, one message each.
 - **The queue.** Candidate questions wait in one ranked queue (section E). Any stage may add to it; each turn asks the top one. In stage 3 the queue holds the current flow's questions; the rest wait for stage 4. A question the sources already answer never enters it. Tell the user once, when the first question is asked, that they can answer later.
 - **Answers.** An answer ends the question, and so does "I don't know". "Answer later" does not: park the question, say you will come back to it, and move on. One reply may answer several queued questions; map each answer to its question and do not re-ask it. Put no options or example answers in a question. If the user asks for suggestions, give examples and say they are examples, not a recommended pick.
-- **Parked questions.** Keep a list. Re-ask each once, before stage 9 is done and before the report. A question still parked at report time is unresolved, and the criteria it would lift stay capped at 2.
+- **Parked questions.** Keep a list. Re-ask each once, before the stage that parked it is done (stage 4, stage 9). A question still parked at report time is unresolved, and the criteria it would lift stay capped at 2. "Will check later" and "not yet" about a fact the user must go and look up count as "answer later".
 - **Carry the hypothesis.** Each question names what you saw and why it might matter: "I see X. That would be a problem if Y. Is Y true?"
 - **One ask per question.** A question holds one ask. Probes listed with it are asked only when the answer leaves the point open; they do not count toward the cap of 7.
 - **Neutral and open.** Ask what happens, not whether it is good. No leading phrasing ("don't you think", "wouldn't it be better"), no hinting at the expected answer, no scale or option list up front, no request for a rating of the design.
@@ -121,7 +121,7 @@ Design choice, uncalibrated. This orders questions; it produces no score. Apply 
 | Provisional measurable result | "Will [screens S] change because of [finding F]? If so, I will mark their measurable results provisional until new frames exist." |
 | Outcome numbers offered | Section G |
 
-Order: parked questions, capped criteria, unresolved register entries, disagreements, provisional items, outcome evidence. Ask each one at a time. Then read back the top findings (section H).
+Order: capped criteria, unresolved register entries, disagreements, provisional items, outcome evidence. Ask each one at a time, then re-ask the questions parked in this stage once. Then read back the top findings (section H).
 
 ## G. Outcome-evidence provenance
 

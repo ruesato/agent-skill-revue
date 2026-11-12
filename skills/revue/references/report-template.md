@@ -2,7 +2,7 @@
 
 Fill the sections in this order. Replace every `{placeholder}`. If a section's condition is false, keep its heading and write one line saying why. Rules for every number are in [scoring.md](scoring.md).
 
-**Reading level.** Sections 1-3 are for the design team. Write what people see, what it costs them and what to change, in plain words; define any term of art on first use. Reference IDs (finding, challenge) trail the sentence in parentheses. Criterion codes, evidence classes, frequency/impact/persistence labels, contrast ratios, scores and point arithmetic belong from section 4 on; sections 1-3 carry none of them.
+**Reading level.** Sections 1-3 are for the design team. Write what people see, what it costs them and what to change, in plain words; define any term of art on first use. Reference IDs (finding, challenge) trail the sentence in parentheses. Criterion codes, evidence classes (the Basis label in section 3 excepted), frequency/impact/persistence labels, contrast ratios, scores and point arithmetic belong from section 4 on; sections 1-3 carry none of them.
 
 ```markdown
 # UX review: {design name}
