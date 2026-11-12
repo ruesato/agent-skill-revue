@@ -105,7 +105,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 Design choice, uncalibrated. This orders questions; it produces no score. Apply it within each flow in stage 3 and again in the cross-flow pass in stage 4.
 
 1. **Contradictions first.** Any conflict between brief, design, comments and annotations, and every register entry under Conflicts, goes first, each as its own question. Unanswered contradictions stay marked unresolved.
-2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)). They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" and "answer later" are such answers. Design choice, uncalibrated.
+2. **Then challenge questions** (section I), in register rank order ([challenge.md](challenge.md)). They lift no criterion and are not dropped for that. Keep asking the next-ranked entry while it passes the materiality test and the user's answers stay substantive. Stop after two answers in a row that give no reason, fact or decision; "not known" and "answer later" are such answers. Count challenge questions only (a probe belongs to its question); contradictions and bank questions do not count. Break ties in rank by register ID. Design choice, uncalibrated.
 3. **Then importance times evidence gap**, tallied per candidate question:
    - Importance of each criterion the question lifts: 3 if it sits on a top task or the card shows high stakes; 2 default; 1 for peripheral screens.
    - Evidence gap: 2 if the criterion is not assessable, inferable only, or capped at 2 awaiting an answer; 1 if partly observable or only stated in a doc; 0 if observed.
@@ -183,7 +183,7 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 
 ## I. Challenge questions
 
-Ask in stage 4 from the register ([challenge.md](challenge.md)), wording adapted to the screens. One ask each; probes only when the answer leaves the point open. Each names what you saw or the user's stated position, so none is a bare opinion request. Ask CH7 once, among the first questions.
+Ask in stage 3 (the flow where the entry arose) or stage 4 from the register ([challenge.md](challenge.md)), wording adapted to the screens. One ask each; probes only when the answer leaves the point open. Each names what you saw or the user's stated position, so none is a bare opinion request. Ask CH7 once, among the first questions.
 
 | ID | Question | Group | Ask when |
 |---|---|---|---|
@@ -197,3 +197,4 @@ Ask in stage 4 from the register ([challenge.md](challenge.md)), wording adapted
 | CH8 | "You expect [problem] to be the main issue. What have you seen that points there?" Probe: "Which part are you most confident in, and what is that based on?" | Review focus | The user named expected problems or a focus |
 | CH9 | "The brief doesn't cover [topic]. Is that out of scope, or not decided yet?" | Framing, States | A register entry under Framing or States |
 | CH10 | "If this works as intended and use grows tenfold, what or who strains first?" | Consequences | The design depends on shared resources, moderation, people's attention or another team |
+| CH11 | "[Element] works this way on [screens]. Was that decided on purpose?" Probe, only on a yes: "Who decided, and what did they weigh?" | Decisions | A concern rests on a signal of intent: an annotation, a brief line, the same treatment on several screens, the user's words, or a missing feature repeated on three or more controls. Ask once the fact it rests on is known and before rating, in the flow where the concern arose or in stage 4 |

@@ -31,6 +31,9 @@ Your expected problems: {each as supported / deeper cause / not shown, with its 
 **Decisions that held up** (up to 3)
 - {the decision, with its screen or element}: {what it protects against}.
 
+**Decided on purpose** (you named who chose it and why; challenges with no finding behind them, no limit. A finding you marked decided stays in the findings table with "decided by {who}: {reason}")
+- {C ID} {the choice, with its screen or element}. Decided by {who}: {what they weighed}.
+
 Also on the register: {C IDs, one line each, or none}. At most two entries are basis J; none is scored.
 
 ## 4. Index
