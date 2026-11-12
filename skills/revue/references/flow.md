@@ -13,9 +13,11 @@ Read Figma through the Figma MCP when it is available, following [figma-intake.m
 
 The card is complete when every field is filled or marked "ask in stage 4". The context-of-use card holds: users, goals, top tasks, environment, success, platform and risk, and what the user wants reviewed.
 
-Enter the review focus and any expected problems in the challenge register ([challenge.md](challenge.md)) as hypotheses. Focus sets the order of work; the sweep still covers every screen and flow.
+Keep the review focus, expected problems and anything the user said about how good the design is out of the first read in stage 3. Enter them in the challenge register ([challenge.md](challenge.md)) as hypotheses once that read is back. Focus sets the order of work; the sweep still covers every screen and flow.
 
 ## 3. Inventory
+**First read, blind.** Run the skim, the inventory and the first register draft in a subagent. Give it the sources, the brief and the context card (users, goals, tasks, environment, platform, risk), and nothing the user said about the review focus, expected problems or their view of the design; a subagent is the only reliable way to hide it. Merge the user's focus and expected problems into the register when it returns. Without subagents, run the read yourself and write "first read not blind" in the report.
+
 List the flows from a first skim of every source, and rank them: top tasks first. Then work flow by flow. For each flow:
 - Read its screens and states; list its components, annotations, and comments (for Figma, [figma-intake.md](figma-intake.md) says how to read each).
 - Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files).

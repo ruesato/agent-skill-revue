@@ -20,7 +20,7 @@ Fill the sections in this order. Replace every `{placeholder}`. If a section's c
 
 ## 3. Challenges
 {if nothing reached the report: "None: {why}."}
-Your expected problems: {each as supported / deeper cause / not shown, with its evidence; or "none stated"}
+Your expected problems: {each as supported / deeper cause / not shown, with its evidence; or "none stated"}. First read: {blind, or "not blind" with the reason}.
 
 **Pushbacks** (you answered; the concern stands. Up to 3)
 - {C ID} {what the design does, and what it risks for whom}. You said: {answer}. What would settle it: {…}. Basis: {O / O~ / Ud / U / I / J}.

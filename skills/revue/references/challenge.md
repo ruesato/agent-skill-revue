@@ -54,7 +54,7 @@ A challenge that became a finding appears once, as the finding.
 - No finding behind it (nothing observed shows harm): the entry is reported in the "Decided on purpose" block as "decided by {who}: {reason}".
 - A finding behind it (observed or answered evidence on a criterion): the finding stays, with the same score and severity, and its row carries "decided by {who}: {reason}". Deciding does not lower a score or a severity; the reader sees it is settled and can choose to accept the cost. Do not repeat it in the block.
 
-Enter the user's review focus and expected problems as entries. Test each against the sources and report whether the evidence supports it, points to a deeper cause, or does not show it. Focus sets the order of work; the sweep still covers every screen and flow.
+Enter the user's review focus and expected problems as entries after the blind first read ([flow.md](flow.md) stage 3). Test each against the sources and report whether the evidence supports it, points to a deeper cause, or does not show it. Focus sets the order of work; the sweep still covers every screen and flow.
 
 Stages: build in 3, flow by flow, asking each flow's entries before the next; ask the cross-flow entries in 4 (contradictions first, then challenge questions for the top-ranked entries); read back where your view differs in 5; add what the passes surface in 6-8; close every entry in 9; report in 10.
 
