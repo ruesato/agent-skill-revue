@@ -12,10 +12,11 @@ One folder per review: `.revue/{review}/` in the working directory, `{review}` a
 | `context.md` | Sources as read (links, screen names or node IDs, date), AI module on or off, context card without its review focus | Stages 1-2 |
 | `answers.md` | The user's words under each question ID; review focus, expected problems and views on the design | When you receive them |
 | `register.md` | Flow list, inventory, evidence classes, challenge register | Stage 3 on |
-| `findings.md` | Criterion results and findings | As each pass in stages 6-9 ends |
+| `findings.md` | Criterion results, findings and Fit items | As each pass in stages 6-9 ends |
 | `report.md` | The report | Stage 10 |
+| `evidence/` | Local per-finding build screenshots (optional; never committed) | Stages 3 and 8 (main session only) |
 
-Give the blind first read the sources and the text of `context.md`. Never give it this folder or `answers.md`.
+Give the blind first read the sources and the text of `context.md`. Never give it this folder, `evidence/` or `answers.md`.
 
 ## state.md
 
@@ -61,3 +62,13 @@ To resume:
 4. Close a `[>]` question that `answers.md` already answers; otherwise ask it again. Never re-ask `[x]` or `[-]`.
 
 Where `state.md` is unreadable or disagrees with `answers.md`, trust `answers.md`, rebuild `state.md` and tell the user.
+
+## Reassessing a completed review (when a build arrives)
+
+Never reopen or overwrite a folder whose `state.md` is `done` — doing so destroys the baseline needed for Revision comparison and breaks the progress band's finished-review tracking.
+
+When a completed design-only review exists under `.revue/` and the user returns with a running build (or a revised design):
+1. Create a **new** folder (for example `.revue/{review}-build/`) with a fresh `state.md` starting at `Stage: 1` (keeping the exact format above).
+2. Read the prior folder's `context.md` and `report.md`. Pre-fill the new `context.md` with confirmed product/user/goal facts for quick confirmation in stage 2, and record the prior folder path as the revision baseline.
+3. Import the prior report's "Check when built" list (unresolved `X`/capped items, build-deferred questions and key design assertions) into stage 3's walk checklist so they are verified first.
+4. Compare findings in stage 10's Revision comparison section (`resolved`, `new`, `unchanged`), never scores.

@@ -90,7 +90,7 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 
 | Source | URL | Verdict | Class |
 |---|---|---|---|
-| WCAG 2.2 (W3C Recommendation, current version 12 Dec 2024) | https://www.w3.org/TR/WCAG22/ | As-is. 2.4.13 is AAA. Wording of 1.4.1, 1.4.4, 1.3.5 not re-read: Caveat | A |
+| WCAG 2.2 (W3C Recommendation, current version 12 Dec 2024) | https://www.w3.org/TR/WCAG22/ | As-is. 2.4.13 and 2.3.3 are AAA; 2.2.2 and 2.3.1 are A; 2.4.7 and 2.4.11 are AA (2.2.2, 2.3.1, 2.3.3 checked via search 2026-12-01). Wording of 1.4.1, 1.4.4, 1.3.5 not re-read: Caveat | A |
 | COGA Note (2021); WAI-ARIA 1.2; ARIA Authoring Practices | https://www.w3.org/TR/coga-usable/ ; https://www.w3.org/TR/wai-aria-1.2/ ; https://www.w3.org/WAI/ARIA/apg/ | ARIA As-is. COGA: non-normative, no numeric thresholds. Practices: status unstated | A |
 | European Accessibility Act (2019/882); EU DSA Art. 25 | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882 ; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065 | As-is; Art. 25 covers online platforms only | A |
 | EN 301 549 V4.1.1 | https://nda.ie/news/en301549-published | Caveat: see time-sensitive items | C |
@@ -136,6 +136,14 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | NPS, CSAT, CES | https://measuringu.com/customer-effort-score/ | Caveat: not usability measures | C |
 | HEART (Rodden et al. 2010) | https://research.google/pubs/pub36299/ | As-is as an interview scaffold | C |
 | Perrig et al. 2024 | https://www.frontiersin.org/articles/10.3389/fcomp.2024.1368860/full | As-is | A (CC-BY) |
+
+## Built-app and design-system checks (used by code-intake.md and system-fit.md)
+
+| Source | URL | Date | Verdict | Class |
+|---|---|---|---|---|
+| W3C Design Tokens Community Group, Design Tokens Format Module 2025.10 (Final Report) | https://www.designtokens.org/TR/2025.10/format/ | 2025-10-28; checked 2026-12-01 | As-is for token format concepts (`$value`, `$type`, `$description`); license terms unread, treat as cite-only | C |
+| MDN Web Docs, `Document.getAnimations()` | https://developer.mozilla.org/docs/Web/API/Document/getAnimations | checked 2026-12-01 | As-is for API scope (CSS animations, CSS transitions, Web Animations); script-driven `requestAnimationFrame` motion not returned | C |
+| Microsoft Playwright MCP | https://github.com/microsoft/playwright-mcp | checked 2026-12-01 | Caveat: profile (`--user-data-dir`), isolation (`--isolated`, `--storage-state`) and extension (`--extension`) options read from docs search, not tested against an installed server yet; re-check before relying on exact flags | C |
 
 ## Do not cite
 

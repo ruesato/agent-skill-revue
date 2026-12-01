@@ -4,7 +4,8 @@ Questions for stages 2, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs are defi
 
 ## A. How to run interviews
 
-- **Read first, ask second.** Ask only what the brief, design, comments and annotations cannot answer. If a source already states it, quote it and ask for confirmation.
+- **Read first, ask second.** Ask only what the brief, design, comments, annotations, component descriptions and running build cannot answer. If a source already states or demonstrates it, quote or cite it and ask for confirmation only where needed.
+- **Stage 4 completeness check.** Before leaving stage 4, verify that every field marked "ask in stage 4" on the context-of-use card entered the queue and was asked.
 - **One or two questions per turn** (design choice, no source). Ask two only when both are short and narrow and neither would steer the answer to the other; a long or broad question goes alone. Wait for the reply before asking more. Two exceptions: the stage 2 intake, a few fixed questions sent in one message; and the stage 5 and 9 read-backs, one message each.
 - **The queue.** Candidate questions wait in one ranked queue (section E). Any stage may add to it; each turn takes from the top. In stage 3 the queue holds the current flow's questions; the rest wait for stage 4. A question the sources already answer never enters it. Tell the user once, when the first question is asked, that they can answer later.
 - **Groups.** Ask related questions together, at most seven to a group; in stage 3 a flow is a group, split if longer. Open a group with one or two sentences on what it covers, without listing its questions. When it ends, summarize its answers in a few lines for the user to correct, in the same message that opens the next.
@@ -78,7 +79,7 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 | C-H02 | "For each top task, what does the user already know when starting? At which step do people stop or ask for help today?" | H02 | A top task spans several steps |
 | C-H03 | "What happens on a slow network, a failure, empty data, partial data and a timeout? Are those states designed? Which operations take over about 1 s or about 10 s?" | H03, M06 | An async action has no loading, empty or failure state drawn |
 | C-H04 | "What words do users use for these things? Is there tree-test, first-click or search-term data?" | H04 | Labels are brand-specific, catch-all or differ from the brief's vocabulary |
-| C-H05 | "Which design system, platform conventions or competing products shape what users expect here?" | H05 | Components depart from the library or platform, or a custom pattern serves a common task |
+| C-H05 | "Which design system, motion system, platform conventions or competing products shape what users expect here?" | H05, Fit | Components depart from the library or platform, a custom pattern serves a common task, or no system artifact was supplied |
 | C-H06 | "After someone submits, confirms or deletes, what can they undo or cancel? What can actually be reversed on the back end?" | H06 | A destructive or irreversible-looking action has no undo drawn |
 | C-H07 | "What validation and constraints does the back end enforce? Which input formats does it accept?" | H07 | Strict formats, repeated entry, or format hints with no accepted variants known |
 | C-H08 | "Which error states exist, including network failures and server rejections? Can you show each?" | H08 | Only success states, or only inline validation, are drawn |
@@ -94,11 +95,14 @@ Adapt wording to the screens at hand and add the hypothesis. L03 has no question
 | C-L06 | "Do users scan or read here?" | L06 | A text-heavy screen |
 | C-L07 | "Which fields are required by the back end, a legal rule or a payment provider?" | L07 | A form has fields the brief does not justify |
 | C-M01 | "What is the frame scale? Are color tokens or variables available? How does the design handle Increase Contrast, Reduce Transparency and forced colors?" | M01 | Text over imagery or translucent material, or only sampled pixels are available |
-| C-M02 | "Are focus states designed? Do sticky headers, footers or cookie banners overlay content?" | M02 | Interactive components have no focus variant |
-| C-M03 | "What are the real hit areas of icon buttons and inline links? Which devices are in scope, and is use one-handed or two-handed?" | M03 | Small icons or links, or hit areas not drawn |
-| C-M04 | "Do you use platform text styles and dynamic type? What happens at 200% text size?" | M04 | Fixed type sizes, or no large-type frame |
-| C-M05 | "What happens to the layout at 200% text size and at 400% zoom?" Probes: "Do any text containers have a fixed height?" "Are there designs for compact, medium and expanded widths?" | M05 | One frame size, or fixed-height containers |
+| C-M02 | "Are focus states designed? Do sticky headers, footers or cookie banners overlay content?" | M02 | Interactive components have no focus variant (skip if observed directly in a running build) |
+| C-M03 | "What are the real hit areas of icon buttons and inline links? Which devices are in scope, and is use one-handed or two-handed?" | M03 | Small icons or links, or hit areas not drawn (skip hit-area ask if measured in a running build) |
+| C-M04 | "Do you use platform text styles and dynamic type? What happens at 200% text size?" | M04 | Fixed type sizes, or no large-type frame (skip 200% ask if verified in a running build) |
+| C-M05 | "What happens to the layout at 200% text size and at 400% zoom?" Probes: "Do any text containers have a fixed height?" "Are there designs for compact, medium and expanded widths?" | M05 | One frame size, or fixed-height containers (skip if reflow and text spacing were verified in a running build) |
 | C-M06 | "What are the field Core Web Vitals at the 75th percentile for mobile and desktop? Is real-user monitoring in place? Are there latency budgets?" | M06 | Heavy media, long lists, or the brief names speed; for native apps use C-H03 instead |
+| C-BLD1 | "Does this build implement the reviewed design, or is it the current baseline before a redesign?" Probes: "What command or local URL starts it, and what mock fixtures exist?" "Does localhost talk to any live or staging backend, analytics or email?" | Build intake, Fit | A running web app is in scope (ask at stage 1 intake) |
+| C-BLD2 | "Which signed-out and signed-in states are in scope?" Probe: "Do you have a throwaway local test account you can sign into in the browser?" | Build intake, Auth states | A running web app with authentication is in scope (ask at stage 1 intake) |
+| C-SYS1 | "Where do the design tokens, component guidelines and any motion rules live?" | Fit | A design system or motion system is in scope |
 | C-AI01 | "What user problem does the AI solve, and what evidence shows it? What happens when AI is off or unavailable?" | AI01 | AI module on and the brief gives no problem or fallback |
 | C-AI04 | "When does the system ask clarifying questions?" | AI04 | AI module on and the input is open-ended |
 
@@ -176,7 +180,7 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 **Stage 9 (after follow-up):**
 
 > Here are the top findings after your answers.
-> 1. **[What people see and what it costs them]** ([finding ID]): seen at [where]; severity [0-4] because [how often, how much it costs, whether it repeats]; **changed by your answer:** [yes/no, how]
+> 1. **[What people see and what it costs them]** (Finding [n]): seen at [where]; severity [0-4] of 4 because [how often, how much it costs, whether it repeats]; **changed by your answer:** [yes/no, how]
 > (repeat for 3-5 findings)
 >
 > **Re-scored:** [criteria whose result moved, and why]. **Provisional:** [screens or flows, and what would trigger a re-check].
@@ -199,4 +203,4 @@ Ask in stage 3 (the flow where the entry arose) or stage 4 from the register ([c
 | CH8 | "You expect [problem] to be the main issue. What have you seen that points there?" Probe: "Which part are you most confident in, and what is that based on?" | Review focus | The user named expected problems or a focus |
 | CH9 | "The brief doesn't cover [topic]. Is that out of scope, or not decided yet?" | Framing, States | A register entry under Framing or States |
 | CH10 | "If this works as intended and use grows tenfold, what or who strains first?" | Consequences | The design depends on shared resources, moderation, people's attention or another team |
-| CH11 | "[Element] works this way on [screens]. Was that decided on purpose?" Probe, only on a yes: "Who decided, and what did they weigh?" | Decisions | A concern rests on a signal of intent: an annotation, a brief line, the same treatment on several screens, the user's words, or a missing feature repeated on three or more controls. Ask once the fact it rests on is known and before rating, in the flow where the concern arose or in stage 4 |
+| CH11 | "[Element or difference] works this way on [screens or build]. Was that decided on purpose?" Probe, only on a yes: "Who decided, and what did they weigh?" | Decisions, Conflicts | A concern, drift item or baseline-against-redesign omission rests on a signal of intent: an annotation, a brief line, the same treatment on several screens, the user's words, or a missing feature repeated on three or more controls. Ask once the fact it rests on is known and before rating, in the flow where the concern arose or in stage 4 |

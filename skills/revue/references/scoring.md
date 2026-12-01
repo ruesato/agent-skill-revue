@@ -21,9 +21,15 @@ Hybrid rule:
 
 N/A (the criterion doesn't apply, e.g. no forms) is not X. Drop N/A criteria from both the score and the coverage count.
 
+**When design and a running web build disagree.** Rendered behavior in a running web app counts as `O` (observed). When both design and build give `O` evidence and disagree:
+- **Implements design mode:** the running build governs UX scoring (it reflects what users experience), and the mismatch goes to the unscored Fit block ([system-fit.md](system-fit.md)).
+- **Current baseline mode** (build is current production, design is a proposed new version): score the design, and still log differences against the build in the Fit block so unintended omissions or regressions are caught.
+
+Lab response timings measured on a running build are labelled **"lab"** and leave `M06` unscored (`X` without field data). Observable layout shift or visual jank that causes mis-clicks or disorientation still scores as a UX defect under `H03` or `H07`.
+
 ## 2. Findings and severity
 
-A finding cites the screen or element and the observed fact. Drop it otherwise. It scores against **one** criterion, the one whose anchor it breaks most directly. Other criteria and heuristics are tags only, because evaluators disagree about which heuristic a problem violates (Bastien & Scapin 1993).
+A finding cites the screen or element, the source (`design`, `build`, or `both`), the observed fact, and the owner of the fix (`design`, `system`, `build`, or `vendor` for embedded third-party UI). Drop it otherwise. It scores against **one** criterion, the one whose anchor it breaks most directly. Other criteria and heuristics are tags only, because evaluators disagree about which heuristic a problem violates (Bastien & Scapin 1993). Design-to-build drift and system-adherence deviations stay unscored in the Fit block ([system-fit.md](system-fit.md)) unless they harm users on a criterion.
 
 Required fields (Nielsen's three factors; labels are a design choice):
 
@@ -114,6 +120,10 @@ One row per stated requirement, with a screen as evidence. Count the rows per st
 
 A requirement the sources cannot show goes to the not-assessable list, not under "missing".
 
+### Fit (built web app or design/motion system present)
+
+Report design-to-build drift and system adherence in the separate **Fit** block ([system-fit.md](system-fit.md)). No number, no effect on the index. A drift or off-system item becomes a scored finding only when it harms users on a criterion.
+
 ## 8. Outcome evidence
 
 Report measured outcomes the user already has in a separate block. Never blend them into the index or use them to adjust it. Never simulate or estimate respondents' answers. Collect provenance first ([interview-bank.md](interview-bank.md)), since most published uses of scales omit quality checks (Perrig et al. 2024).
@@ -140,7 +150,7 @@ Report measured outcomes the user already has in a separate block. Never blend t
 
 ## 10. Revisions
 
-Compare findings only: **resolved**, **new**, **unchanged** (note any severity change in the text). Match findings by element and problem, not by ID. Show no score deltas: while the index is uncalibrated, a change in evidence can move it more than a change in the design.
+Compare findings only: **resolved**, **new**, **unchanged** (note any severity change in the text). Match findings by element and problem, not by ID. This applies both to revised designs and to reassessing a completed design-only review against a running build (or re-running a recorded walk after fixes). Show no score deltas: while the index is uncalibrated, a change in evidence can move it more than a change in the design.
 
 ## 11. Worked example (invented)
 

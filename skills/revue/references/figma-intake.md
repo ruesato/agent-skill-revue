@@ -42,6 +42,7 @@ Notes:
 - **Hit areas are not drawn.** Target size is the element's frame size; ask whether the tappable area is larger.
 - **Icons may arrive as plain shapes** in the code. Judge icons from the screenshot, and treat icon meaning as O~ until the label or user confirms.
 - **Hidden layers** are not visible states. List them as "hidden in file" and do not score them.
+- **Component descriptions** returned by `get_design_context` often carry behavior notes (link targets, new-tab behavior, hidden toggles, responsive notes) that no frame or annotation shows. Read them during stage 3 **before** asking interview questions so you do not ask what the file already states, and classify them as unconfirmed intent (`Ud`), never as observed behavior (`O`). Confirm any description a finding or score relies on, or verify it against a running build as a drift assertion ([system-fit.md](system-fit.md)).
 
 ## Annotations (readable)
 

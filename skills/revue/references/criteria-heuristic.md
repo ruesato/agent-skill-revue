@@ -15,7 +15,7 @@ Tags: ISO 9241-110 suitability for the user's tasks. **Look at:** each top task 
 | 1 | A top task needs a workaround or must be finished outside the product. |
 | 0 | A primary goal has no supporting path. |
 
-Evidence: Fig O~ · Shot O~ · Doc Ud. Above 2 needs a U answer on goals. Lift: G1, G2, C-H01. Sources: [ISO11], [ISO110].
+Evidence: Fig O~ · Shot O~ · Doc Ud · Build O~ (goals still need U). Above 2 needs a U answer on goals. Lift: G1, G2, C-H01. Sources: [ISO11], [ISO110].
 
 ### H02 Key-task walkthrough · LD/TF
 Tags: cognitive walkthrough. **Look at:** each step of each top task. Ask: will the user aim for the right outcome, notice the control, connect the control to that outcome, and see progress after acting? Any "no" is a failed step. Rate each step easy, some effort, or hard (some users would fail); the worst step sets the task.
@@ -28,7 +28,7 @@ Tags: cognitive walkthrough. **Look at:** each step of each top task. Ask: will 
 | 1 | A step on a primary task rates hard. |
 | 0 | The task cannot be completed. |
 
-Mapping three step ratings onto 0-4 is a design choice. Evidence: Fig O (prototype links or one frame per step) · Shot O~ · Doc X. Lift: G2, C-H02. Sources: [NNG-CW], [PURE].
+Mapping three step ratings onto 0-4 is a design choice. Evidence: Fig O (prototype links or one frame per step) · Shot O~ · Doc X · Build O (live flow walked). Lift: G2, C-H02. Sources: [NNG-CW], [PURE].
 
 ### H03 System status, feedback and progress · CF
 Tags: Nielsen 1 Visibility of system status; ISO self-descriptiveness. **Look at:** every async action and its feedback state; loading, error and empty states; step indicators. Duration classes [NNG-RT]: about 0.1 s feels instant; past about 1 s show that work is happening; past about 10 s show percent done and offer cancel.
@@ -41,7 +41,7 @@ Tags: Nielsen 1 Visibility of system status; ISO self-descriptiveness. **Look at
 | 1 | Loading states missing for operations known to be slow, or no progress shown in a flow of 4+ steps. |
 | 0 | No feedback states on a key task, so users cannot tell whether an action worked. |
 
-Evidence: Fig O when states are drawn; missing states are X, not a pass · Shot O~ · Doc I. Lift: C-H03. Sources: [NNG-H], [NNG-RT].
+Evidence: Fig O when states are drawn; missing states are X, not a pass · Shot O~ · Doc I · Build O for reached states (unreached states are X; observable layout-shift jank or broken loads score here). Lift: C-H03. Sources: [NNG-H], [NNG-RT].
 
 ### H04 Language, labels and information scent · CF
 Tags: Nielsen 2 Match between system and the real world; significance of codes [BS]. **Look at:** nav labels, headings, buttons, menu entries. Does each label alone predict what is behind it, without overlapping others, in the users' vocabulary?
@@ -54,7 +54,7 @@ Tags: Nielsen 2 Match between system and the real world; significance of codes [
 | 1 | Key tasks require guessing which label leads where, or labels are jargon or brand names that give no cue. |
 | 0 | Labels leave a key task impossible to find or finish without outside help. |
 
-A static review flags findability risk only; tree tests or first-click data confirm it. A readability formula (e.g. Flesch Reading Ease 60+) is a rough proxy for running text only, meaningless under about 100 words. Evidence: Fig O · Shot O · Doc O (copy deck). Lift: C-H04. Sources: [NNG-H], [PC], [COGA].
+A static review flags findability risk only; tree tests or first-click data confirm it. A readability formula (e.g. Flesch Reading Ease 60+) is a rough proxy for running text only, meaningless under about 100 words. Evidence: Fig O · Shot O · Doc O (copy deck) · Build O. Lift: C-H04. Sources: [NNG-H], [PC], [COGA].
 
 ### H05 Consistency and conventions · CC
 Tags: Nielsen 4 Consistency and standards; ISO conformity with user expectations; Shneiderman 1. **Look at:** the same function across screens (same component, same label?); library instances versus detached copies; platform or design-system conventions; help entry point position (WCAG 3.2.6 Consistent Help).
@@ -67,7 +67,7 @@ Tags: Nielsen 4 Consistency and standards; ISO conformity with user expectations
 | 1 | Core navigation is unconventional. |
 | 0 | An invented interaction model for a common task, with no cue. |
 
-Jakob's law (users expect a product to work like the ones they already use) may explain a finding [JAKOB]. Your own sense of convention is a bias: ask which products set expectations. Evidence: Fig O (library instances) · Shot O~ · Doc I. Lift: C-H05. Sources: [NNG-H], [SHN], [WCAG].
+Jakob's law (users expect a product to work like the ones they already use) may explain a finding [JAKOB]. Your own sense of convention is a bias: ask which products set expectations. Evidence: Fig O (library instances) · Shot O~ · Doc I · Build O. Lift: C-H05. Sources: [NNG-H], [SHN], [WCAG].
 
 ### H06 User control and freedom · CE
 Tags: Nielsen 3 User control and freedom; Shneiderman 6, 7; ISO controllability. **Look at:** cancel, back or close in each flow and modal; undo or confirmation on destructive actions; extra confirmation on hard-to-recover actions [APPLE].
@@ -80,7 +80,7 @@ Tags: Nielsen 3 User control and freedom; Shneiderman 6, 7; ISO controllability.
 | 1 | A step or modal on a core path has no way out except finishing. |
 | 0 | Trapped flows, or a destructive action with no safeguard. |
 
-Evidence: Fig O for exits; reversibility U · Shot O~ · Doc I. Reversibility above 2 needs U. Lift: C-H06. Sources: [NNG-H], [SHN], [APPLE].
+Evidence: Fig O for exits; reversibility U · Shot O~ · Doc I · Build O for reached exits and undo/confirm (destructive paths remain U unless safely testable locally). Reversibility above 2 needs O in build or U. Lift: C-H06. Sources: [NNG-H], [SHN], [APPLE].
 
 ### H07 Error prevention and input tolerance · CE
 Tags: Nielsen 5 Error prevention; ISO use error robustness. **Look at:** format hints, masks, constraints and defaults on inputs; whether spaces, dashes and case variants are accepted; data asked twice in one process (WCAG 3.3.7 Redundant Entry).
@@ -93,7 +93,7 @@ Tags: Nielsen 5 Error prevention; ISO use error robustness. **Look at:** format 
 | 1 | Strict formats with no examples on a core path. |
 | 0 | Strict formats with generic errors, or known data entered again (e.g. confirm email). |
 
-Postel's robustness principle (accept liberally) is a protocol maxim; cite it only as an analogy [RFC761]. Evidence: Fig O~ (hints visible; accepted formats X) · Shot O~ · Doc I. Lift: C-H07. Sources: [NNG-H], [WCAG], [RFC761].
+Postel's robustness principle (accept liberally) is a protocol maxim; cite it only as an analogy [RFC761]. Evidence: Fig O~ (hints visible; accepted formats X) · Shot O~ · Doc I · Build O (live input tolerance and constraints; layout-shift mis-click risk scores here). Lift: C-H07. Sources: [NNG-H], [WCAG], [RFC761].
 
 ### H08 Error messages and recovery · CE
 Tags: Nielsen 9 Help users recognize, diagnose, and recover from errors; ISO use error robustness. **Look at:** every designed error state: specificity, fix, placement, non-color cue, kept input.
@@ -106,7 +106,7 @@ Tags: Nielsen 9 Help users recognize, diagnose, and recover from errors; ISO use
 | 1 | Errors shown by color alone, or away from the field, or input cleared. |
 | 0 | No error states designed. |
 
-Network failures and server rejections are rarely drawn; ask. Evidence: Fig O if drawn, else X · Shot O~ · Doc I. Lift: C-H08. Sources: [GOVUK], [NNG-F], [COGA].
+Network failures and server rejections are rarely drawn; ask or trigger with fixtures in a running build. Evidence: Fig O if drawn, else X · Shot O~ · Doc I · Build O for reached error states, else X (user-visible console or failed-request breakage counts as O). Lift: C-H08. Sources: [GOVUK], [NNG-F], [COGA].
 
 ### H09 Closure, endings and worst moments · CE
 Tags: Shneiderman 4 (closure). **Look at:** completion, success and confirmation screens; the worst-friction moment in each flow (payment, error, wait); resume-where-you-left-off.
@@ -119,7 +119,7 @@ Tags: Shneiderman 4 (closure). **Look at:** completion, success and confirmation
 | 1 | The flow ends abruptly or in an error state. |
 | 0 | No completion state, or the worst moment is destructive or unrecoverable. |
 
-The peak-end rule comes from studies of painful episodes; applying it to task software is inference [PE]. A design shows candidate peaks only; where the real peak sits needs U. Evidence: Fig O · Shot O~ · Doc I. Lift: C-H09. Sources: [SHN], [PE].
+The peak-end rule comes from studies of painful episodes; applying it to task software is inference [PE]. A design or build shows candidate peaks only; where the real peak sits needs U. Evidence: Fig O · Shot O~ · Doc I · Build O for reached completion states. Lift: C-H09. Sources: [SHN], [PE].
 
 ### H10 Recognition over recall and memory load · CL
 Tags: Nielsen 6 Recognition rather than recall; Shneiderman 8. **Look at:** what users must carry between steps (codes, earlier values, comparisons across pages); whether context is shown again; whether long strings are chunked.
@@ -132,7 +132,7 @@ Tags: Nielsen 6 Recognition rather than recall; Shneiderman 8. **Look at:** what
 | 1 | More than 4 items carried, with no visible reference. |
 | 0 | The user must memorize or transcribe unchunked data from a screen that has gone. |
 
-Counts are inference, using Cowan's estimate of about four chunks as a planning figure [COWAN]. Some users hold only one to three items [COGA]; read the counts as generous when the context card names them. Evidence: Fig O · Shot O~ · Doc X. Lift: C-H10. Sources: [NNG-H], [COWAN], [COGA].
+Counts are inference, using Cowan's estimate of about four chunks as a planning figure [COWAN]. Some users hold only one to three items [COGA]; read the counts as generous when the context card names them. Evidence: Fig O · Shot O~ · Doc X · Build O. Lift: C-H10. Sources: [NNG-H], [COWAN], [COGA].
 
 ### H11 Help, onboarding and discoverability · LD
 Tags: Nielsen 10 Help and documentation; ISO learnability; signifiers [NORMAN]. **Look at:** whether primary actions look interactive; contextual help; empty states that guide; onboarding.
@@ -145,20 +145,20 @@ Tags: Nielsen 10 Help and documentation; ISO learnability; signifiers [NORMAN]. 
 | 1 | A key action has no signifier, and help is outside the flow. |
 | 0 | Key actions have no signifiers and there is no help. |
 
-Evidence: Fig O · Shot O · Doc Ud (external docs). Lift: C-H11. Sources: [NNG-H], [NORMAN], [COGA].
+Evidence: Fig O · Shot O · Doc Ud (external docs) · Build O. Lift: C-H11. Sources: [NNG-H], [NORMAN], [COGA].
 
 ### H12 Structural accessibility (triage) · AX
 Tags: WCAG 2.2. **Look at:** information by color alone (1.4.1); drag or gesture actions without a single-pointer alternative (2.5.7); login with a memory, transcription or puzzle test, blocked paste, or no CAPTCHA alternative (3.3.8); custom widgets against known APG or platform patterns, with their states; reading and focus order annotated (1.3.1, 2.4.3); headings and labels (2.4.6); keyboard model (2.1.x).
 
 | Score | Anchor |
 |---|---|
-| 4 | No color-only information; every drag or gesture has a visible alternative; no cognitive test at login; custom widgets map to known patterns with states; reading and focus order annotated. |
-| 3 | One minor gap, e.g. annotations partial. |
-| 2 | Custom controls with no obvious pattern; annotations absent. |
+| 4 | No color-only information; every drag or gesture has a visible alternative; no cognitive test at login; custom widgets map to known patterns with states; reading and focus order verified (and assistive-technology tested for a build). |
+| 3 | One minor gap, e.g. annotations partial, or keyboard and accessibility tree clean in a build without real assistive-technology testing. |
+| 2 | Custom controls with no obvious pattern; annotations absent; or static sources without keyboard/AT verification. |
 | 1 | One core-path element is color-only or gesture-only, or a key-flow widget has no keyboard model. |
 | 0 | Key functions gesture-only, color-only state across key flows, or a transcription or puzzle gate. |
 
-**Severity 3-4 here marks M results provisional for that screen or flow.** Evidence: Fig O~ (annotation kits) · Shot O~ · Doc I. Above 2 needs U answers or assistive-technology testing. Lift: C-H12. Sources: [WCAG], [APG].
+**Severity 3-4 here marks M results provisional for that screen or flow.** Evidence: Fig O~ (annotation kits) · Shot O~ · Doc I · Build O~ (a clean keyboard walk and accessibility-tree inspection lift the cap from 2 to at most 3; score 4 still requires real screen-reader or assistive-technology testing). Lift: C-H12. Sources: [WCAG], [APG].
 
 ### H13 Trust, honesty and credibility · ET
 Tags: ISO user engagement. **Look at:** preselected options, confirmshaming, unequal accept and decline, countdowns and scarcity claims, costs revealed late, cancellation path length, nagging, disguised ads; credibility signals where money or data is committed.
@@ -171,7 +171,7 @@ Tags: ISO user engagement. **Look at:** preselected options, confirmshaming, une
 | 1 | Several clear patterns. |
 | 0 | Fake urgency or scarcity, hidden costs, or obstructed cancellation. |
 
-Flag possible regulatory exposure (e.g. EU DSA Art. 25 for online platforms); not legal advice. Don't score visual polish as usability: attractive designs are judged easier than they are. Evidence: Fig O~ · Shot O~ · Doc I; whether a countdown or scarcity claim is real is X without U. Lift: C-H13. Sources: [DD], [NNG-DP], [DSA].
+Flag possible regulatory exposure (e.g. EU DSA Art. 25 for online platforms); not legal advice. Don't score visual polish as usability: attractive designs are judged easier than they are. Evidence: Fig O~ · Shot O~ · Doc I · Build O~ (rendered flows observed; whether a countdown or scarcity claim is real stays X without U). Lift: C-H13. Sources: [DD], [NNG-DP], [DSA].
 
 ## Sources
 

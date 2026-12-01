@@ -1,14 +1,14 @@
 ---
 name: revue
 description: >
-  Score and challenge the UX of a design. Invoke for: a Figma link or frames to critique;
-  screenshots to evaluate; a heuristic evaluation or UX audit; checking a design
-  against a product brief. Not for building a UI or reviewing code.
+  Score and challenge the UX of a design or built web app. Invoke for: Figma frames,
+  a running web app against a design or system, screenshots, a UX audit, or brief fit.
+  Not for building UI or reviewing code quality.
 ---
 
 # Revue
 
-Principal-designer UX review. Heuristic evaluation is the spine. Label the index **uncalibrated**; lead the report with findings.
+Principal-designer UX review. Heuristic evaluation is the spine. Label the score **uncalibrated**; lead with score and top findings.
 
 ## Stages
 
@@ -36,6 +36,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 ## Branches
 
-- Product has AI behavior: also [ai-module.md](references/ai-module.md).
-- Revision of a design reviewed before: compare findings (resolved, new, unchanged), never scores.
-- Conventions and evidence classes: [rubric.md](references/rubric.md). Criteria by stage: [criteria-heuristic.md](references/criteria-heuristic.md), [criteria-laws.md](references/criteria-laws.md), [criteria-measurable.md](references/criteria-measurable.md). Scoring: [scoring.md](references/scoring.md). Questions: [interview-bank.md](references/interview-bank.md).
+- Built web app or design/motion system: [code-intake.md](references/code-intake.md), [system-fit.md](references/system-fit.md).
+- Product has AI behavior: [ai-module.md](references/ai-module.md).
+- Revision of a prior review: compare findings (resolved, new, unchanged), never scores.
+- Rubric and scoring: [rubric.md](references/rubric.md), [criteria-heuristic.md](references/criteria-heuristic.md), [criteria-laws.md](references/criteria-laws.md), [criteria-measurable.md](references/criteria-measurable.md), [scoring.md](references/scoring.md), [interview-bank.md](references/interview-bank.md).
