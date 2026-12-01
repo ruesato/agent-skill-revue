@@ -6,3 +6,8 @@ CLAUDE.local.md
 .beads/
 .beads.gate.lock
 .DS_Store
+
+# Written by Claude Code when it loads the mod from this folder
+.claude-plugin/types/
+tsconfig.json
+.revue/
