@@ -14,7 +14,7 @@ export const STAGES = [
   'Report',
 ] as const
 
-export type Segment = 'done' | 'current' | 'ahead'
+export type Segment = 'done' | 'current' | 'ahead' | 'finished'
 
 export type Band = { head: string; segments: Segment[]; detail: string }
 
@@ -88,7 +88,8 @@ function detailOf(review: Review): string {
 
 function segmentsOf(stage: Stage | 0): Segment[] {
   return STAGES.map((_, i) => {
-    if (stage === 'done' || i + 1 < stage) return 'done'
+    if (stage === 'done') return 'finished'
+    if (i + 1 < stage) return 'done'
     return i + 1 === stage ? 'current' : 'ahead'
   })
 }

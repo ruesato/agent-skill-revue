@@ -19,8 +19,15 @@ const NOTE_ON =
   'The Revue progress band is on screen and shows the stage and question counts. Leave the question counter out of your messages.'
 const NOTE_OFF = 'The Revue progress band is off screen. Put the question counter back on your messages.'
 
-// Theme keys, so the bar follows the person's theme.
-const COLORS: Record<Segment, 'success' | 'warning' | 'subtle'> = { done: 'success', current: 'warning', ahead: 'subtle' }
+// Theme keys, so the bar follows the person's theme. A finished review's bar takes the diff green,
+// a muted green in the dark and light themes: `dimColor` on `success` draws grey there, which reads
+// like the stages still ahead.
+const COLORS: Record<Segment, 'success' | 'warning' | 'subtle' | 'diffAdded'> = {
+  done: 'success',
+  current: 'warning',
+  ahead: 'subtle',
+  finished: 'diffAdded',
+}
 
 // Whether the last draw put the band on screen. False in a session that draws nothing, such as `claude -p`.
 let isDrawn = false
@@ -199,10 +206,13 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     const { head, segments, detail } = bandOf(current, e.props.isWorking)
     const width = segmentWidth(e.props.bodyColumns)
+    const isFinished = current.kind === 'review' && current.review.stage === 'done'
 
     return (
       <Box flexDirection="column" paddingTop={e.surface === 'terminal' ? 0 : 1}>
-        <Text wrap="truncate">{head}</Text>
+        <Text dimColor={isFinished} wrap="truncate">
+          {head}
+        </Text>
         {width > 0 && segments.length > 0 ? (
           <Box>
             {segments.map(segment => (

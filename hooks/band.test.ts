@@ -80,10 +80,10 @@ describe('bandOf', () => {
     expect(atStage('10', closed).detail).toBe('Writing the report · no more questions')
   })
 
-  test('a finished review fills the bar and takes no turn', async () => {
+  test('a finished review fills the bar in its own muted state and takes no turn', async () => {
     const band = atStage('done', '- [x] C1 a\n')
     expect(band.head).toBe('Revue · complete')
-    expect(band.segments.every(s => s === 'done')).toBe(true)
+    expect(band.segments).toEqual(Array(10).fill('finished'))
     expect(band.detail).toBe('1 of 1 question answered · report written')
   })
 

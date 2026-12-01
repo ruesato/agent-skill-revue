@@ -141,6 +141,23 @@ describe('the band', () => {
     expect(await shown($)).not.toContain('complete')
   })
 
+  test('mutes a finished review on every surface, and no other', async ($, on) => {
+    const { clock } = world(on)
+    const drawn = async (surface: 'terminal' | 'desktop') => {
+      const ui = await $.ui.mount({ ...BAND, surface })
+      const head = await ui.find({ type: 'Text', text: /^Revue/ })
+      const bar = await ui.findAll({ type: 'Text', text: /━/ })
+      await ui.unmount()
+      return { isDim: head?.props.dimColor === true, colors: [...new Set(bar.map(t => t.props.color))] }
+    }
+    for (const surface of ['terminal', 'desktop'] as const) {
+      await save($, clock, STATE)
+      expect(await drawn(surface)).toEqual({ isDim: false, colors: ['success', 'warning', 'subtle'] })
+      await save($, clock, STATE.replace('Stage: 4', 'Stage: done'))
+      expect(await drawn(surface)).toEqual({ isDim: true, colors: ['diffAdded'] })
+    }
+  })
+
   test('shows a finished review until the next prompt', async ($, on) => {
     const { clock } = world(on)
     await save($, clock, STATE.replace('Stage: 4', 'Stage: done'))
