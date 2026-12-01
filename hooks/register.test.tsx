@@ -153,11 +153,15 @@ describe('the band', () => {
       await ui.unmount()
       return { isDim: head?.props.dimColor === true, colors: [...new Set(bar.map(t => t.props.color))] }
     }
-    for (const surface of ['terminal', 'desktop'] as const) {
+    const surfaces = [
+      ['terminal', 'diffAdded'],
+      ['desktop', '#12591C'],
+    ] as const
+    for (const [surface, finished] of surfaces) {
       await save($, clock, STATE)
       expect(await drawn(surface)).toEqual({ isDim: false, colors: ['success', 'warning', 'subtle'] })
       await save($, clock, STATE.replace('Stage: 4', 'Stage: done'))
-      expect(await drawn(surface)).toEqual({ isDim: true, colors: ['diffAdded'] })
+      expect(await drawn(surface)).toEqual({ isDim: true, colors: [finished] })
     }
   })
 

@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register } from 'claude-code'
+import type { Color, EngineInterface, Register } from 'claude-code'
 
 import type { View } from '../types'
 import { bandOf, segmentWidth } from './band'
@@ -20,14 +20,18 @@ const NOTE_ON =
 const NOTE_OFF = 'The Revue progress band is off screen. Put the question counter back on your messages.'
 
 // Theme keys, so the bar follows the person's theme. A finished review's bar takes the diff green,
-// a muted green in the dark and light themes: `dimColor` on `success` draws grey there, which reads
-// like the stages still ahead.
-const COLORS: Record<Segment, 'success' | 'warning' | 'subtle' | 'diffAdded'> = {
+// a muted green in the terminal's dark and light themes: `dimColor` on `success` draws grey there,
+// which reads like the stages still ahead.
+const COLORS: Record<Segment, Color> = {
   done: 'success',
   current: 'warning',
   ahead: 'subtle',
   finished: 'diffAdded',
 }
+
+// The desktop app draws `diffAdded` brighter than `success`, so a finished bar takes a fixed muted
+// green there. It was picked against the dark theme: no hook can read which theme the app is in.
+const DESKTOP_COLORS: Record<Segment, Color> = { ...COLORS, finished: '#12591C' }
 
 // Whether the last draw put the band on screen. False in a session that draws nothing, such as `claude -p`.
 let isDrawn = false
@@ -206,6 +210,7 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     const { head, segments, detail } = bandOf(current, e.props.isWorking)
     const width = segmentWidth(e.props.bodyColumns)
+    const colors = e.surface === 'desktop' ? DESKTOP_COLORS : COLORS
     const isFinished = current.kind === 'review' && current.review.stage === 'done'
 
     return (
@@ -216,7 +221,7 @@ export const register: Register = on => {
         {width > 0 && segments.length > 0 ? (
           <Box>
             {segments.map(segment => (
-              <Text color={COLORS[segment]}>{`${'━'.repeat(width - 1)} `}</Text>
+              <Text color={colors[segment]}>{`${'━'.repeat(width - 1)} `}</Text>
             ))}
           </Box>
         ) : null}
