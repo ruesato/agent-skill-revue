@@ -8,7 +8,7 @@ description: >
 
 # Revue
 
-Principal-designer UX review: read the design, interview the user about what files omit, challenge its goals, framing and decisions, evaluate against heuristics, UX laws and measurable guidelines, report scored findings. Heuristic evaluation is the spine. Label the index **uncalibrated**; lead the report with findings.
+Principal-designer UX review. Heuristic evaluation is the spine. Label the index **uncalibrated**; lead the report with findings.
 
 ## Stages
 
@@ -27,6 +27,7 @@ Read a stage's section in [references/flow.md](references/flow.md) before runnin
 
 ## Always
 
+- Save as you go, and check for a saved review before intake ([saved-review.md](references/saved-review.md)).
 - Score only observed or answered evidence. No evidence: "not assessable", unscored. Interview-dependent and unanswered: capped at 2.
 - Challenges stay unscored questions until evidence arrives ([challenge.md](references/challenge.md)).
 - Change a severity for new facts about frequency, impact or persistence; record disagreement beside it.
