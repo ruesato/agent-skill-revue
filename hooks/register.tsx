@@ -29,9 +29,13 @@ const COLORS: Record<Segment, Color> = {
   finished: 'diffAdded',
 }
 
-// The desktop app draws `diffAdded` brighter than `success`, so a finished bar takes a fixed muted
-// green there. It was picked against the dark theme: no hook can read which theme the app is in.
-const DESKTOP_COLORS: Record<Segment, Color> = { ...COLORS, finished: '#12591C' }
+// The desktop app draws `diffAdded` brighter than `success`, so a finished review takes its own
+// green there. No hook can read which theme the app is in, so the green is see-through: it draws
+// dark over the dark theme and pale over the light one. The `85` and the 0.52 are the same opacity.
+const FINISHED_GREEN = '#018A14'
+const DESKTOP_COLORS: Record<Segment, Color> = { ...COLORS, finished: `${FINISHED_GREEN}85` }
+// A filled circle with the check cut out of it, so the band's background shows through.
+const CHECK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="${FINISHED_GREEN}" fill-opacity="0.52" fill-rule="evenodd" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM11.7 4.3 7 9 4.3 6.3 3 7.6l4 4 6-6Z"/></svg>`
 
 // Whether the last draw put the band on screen. False in a session that draws nothing, such as `claude -p`.
 let isDrawn = false
@@ -212,12 +216,21 @@ export const register: Register = on => {
     const width = segmentWidth(e.props.bodyColumns)
     const colors = e.surface === 'desktop' ? DESKTOP_COLORS : COLORS
     const isFinished = current.kind === 'review' && current.review.stage === 'done'
+    // Only the desktop app's drawing has been seen with a vector, so the rest get a text check.
+    const Svg = e.surface === 'desktop' ? $.ui.resolve(e).Svg : null
 
     return (
       <Box flexDirection="column" paddingTop={e.surface === 'terminal' ? 0 : 1}>
-        <Text dimColor={isFinished} wrap="truncate">
-          {head}
-        </Text>
+        <Box gap={1} alignItems="center">
+          <Text dimColor={isFinished} wrap="truncate">
+            {head}
+          </Text>
+          {!isFinished ? null : Svg === null ? (
+            <Text color={colors.finished}>✔</Text>
+          ) : (
+            <Svg source={CHECK} alt="checkmark" width={14} height={14} />
+          )}
+        </Box>
         {width > 0 && segments.length > 0 ? (
           <Box>
             {segments.map(segment => (

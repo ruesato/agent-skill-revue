@@ -144,24 +144,30 @@ describe('the band', () => {
     expect(await shown($)).not.toContain('complete')
   })
 
-  test('mutes a finished review on every surface, and no other', async ($, on) => {
+  test('mutes and checks off a finished review on every surface, and no other', async ($, on) => {
     const { clock } = world(on)
     const drawn = async (surface: 'terminal' | 'desktop') => {
       const ui = await $.ui.mount({ ...BAND, surface })
       const head = await ui.find({ type: 'Text', text: /^Revue/ })
       const bar = await ui.findAll({ type: 'Text', text: /━/ })
+      const ticks = await ui.findAll({ type: 'Text', text: /✔/ })
+      const icons = await ui.findAll({ type: 'Svg' })
       await ui.unmount()
-      return { isDim: head?.props.dimColor === true, colors: [...new Set(bar.map(t => t.props.color))] }
+      return {
+        isDim: head?.props.dimColor === true,
+        colors: [...new Set(bar.map(t => t.props.color))],
+        checks: [...ticks.map(() => 'text'), ...icons.map(() => 'icon')],
+      }
     }
     const surfaces = [
-      ['terminal', 'diffAdded'],
-      ['desktop', '#12591C'],
+      ['terminal', 'diffAdded', 'text'],
+      ['desktop', '#018A1485', 'icon'],
     ] as const
-    for (const [surface, finished] of surfaces) {
+    for (const [surface, finished, check] of surfaces) {
       await save($, clock, STATE)
-      expect(await drawn(surface)).toEqual({ isDim: false, colors: ['success', 'warning', 'subtle'] })
+      expect(await drawn(surface)).toEqual({ isDim: false, colors: ['success', 'warning', 'subtle'], checks: [] })
       await save($, clock, STATE.replace('Stage: 4', 'Stage: done'))
-      expect(await drawn(surface)).toEqual({ isDim: true, colors: [finished] })
+      expect(await drawn(surface)).toEqual({ isDim: true, colors: [finished], checks: [check] })
     }
   })
 
