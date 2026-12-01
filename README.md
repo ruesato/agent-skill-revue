@@ -10,4 +10,6 @@ The interview asks one or two questions at a time, in themed groups, and numbers
 
 `revue` saves each review in a `.revue/` folder in your working directory, so you can resume an interrupted one by asking for it in a new session. The folder holds your answers and details from your design, and a `.gitignore` inside it keeps it out of git. Depending on your permission settings, Claude Code may ask you to approve the file edits.
 
-The skill lives in `skills/revue/`.
+After the opening questions, `revue` does its first read of the design in a separate subagent that isn't given the problems you expect, so they don't steer that read. A review starts the subagent without asking you first, and it counts toward your usage.
+
+The skill lives in `skills/revue/`. The first read is in `skills/first-read/`.
