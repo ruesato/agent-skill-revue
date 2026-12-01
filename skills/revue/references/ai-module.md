@@ -54,7 +54,7 @@ Vendor, standards and academic sources: paraphrase, no quotes. NN/g: credit and 
 
 ## 5. Interview questions
 
-These questions are defined here, not in interview-bank.md. Ask only for criteria in scope. Neutral, open wording; one question per turn, grouped by criterion.
+These questions are defined here, not in interview-bank.md. Ask only for criteria in scope. Neutral, open wording, grouped by criterion; pace them as [interview-bank.md](interview-bank.md) section A says.
 
 | ID | Question | Ask when | Lifts |
 |---|---|---|---|

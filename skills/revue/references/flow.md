@@ -3,6 +3,8 @@
 Stage detail for `SKILL.md`. Completion criteria live in `SKILL.md`, not here.
 
 ## 1. Intake
+First look for a saved review to resume, and save from here on ([saved-review.md](saved-review.md)).
+
 Identify the sources: Figma (or Paper), screenshots, doc. Note whether a product brief exists. Decide whether the product has AI behavior: model output that generates, recommends, acts, or classifies. Ask the frame scale when the source is screenshots.
 
 Read Figma through the Figma MCP when it is available, following [figma-intake.md](figma-intake.md). Without it, ask for exported frames and treat them as screenshots.
@@ -16,18 +18,18 @@ The card is complete when every field is filled or marked "ask in stage 4". The 
 Keep the review focus, expected problems and anything the user said about how good the design is out of the first read in stage 3. Enter them in the challenge register ([challenge.md](challenge.md)) as hypotheses once that read is back. Focus sets the order of work; the sweep still covers every screen and flow.
 
 ## 3. Inventory
-**First read, blind.** Run the skim, the inventory and the first register draft in a subagent. Give it the sources, the brief and the context card (users, goals, tasks, environment, platform, risk), and nothing the user said about the review focus, expected problems or their view of the design; a subagent is the only reliable way to hide it. Merge the user's focus and expected problems into the register when it returns. Without subagents, run the read yourself and write "first read not blind" in the report.
+**First read, blind.** Run the skim, the inventory and the first register draft in a subagent. Give it the sources, the brief and the context card (users, goals, tasks, environment, platform, risk), and nothing the user said about the review focus, expected problems or their view of the design (pass it the text of `context.md`, never `answers.md`); a subagent is the only reliable way to hide it. Merge the user's focus and expected problems into the register when it returns. Without subagents, run the read yourself and write "first read not blind" in the report.
 
 List the flows from a first skim of every source, and rank them: top tasks first. Then work flow by flow. For each flow:
 - Read its screens and states; list its components, annotations, and comments (for Figma, [figma-intake.md](figma-intake.md) says how to read each).
 - Record the evidence class per criterion from the source types present (conventions in [rubric.md](rubric.md); per-criterion classes in the criteria files).
 - Write each concern as a hypothesis framed as a question: "I see X, which would be a problem if Y." Add register entries for it ([challenge.md](challenge.md)).
-- Queue its questions and ask them one per turn, as stage 4 does, before starting the next flow. A contradiction this flow surfaces is asked here; one that spans flows waits for stage 4. A flow with nothing to ask moves on at once. A source with one flow is one pass.
+- Queue its questions as one group and ask them as stage 4 does before starting the next flow. A contradiction this flow surfaces is asked here; one that spans flows waits for stage 4. A flow with nothing to ask moves on at once. A source with one flow is one pass.
 
 After the last flow, read the sources for each challenge group still without an entry, steelman each key decision, and run the pre-mortem. Re-ask each question parked in stage 3 once before stage 4 starts. Record every contradiction between the brief and the design under Conflicts. Assign no scores.
 
 ## 4. Clarify
-The cross-flow pass: ask what only the whole design shows, and finish what the flows left in the queue. One question per turn from the queue ([interview-bank.md](interview-bank.md) section A). Contradictions first, including screen against screen, flow against flow, and answer against design. Then challenge questions for the top-ranked entries ([challenge.md](challenge.md)): goals, people, framing, consequences and the pre-mortem, which no single flow answers. Then the questions that would lift a criterion from "not assessable" or "capped at 2" to observed, ordered by importance times evidence gap. State each concern and ask openly. Keep asking challenge questions while the next entry passes the materiality test and answers stay substantive (section E); the stop rule carries across flows. Park a question the user answers "later", and re-ask each parked question once before stage 4 is done. Set each register entry's status from the answer.
+The cross-flow pass: ask what only the whole design shows, and finish what the flows left in the queue. One or two questions per turn from the queue, in themed groups ([interview-bank.md](interview-bank.md) section A). Contradictions first, including screen against screen, flow against flow, and answer against design. Then challenge questions for the top-ranked entries ([challenge.md](challenge.md)): goals, people, framing, consequences and the pre-mortem, which no single flow answers. Then the questions that would lift a criterion from "not assessable" or "capped at 2" to observed, ordered by importance times evidence gap. State each concern and ask openly. Keep asking challenge questions while the next entry passes the materiality test and answers stay substantive (section E); the stop rule carries across flows. Park a question the user answers "later", and re-ask each parked question once before stage 4 is done. Set each register entry's status from the answer.
 
 ## 5. Read-back
 Play back your understanding of the product, users, and top tasks. Say where your read differs from the user's answers or the sources, and which assumption in your read you are least sure of. Update the evidence classes and re-open any hypothesis an answer touched.

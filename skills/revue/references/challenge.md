@@ -62,7 +62,7 @@ Stages: build in 3, flow by flow, asking each flow's entries before the next; as
 
 Keep an entry when its answer could change a top task, a goal, or a finding of severity 2 or more. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
 
-Interview: ask one question per turn, and keep going while the next entry passes the test and answers stay substantive; stage 9 asks stakes-3 entries that stage 4 left unasked, so a limit never sends them straight to the report as open questions.
+Interview: pace questions as [interview-bank.md](interview-bank.md) section A says, and keep going while the next entry passes the test and answers stay substantive; stage 9 asks stakes-3 entries that stage 4 left unasked, so a limit never sends them straight to the report as open questions.
 
 Report up to three pushbacks, five open questions and three decisions that held up; list the rest by ID in one line each.
 
