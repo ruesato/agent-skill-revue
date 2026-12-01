@@ -12,7 +12,7 @@ The interview asks one or two questions at a time, in themed groups. The total n
 
 The plugin includes a [Claude Code mod](https://code.claude.com/docs/en/plugins/mods/overview) that draws a progress band above the prompt while a review is running. It shows the stage out of ten, whether a question is waiting for you, how many questions are answered, to go and parked, and the current group. Where the band is not drawn, `revue` numbers the questions in chat instead ("Question 5 of 12").
 
-- A finished review dims the band and turns the bar a muted green, until your next message.
+- A finished review dims the band and turns the bar a muted green. It stays until you run `/clear`, hide it or start another review.
 - `/revue-progress` hides or shows the band, and the choice is remembered.
 - The band reads only the `state.md` file that `revue` saves. A review run without saving has no band.
 - Mods need Claude Code 2.1.287 or later in the terminal, or 2.1.286 or later in the desktop app. Older versions have not been tested with this plugin.

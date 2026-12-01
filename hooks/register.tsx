@@ -34,11 +34,14 @@ let isDrawn = false
 // The state.md and write time last read, so that only a new write counts as one.
 let lastStamp = ''
 
+// Starts following a review. A finished one stays on the band until the next review saves its
+// first state, so a revue call that starts none leaves it there.
 async function start($: EngineInterface, since: number) {
   const current = await read($, view)
-  if ((await read($, run)) !== null && !(current.kind === 'review' && current.review.stage === 'done')) return
+  const isFinished = current.kind === 'review' && current.review.stage === 'done'
+  if ((await read($, run)) !== null && !isFinished) return
   await update($, run, () => ({ since, named: null }))
-  await update($, view, () => ({ kind: 'starting' }))
+  if (!isFinished) await update($, view, () => ({ kind: 'starting' }))
 }
 
 async function reset($: EngineInterface) {
@@ -138,9 +141,6 @@ export const register: Register = on => {
   // `skill.prompt` can be answered above this mod, so a typed command and the Skill tool count too.
   on('prompt.submit', async ($, e, next) => {
     try {
-      const current = await read($, view)
-      // The finished band stays until the person moves on.
-      if (current.kind === 'review' && current.review.stage === 'done') await reset($)
       if (isRevuePrompt(e.text)) await start($, await $.clock.now())
     } catch {}
     return next(e)

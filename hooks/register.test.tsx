@@ -11,6 +11,8 @@ Stage: 4
 - [>] C2 b
 `
 
+const FINISHED = STATE.replace('Stage: 4', 'Stage: done')
+
 const BAND = {
   plugin: 'revue',
   component: 'AbovePrompt',
@@ -54,6 +56,7 @@ function world(on: On, stored: Record<string, unknown> = {}) {
     return { result: {} }
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.end', (_, e) => ({ sessionId: e.sessionId }))
   on('command.register', () => ({ value: { command: 'revue-progress' } }))
   on('prompt.submit', (_, e) => ({ text: e.text }))
   on('turn.complete', () => ({ text: '' }))
@@ -158,11 +161,51 @@ describe('the band', () => {
     }
   })
 
-  test('shows a finished review until the next prompt', async ($, on) => {
+  test('keeps a finished review through later prompts, work and a look back at it', async ($, on) => {
     const { clock } = world(on)
-    await save($, clock, STATE.replace('Stage: 4', 'Stage: done'))
+    await save($, clock, FINISHED)
+    await clock.advance(10)
+    await type($, 'now fix the login bug')
+    await $.tool.call({ tool: 'Bash', command: 'ls' })
+    await $.tool.call({ tool: 'Read', file_path: `/work/${PATH}` })
+    await $.turn.complete({ answer: '', durationMs: 1, isAborted: false, turnId: 't1', reason: 'answer' })
     expect(await shown($)).toContain('Revue · complete')
-    await type($, 'thanks')
+  })
+
+  test('keeps a finished review when a revue call starts no new one', async ($, on) => {
+    const { clock } = world(on)
+    await save($, clock, FINISHED)
+    await clock.advance(10)
+    await type($, '/revue explain the first finding')
+    await $.turn.complete({ answer: '', durationMs: 1, isAborted: false, turnId: 't1', reason: 'answer' })
+    expect(await shown($)).toContain('Revue · complete')
+  })
+
+  test('replaces a finished review when another one saves', async ($, on) => {
+    const { files, clock } = world(on)
+    await save($, clock, FINISHED)
+    await clock.advance(10)
+    await type($, '/revue')
+    await clock.advance(10)
+    const other = '/work/.revue/checkout/state.md'
+    await $.tool.call({ tool: 'Write', file_path: other, content: STATE.replace('Stage: 4', 'Stage: 2') })
+    expect(files.size).toBe(2)
+    expect(await shown($)).toContain('stage 2 of 10')
+  })
+
+  test('replaces a finished review when an earlier one is read to resume it', async ($, on) => {
+    const { files, clock } = world(on)
+    files.set('.revue/checkout/state.md', { text: STATE.replace('Stage: 4', 'Stage: 7'), mtimeMs: 1 })
+    await save($, clock, FINISHED)
+    await clock.advance(10)
+    await $.tool.call({ tool: 'Read', file_path: '/work/.revue/checkout/state.md' })
+    expect(await shown($)).toContain('stage 7 of 10')
+  })
+
+  test('clears a finished review on /clear', async ($, on) => {
+    const { clock } = world(on)
+    await save($, clock, FINISHED)
+    await $.session.end({ reason: 'clear', sessionId: 's1', resume: { id: 's1' } })
     expect(await shown($)).toBe('engine')
   })
 
