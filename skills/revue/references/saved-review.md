@@ -39,6 +39,7 @@ Stage: 4
 | `[~]` | "Answer later", not yet re-asked |
 | `[-]` | Dropped without an answer, with the reason |
 
+- Keep this format exact. The progress band reads this file, and an unknown marker or stage stops it counting.
 - `Stage:` is the number 1-10 of the current stage, then `done` once the report is written.
 - One line per question, under its group heading. Start with its ID from the register or the question bank. A probe gets no line; a new follow-up gets a new ID (`C2.2`).
 - Add a question's line as soon as you queue it, including the stage 2 intake.

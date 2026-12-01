@@ -1,0 +1,4 @@
+{
+  "description": "Revue progress band above the prompt.",
+  "modules": ["./register.tsx"]
+}
