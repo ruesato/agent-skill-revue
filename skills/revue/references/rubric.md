@@ -45,7 +45,7 @@ Challenge entries use these classes plus **J**, reviewer judgment. J is report-o
 
 | | Figma | Screenshots | Doc (brief, PRD, spec) | Build (web app; code quality out of scope) |
 |---|---|---|---|---|
-| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, annotations and component descriptions (unconfirmed `Ud`; comments unreadable via MCP), prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Rendered flows and states, live contrast and hit areas, reflow/text spacing, keyboard order, focus visibility, accessibility tree, active animations, console/network failures |
+| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, annotations, component descriptions and comments (unconfirmed `Ud`), prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Rendered flows and states, live contrast and hit areas, reflow/text spacing, keyboard order, focus visibility, accessibility tree, active animations, console/network failures |
 | Cannot show | Hit areas unless drawn, real behavior, semantics, latency, keyboard model | Frame scale (ask), hidden states, exact tokens, behavior | Whether the design delivers it | Real field performance (lab timing only), screen-reader announcement behavior, real users, native mobile apps |
 
 Treat Paper as Figma when its structured data is readable, otherwise as screenshots (design choice).
