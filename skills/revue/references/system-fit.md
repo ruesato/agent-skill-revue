@@ -14,7 +14,7 @@ Defines the unscored **Fit** block of the report ([report-template.md](report-te
 
 ## 2. Design against build (drift)
 
-Compare each reviewed design screen with its built counterpart at the same viewport width, and check every Figma annotation and component description (`Ud`, [figma-intake.md](figma-intake.md)) as an assertion against the live app.
+Compare each reviewed design screen with its built counterpart at the same viewport width, and check every Figma annotation, component description, and unresolved design comment (`Ud`, [figma-intake.md](figma-intake.md)) as an assertion against the live app (treat resolved comments as historical context).
 
 **Drift kinds:** `copy`, `layout and spacing`, `token value`, `component or variant`, `behavior`, `content`, `element missing or added`, `state`, `responsive`.
 

@@ -5,7 +5,7 @@ Questions for stages 1, 2, 3, 4, 5 and 9 of [flow.md](flow.md). Criterion IDs ar
 ## A. How to run interviews
 
 ### Before asking
-- **Read first, ask second.** Ask only what the brief, design, annotations, component descriptions, comments (where readable), and running build cannot answer. If a source already states or demonstrates it, quote or cite it and confirm only where needed. Treat Figma annotations and component descriptions as unconfirmed intent (`Ud`) until verified in a build or answered.
+- **Read first, ask second.** Ask only what the brief, design, annotations, component descriptions, comments (where readable), and running build cannot answer. If a source already states or demonstrates it, quote or cite it and confirm only where needed. Treat Figma annotations, component descriptions, and design comments as unconfirmed intent (`Ud`) until verified in a build or answered.
 - **Stage 4 completeness check.** Before leaving stage 4, verify that every field marked "ask in stage 4" on the context-of-use card entered the queue and was asked.
 - **Single-message exceptions.** Most turns ask 1-2 questions. Four steps go as one short message instead: stage 1 source and build setup (section B), stage 2 context intake or confirmation (section C), and the stage 5 and stage 9 read-backs (sections G and H3).
 - **AI-specific questions.** Defined in [ai-module.md](ai-module.md) (`C-AI01`, `C-AI04`, `Q-AI1` to `Q-AI31`). Ask them only when intake turned the AI module on.
