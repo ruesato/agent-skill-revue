@@ -23,7 +23,7 @@ Keep conversation turns and reports direct, concrete, and free of generic AI phr
 - **Cut filler constructions.** No trailing "-ing" phrases that add no fact ("...ensuring clarity", "...highlighting the gap"). No "not just X, but Y". Say "is" or "has", not "serves as", "stands as", "boasts", or "features". Say "to", not "in order to". Delete "it is important to note that".
 - **Active voice.** Name who or what acts unless the actor is unknown or irrelevant.
 - **One idea per sentence in prose.** Split long sentences in Top findings, Challenges, and Why this rating. Keep table cells tight and scannable.
-- **No mid-sentence em dashes as asides.** Use a period or a comma. Trailing citation parentheses such as `(Finding 1, severity 3 of 4)` and numeric ranges such as `0-4` stay.
+- **No mid-sentence em dashes as asides.** Use a period or a comma. Trailing citation parentheses such as `(Finding 1, Severity 2, major)` and numeric ranges such as `0-4` stay.
 - **Do not pad lists to three.** List only the findings, strengths, or pushbacks that earned a spot.
 - **No redundant bold labels.** Structured lead-ins (`Fix:`, `You said:`, `**Reviewed:**`) stay, but never follow a bold label by repeating the same words.
 - **Clean formatting.** Use sentence-case headings, straight quotes, and no decorative emojis.
