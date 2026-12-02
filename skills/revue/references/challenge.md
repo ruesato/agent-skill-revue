@@ -50,7 +50,7 @@ Status: **open**, **asked**, **holds** (the answer supports the design), **findi
 
 A challenge that became a finding appears once, as the finding.
 
-**Decided on purpose.** When a concern, drift item or baseline-against-redesign omission rests on something that looks deliberate, ask CH11 before rating it. A yes that names who decided and gives a reason (a process such as "explored options with stakeholders" counts if it names who) makes the entry **decided**: a recorded decision. A yes missing either part closes as **unresolved**.
+**Decided on purpose.** When a concern, drift item or baseline-against-redesign omission rests on something that looks deliberate, ask CH11 before rating it. A yes that names who decided and gives a reason (a trade-off, constraint, or process such as "explored options with stakeholders" counts if it names who; a meeting date alone does not) makes the entry **decided**: a recorded decision. If a yes gives only who or only why, ask one brief follow-up for the missing half; if still missing, close as **unresolved**. On pure design-vs-build drift with no UX-harm finding behind it, a clear directional answer such as "code is definitive" or "design is definitive" settles the drift direction without needing a separate who/why probe ([system-fit.md](system-fit.md)).
 - No finding behind it (nothing observed shows harm): the entry is reported in the "Decided on purpose" block as "decided by {who}: {reason}".
 - A finding behind it (observed or answered evidence on a criterion): the finding stays, with the same score and severity, and its row carries "decided by {who}: {reason}". Deciding does not lower a score or a severity; the reader sees it is settled and can choose to accept the cost. Do not repeat it in the block.
 
