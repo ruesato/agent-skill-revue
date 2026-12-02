@@ -156,9 +156,11 @@ No score comparison while the overall score is uncalibrated.
 Run a moderated test with about five target users on {up to three top flagged flows}, with tasks {…}, watching for {Finding N, …}. Expert review finds only part of what user testing finds.
 
 ## 15. Sources
-| Source | URL | Date (published / checked) |
-|---|---|---|
-| {name} | {url} | {date} |
+List every source behind a scored finding or applied threshold, using verified URLs from `source-register.md` or the criteria files.
+
+| Source | Applied to | Tier | URL | Date (published / checked) |
+|---|---|---|---|---|
+| {name} | {Finding N, … / rubric method} | {Standard / Empirical law / Heuristic / Analogy / Rubric judgment} | {url} | {date} |
 ```
 
 ## Field definitions
@@ -174,6 +176,7 @@ Run a moderated test with about five target users on {up to three top flagged fl
 | Why this rating | One or two sentences linking the factors and context to the severity. |
 | Recommendation | A concrete change in one sentence; laws may explain it but are never the finding. |
 | Quality grade | Outcome-evidence quality, A/B/C. Never a SUS letter grade. |
+| Source tier | Plain evidence strength for each cited source: Standard (e.g. WCAG 2.2 AA or legal bar), Empirical law (measured regularity with scope limits), Heuristic (established design guideline or method), Analogy (useful lens, never scored alone), or Rubric judgment (uncalibrated review band). |
 
 ## Top-findings example (invented)
 
