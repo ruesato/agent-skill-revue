@@ -35,16 +35,18 @@ AI criteria (AI01-AI12) are in [ai-module.md](ai-module.md).
 | U | Needs an interview answer. |
 | Ud | Intent stated in a doc. Counts as U for context and goals, and as I for claims about design behavior until the design shows it. |
 
-Each criterion lists its class per source type. With several sources, take the strongest class (design choice).
+Each criterion lists its class per source type. With several sources, take the strongest class (design choice). When both design and a running web build provide observed (`O`) evidence and disagree:
+- **Implements design mode:** the running build governs UX scoring (it is what users experience), and the mismatch is logged in the Fit block ([system-fit.md](system-fit.md)) with direction and owner.
+- **Current baseline mode** (build is current production, design is a proposed new version): score the design, and still log differences against the build in the Fit block so unintended omissions or regressions are caught.
 
 Challenge entries use these classes plus **J**, reviewer judgment. J is report-only and never scored ([challenge.md](challenge.md)).
 
 ## Evidence by source type
 
-| | Figma | Screenshots | Doc (brief, PRD, spec) | Code (not in v1) |
+| | Figma | Screenshots | Doc (brief, PRD, spec) | Build (web app; code quality out of scope) |
 |---|---|---|---|---|
-| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, annotations (comments are not readable through the MCP), prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Semantics, states, validation, keyboard behavior |
-| Cannot show | Hit areas unless drawn, real behavior, semantics, latency, keyboard model | Frame scale (ask), hidden states, exact tokens, behavior | Whether the design delivers it | Field performance, real users |
+| Adds | Layers, variables and tokens (exact colors and sizes), auto-layout, annotations and component descriptions (unconfirmed `Ud`; comments unreadable via MCP), prototype links, state variants | Pixels: layout, copy, sampled color | Intent, users, goals, requirements, sometimes metrics | Rendered flows and states, live contrast and hit areas, reflow/text spacing, keyboard order, focus visibility, accessibility tree, active animations, console/network failures |
+| Cannot show | Hit areas unless drawn, real behavior, semantics, latency, keyboard model | Frame scale (ask), hidden states, exact tokens, behavior | Whether the design delivers it | Real field performance (lab timing only), screen-reader announcement behavior, real users, native mobile apps |
 
 Treat Paper as Figma when its structured data is readable, otherwise as screenshots (design choice).
 
@@ -55,12 +57,12 @@ Use when a criterion's own anchors don't settle the case.
 | Score | Meaning | Worst finding |
 |---|---|---|
 | 4 | No problems found | none |
-| 3 | Cosmetic issues only | severity 1 |
-| 2 | Minor problems that slow or confuse some users | severity 2 |
-| 1 | A major problem on a core path | severity 3 |
-| 0 | A catastrophe: blocks a task or causes serious harm | severity 4 |
+| 3 | Cosmetic issues only | Severity 4 (cosmetic) |
+| 2 | Minor problems that slow or confuse some users | Severity 3 (minor) |
+| 1 | A major problem on a core path | Severity 2 (major) |
+| 0 | Critical (catastrophe): blocks a task or causes serious harm | Severity 1 (critical) |
 
-Severity levels follow Jakob Nielsen's 0-4 severity ratings (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994). Mapping them to scores is a design choice and uncalibrated. An anchor of 0 describes a blocker or serious harm (severity 4). Anchors for lesser problems stop at 1.
+Severity levels are inspired by Jakob Nielsen's four usability-problem levels and three factors (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994), reordered to match current engineering severity scales so Severity 1 (critical) is worst and Severity 4 (cosmetic) is lowest. Mapping them to criterion scores is a design choice and uncalibrated. An anchor of 0 describes a blocker or serious harm (Severity 1, critical). Anchors for lesser problems stop at 1.
 
 ## Laws and maxims
 

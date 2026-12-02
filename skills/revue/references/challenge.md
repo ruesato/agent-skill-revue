@@ -28,7 +28,7 @@ In stage 3, check every group. Each gets at least one register entry or the line
 | People | Users the design doesn't draw: occasional, new, expert, delegates acting for someone, disabled people, people offline or on poor connections, other languages, people affected who never use it |
 | Framing and scope | What the design solves versus what was asked; the journey before and after these screens; what the brief leaves out |
 | Decisions and assumptions | Choices with no stated reason; reasons that don't follow; claims with no source; implicit assumptions (words like "always", "typically", "users know"): how valid each is, and what breaks if it is wrong; choices with a signal of intent (an annotation, a brief line, the same treatment on several screens, or the user's own words such as "intentional"): ask whether they were decided on purpose. A missing feature is a signal only when it repeats on three or more controls |
-| Conflicts | Brief against design; requirement against requirement; screen against screen (same label, different behavior); flow against flow; an answer against the design |
+| Conflicts | Brief against design; requirement against requirement; screen against screen (same label, different behavior); flow against flow; design against build (including features present in a current-baseline build that are absent or changed in a new design); an answer against the design or build |
 | States and edge cases | Extreme data (none, one, thousands, very long); permissions and roles; concurrent use; interruption and resume; outages of anything the design depends on; first use versus hundredth use; dates and time zones; translated and long content. Loading, error, empty, focus and reflow stay with their criteria (missing = X) and also get an entry here so the report asks for them |
 | Consequences | What people do differently if the design works, and whether that undoes a goal; what it makes easy that should be hard (destructive, costly, irreversible); what it makes hard that should be easy; misuse; what strains first at ten times the use |
 
@@ -50,7 +50,7 @@ Status: **open**, **asked**, **holds** (the answer supports the design), **findi
 
 A challenge that became a finding appears once, as the finding.
 
-**Decided on purpose.** When a concern rests on something that looks deliberate, ask CH11 before rating it. A yes that names who decided and gives a reason (a process such as "explored options with stakeholders" counts if it names who) makes the entry **decided**: a recorded decision. A yes missing either part closes as **unresolved**.
+**Decided on purpose.** When a concern, drift item or baseline-against-redesign omission rests on something that looks deliberate, ask CH11 before rating it. A yes that names who decided and gives a reason (a trade-off, constraint, or process such as "explored options with stakeholders" counts if it names who; a meeting date alone does not) makes the entry **decided**: a recorded decision. If a yes gives only who or only why, ask one brief follow-up for the missing half; if still missing, close as **unresolved**. On pure design-vs-build drift with no UX-harm finding behind it, a clear directional answer such as "code is definitive" or "design is definitive" settles the drift direction without needing a separate who/why probe ([system-fit.md](system-fit.md)).
 - No finding behind it (nothing observed shows harm): the entry is reported in the "Decided on purpose" block as "decided by {who}: {reason}".
 - A finding behind it (observed or answered evidence on a criterion): the finding stays, with the same score and severity, and its row carries "decided by {who}: {reason}". Deciding does not lower a score or a severity; the reader sees it is settled and can choose to accept the cost. Do not repeat it in the block.
 
@@ -60,7 +60,7 @@ Stages: build in 3, flow by flow, asking each flow's entries before the next; as
 
 ## Ranking and limits
 
-Keep an entry when its answer could change a top task, a goal, or a finding of severity 2 or more. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
+Keep an entry when its answer could change a top task, a goal, or a finding of Severity 3 (minor) or worse. Rank by stakes (top task, stated goal or high-stakes card field 3; other 2; peripheral 1), then by basis (O and Ud, then U and I, then J). Design choice, uncalibrated.
 
 Interview: pace questions as [interview-bank.md](interview-bank.md) section A says, and keep going while the next entry passes the test and answers stay substantive; stage 9 asks stakes-3 entries that stage 4 left unasked, so a limit never sends them straight to the report as open questions.
 

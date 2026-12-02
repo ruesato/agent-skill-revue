@@ -2,7 +2,7 @@
 
 L01-L07. Score each 0-4, or mark it not assessable or N/A with a reason. Cite a law only as the explanation inside an observed finding; never "violates X's law".
 
-**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic, 2 minor, 1 major on a core path, 0 catastrophe. Counts and ratios marked "inference" are judgment bands with no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Never a basis: Zeigarnik memory effect, choice overload as a general rule, the three-click rule, 7±2 for menus.
+**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic (Severity 4), 2 minor (Severity 3), 1 major on a core path (Severity 2), 0 critical/catastrophe (Severity 1). Counts and ratios marked "inference" are judgment bands with no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Never a basis: Zeigarnik memory effect, choice overload as a general rule, the three-click rule, 7±2 for menus.
 
 ### L01 Choice-set design · CL
 **Look at:** at each decision point, the count of equal-weight choices (nav items, CTAs, options, chips), their order or grouping, and any highlighted default.
@@ -15,7 +15,7 @@ L01-L07. Score each 0-4, or mark it not assessable or N/A with a reason. Cite a 
 | 1 | More than 12, flat and unordered. |
 | 0 | Many competing calls to action with no hierarchy. |
 
-Cut-offs are inference. Hick-Hyman (choice time grows with the log of equally likely options) holds for simple reaction tasks; practice and ordering weaken it, and it does not mean "keep to 7". Large sets matter more when options are complex and preferences unclear [SGT10]: look for defaults, filters, comparison. Evidence: Fig O · Shot O · Doc X. Lift: C-L01. Sources: [LC98], [SGT10].
+Cut-offs are inference. Hick-Hyman (choice time grows with the log of equally likely options) holds for simple reaction tasks; practice and ordering weaken it, and it does not mean "keep to 7". Large sets matter more when options are complex and preferences unclear [SGT10]: look for defaults, filters, comparison. Evidence: Fig O · Shot O · Doc X · Build O. Lift: C-L01. Sources: [LC98], [SGT10].
 
 ### L02 Visual hierarchy, emphasis and minimalism · CF/CL
 Tags: Nielsen 8 Aesthetic and minimalist design. **Look at:** per view, the number of high-weight or saturated elements; one dominant primary action; whether adjacent hierarchy levels differ at a glance; key content within the first two screenfuls. Use a squint or grayscale test.
@@ -28,7 +28,7 @@ Tags: Nielsen 8 Aesthetic and minimalist design. **Look at:** per view, the numb
 | 1 | Emphasis spread across many elements, or adjacent levels hard to tell apart. |
 | 0 | No hierarchy, or emphasis on non-task elements (ads, decoration). |
 
-Treat the fold as soft: NN/g measured about 57% of viewing time above it and 74% within the first two screenfuls (2018, 120 participants) [NNG-S]. Von Restorff (distinct items are remembered) and Weber's law (noticeable change scales with the base) are analogies for UI [HUNT]. Evidence: Fig O · Shot O · Doc X. Lift: rarely needed; C-L02. Sources: [NNG-H], [NNG-S], [HUNT].
+Treat the fold as soft: NN/g measured about 57% of viewing time above it and 74% within the first two screenfuls (2018, 120 participants) [NNG-S]. Von Restorff (distinct items are remembered) and Weber's law (noticeable change scales with the base) are analogies for UI [HUNT]. Evidence: Fig O · Shot O · Doc X · Build O. Lift: rarely needed; C-L02. Sources: [NNG-H], [NNG-S], [HUNT].
 
 ### L03 Grouping and alignment · CF
 **Look at:** gaps within groups versus between groups (auto-layout values), containers, alignment, label-to-field distance, spacing scale.
@@ -41,7 +41,7 @@ Treat the fold as soft: NN/g measured about 57% of viewing time above it and 74%
 | 1 | Groups unclear across the view. |
 | 0 | Equal spacing everywhere; no grouping cue. |
 
-No published gap ratio exists; a between-to-within ratio of about 1.5-2 is inference, a prompt to look, not a pass line. Evidence: Fig O (auto-layout) · Shot O~ · Doc X. Lift: none. Sources: [WAG12], [BS].
+No published gap ratio exists; a between-to-within ratio of about 1.5-2 is inference, a prompt to look, not a pass line. Evidence: Fig O (auto-layout) · Shot O~ · Doc X · Build O (computed spacing). Lift: none. Sources: [WAG12], [BS].
 
 ### L04 Task efficiency and flexibility · TF
 Tags: Nielsen 7 Flexibility and efficiency of use; minimal actions [BS]. **Look at:** each top task as an operator string (taps, keystrokes, pointing moves, decisions, waits); avoidable steps; defaults; shortcuts and bulk actions; decisions the system could make itself.
@@ -54,7 +54,7 @@ Tags: Nielsen 7 Flexibility and efficiency of use; minimal actions [BS]. **Look 
 | 1 | 4+ avoidable steps, or a mandatory detour. |
 | 0 | The task cannot be completed, or needs backtracking. |
 
-Report operator counts and relative differences between variants, never seconds [KLM]. Step thresholds and "fewest the domain allows" (judged against comparable products) are inference. Tesler's maxim (complexity moves, it doesn't vanish) may explain a tally of decisions pushed to users. Evidence: Fig O (prototype) · Shot O~ · Doc X. Lift: G2, C-L04. Sources: [KLM], [NNG-H], [BS].
+Report operator counts and relative differences between variants, never seconds [KLM]. Step thresholds and "fewest the domain allows" (judged against comparable products) are inference. Tesler's maxim (complexity moves, it doesn't vanish) may explain a tally of decisions pushed to users. Evidence: Fig O (prototype) · Shot O~ · Doc X · Build O (live operator counts). Lift: G2, C-L04. Sources: [KLM], [NNG-H], [BS].
 
 ### L05 Navigation structure, depth and disclosure · LD
 **Look at:** core versus advanced split; disclosure levels; flyout depth, row height and diagonal tolerance; current-location indicator; dead ends.
@@ -67,7 +67,7 @@ Report operator counts and relative differences between variants, never seconds 
 | 1 | A required step hidden behind disclosure, three or more levels, or hover paths under 24 px that need precision. |
 | 0 | Critical information or a key task cannot be reached through the navigation. |
 
-The two-level limit is an NN/g guideline based on observation [NNG-PD]. The steering law applies only to nested menus, sliders and narrow tracks; otherwise that part is N/A [NNG-SL]. The 24 px path cut-off borrows the WCAG target floor (inference). Evidence: Fig O~ (hover-intent behavior X) · Shot O~ · Doc I. Lift: C-L05. Sources: [NNG-PD], [NNG-SL], [LC98].
+The two-level limit is an NN/g guideline based on observation [NNG-PD]. The steering law applies only to nested menus, sliders and narrow tracks; otherwise that part is N/A [NNG-SL]. The 24 px path cut-off borrows the WCAG target floor (inference). Evidence: Fig O~ (hover-intent behavior X) · Shot O~ · Doc I · Build O (live menus, hover-intent and navigation depth). Lift: C-L05. Sources: [NNG-PD], [NNG-SL], [LC98].
 
 ### L06 Scannability of text content · CL
 N/A for UIs with little text. **Look at:** headings that lead with meaningful words; chunking; key points in the first two paragraphs; lists, bold keywords, informative link text.
@@ -80,7 +80,7 @@ N/A for UIs with little text. **Look at:** headings that lead with meaningful wo
 | 1 | Long blocks of unformatted text. |
 | 0 | A wall of text with the key information buried. |
 
-The F-pattern is a failure NN/g observed on unformatted text, not a layout rule; don't score "put key content top-left" [NNG-FP]. For length budgets, adults read English non-fiction silently at about 238 words per minute [BRYS]. Evidence: Fig O · Shot O · Doc O. Lift: C-L06. Sources: [NNG-FP], [BRYS].
+The F-pattern is a failure NN/g observed on unformatted text, not a layout rule; don't score "put key content top-left" [NNG-FP]. For length budgets, adults read English non-fiction silently at about 238 words per minute [BRYS]. Evidence: Fig O · Shot O · Doc O · Build O. Lift: C-L06. Sources: [NNG-FP], [BRYS].
 
 ### L07 Form structure and checkout friction · TF/CE
 N/A without forms. **Look at:** column layout; label position and persistence; placeholder use; optional-field marking; requirements stated before entry; whether each field has a stated need; for commerce, total cost before payment.
@@ -93,7 +93,7 @@ N/A without forms. **Look at:** column layout; label position and persistence; p
 | 1 | Unneeded fields plus inline-only or vanishing labels and no specific error text, or placeholder-only labels with color-only errors and unneeded fields together. |
 | 0 | The form cannot be completed or submitted with the information the user has (for example, errors the user cannot perceive block submission). |
 
-No field-count threshold (no citable source). Guideline-compliant forms were submitted error-free on the first try 78% of the time versus 42% (Seckler et al., CHI 2014, one-try submissions; as reported on the NN/g page, not checked against the paper) [NNG-F]. Total cost before payment is our own conclusion, consistent with H13. Evidence: Fig O · Shot O · Doc I. Lift: C-L07. Sources: [NNG-F], [GOVUK].
+No field-count threshold (no citable source). Guideline-compliant forms were submitted error-free on the first try 78% of the time versus 42% (Seckler et al., CHI 2014, one-try submissions; as reported on the NN/g page, not checked against the paper) [NNG-F]. Total cost before payment is our own conclusion, consistent with H13. Evidence: Fig O · Shot O · Doc I · Build O (live labels, validation and submission). Lift: C-L07. Sources: [NNG-F], [GOVUK].
 
 ## Sources
 
