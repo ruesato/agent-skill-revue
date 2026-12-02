@@ -40,7 +40,7 @@ The blind first read (`revue:first-read`) runs in a forked subagent that asks no
 
 - Complete Stage 1 server startup, consent and any Rung 0 sign-in **before** calling `revue:first-read`.
 - Pass `revue:first-read` the live URL (plus any design sources, brief and `context.md`), instructing it to take read-only baseline observations only (no interactive prompts, no file writes, no destructive clicks). When the forked subagent cannot share the browser MCP session, capture one read-only baseline accessibility snapshot and full-page screenshot in Stage 1 and pass those files to `revue:first-read` instead.
-- Run the interactive two-tier walk, forced states, multi-width checks and evidence screenshots in the **main session** during Stages 3 and 8.
+- Run the budgeted interactive walk, forced states, multi-width checks and evidence screenshots in the **main session** during Stages 3 and 8.
 
 ## 4. Browser capabilities and fallback
 
@@ -66,17 +66,20 @@ Browser-tool guardrails:
 
 **Fallback without a browser tool:** ask the user for exported 1x screenshots of key screens and states with viewport widths, treat them as Screenshots ([rubric.md](rubric.md)), and record which live checks could not be run.
 
-## 5. Two-tier walk budget
+## 5. Walk budget
 
-Testing every state across every width and setting explodes quickly. Budget walks by the ranked flow list from Stage 3:
+Automated DOM and reflow checks are cheap per screen; driving forced states across every flow is what eats turns and context. Budget walks by separating automated screen checks from interactive flow depth, matching the context card's cap of up to 3 top tasks:
 
-- **Top 1–2 primary flows (full matrix):**
-  - Widths: desktop (matching design frame width, e.g. 1440 px) and mobile (`375 px` and `320 px` reflow).
+- **Every unique reviewed screen (automated pass, Section 6):**
+  - Computed contrast, target sizes and gaps, typography and line length, ARIA structure and nested-interactive check.
+  - `320 px` reflow, 200% text zoom and WCAG 1.4.12 text-spacing overrides.
+  - Emulated settings: `prefers-reduced-motion: reduce`, dark/light scheme (if supported), `forced-colors: active`.
+- **Top tasks on the context card — up to 3 (full interactive matrix):**
+  - Widths: desktop (matching design frame width, e.g. 1440 px) and mobile (`375 px`).
   - Keyboard and focus walk (Section 6).
-  - Text zoom to 200% and WCAG 1.4.12 text-spacing overrides (Section 6).
   - Forced states (prefer project fixtures/mocks): empty/zero-result, loading/slow, offline/failed request, very long text, many items, invalid input/URL, interruption (back/forward/refresh mid-task).
   - Account matrix (when auth exists): signed out, signed in, failed sign-in, expired session, and whether work entered signed out carries over after sign-up.
-  - Emulated settings: `prefers-reduced-motion: reduce`, dark/light scheme (if supported), `forced-colors: active`.
+  - If a large app has more than 3 critical flows, ask the user at intake which 3 get the full forced-state walk and record the rest in walk coverage.
 - **Secondary flows (smoke pass):**
   - Default desktop width and mobile width, happy path, plus any specific risk or contradiction already on the register.
 
