@@ -27,6 +27,7 @@ Read each stage in [references/flow.md](references/flow.md) first (links all cri
 ## Always
 
 - Save as you go ([saved-review.md](references/saved-review.md)).
+- Follow [writing.md](references/writing.md) in conversation and edit the final report against it.
 - Score observed or answered evidence only; unscored without evidence; unanswered interview-dependent criteria cap at 2.
 - Keep challenges unscored until evidence arrives; change severity only on new facts, recording disagreement.
 - Laws explain findings; never cite a law as the finding.

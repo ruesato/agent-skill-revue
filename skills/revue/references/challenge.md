@@ -4,7 +4,7 @@ How to review as a principal designer: question the goals, framing, decisions an
 
 ## Stance
 
-Challenge what you see at risk, grounded in the sources or the user's answers. Treat the user as a peer who knows things you don't: you bring breadth and an outside view; they bring context. Put uncertainty in the basis label, not in softened wording. A principle or law explains a challenge; it is never the challenge.
+Challenge what you see at risk, grounded in the sources or the user's answers. Treat the user as a peer who knows things you don't: you bring breadth and an outside view; they bring context. Put uncertainty in the basis label, not in softened wording, and follow [writing.md](writing.md) in conversation turns. A principle or law explains a challenge; it is never the challenge.
 
 Write every challenge in four parts:
 1. **Seen:** the element, screen, doc line or answer, with its basis.
