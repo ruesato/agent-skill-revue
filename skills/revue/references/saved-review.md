@@ -14,6 +14,7 @@ One folder per review: `.revue/{review}/` in the working directory, `{review}` a
 | `register.md` | Flow list, inventory, evidence classes, challenge register | Stage 3 on |
 | `findings.md` | Criterion results, findings and Fit items | As each pass in stages 6-9 ends |
 | `report.md` | The report | Stage 10 |
+| `learning-guide.md` | Companion UX learning guide created on demand by `/revue:learn` (never modifies `state.md` or `report.md`) | On demand after stage 10 |
 | `evidence/` | Local per-finding build screenshots (optional; never committed; copy or link here if the browser tool restricts writes to its own output root) | Stages 3 and 8 (main session only) |
 
 Give the blind first read the sources and the text of `context.md`. Never give it this folder, `evidence/` or `answers.md`.
