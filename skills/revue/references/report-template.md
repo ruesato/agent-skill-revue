@@ -2,7 +2,7 @@
 
 Fill the sections in this order. Replace every `{placeholder}`. If a section's condition is false, keep its heading and write one line saying why. Rules for every number are in [scoring.md](scoring.md). Rules for the Fit block are in [system-fit.md](system-fit.md).
 
-**Reading level and plain words.** Write the whole report in plain words for the design and engineering team — **no cryptic abbreviations**. Spell out "Finding 1" and "Challenge 5" instead of `F1` and `C5`, full criterion and dimension names instead of `H01` and `TF`, plain evidence words ("Seen in frames", "Seen in build", "Seen in both", "Your answer", "Stated, not drawn") instead of `O / O~ / U / Ud / I`, plain impact words ("Most users; blocks or harms; every time") instead of `F / I / P`, and plain pass names ("principles check", "walkthrough", "persona pass") instead of `A / B / C`. Define any term of art on first use. In Top findings and Challenges, lead with what people see and what it costs them; put trailing references in parentheses at the end.
+**Reading level and plain words.** Write the whole report in plain words for the design and engineering team — **no cryptic abbreviations**. Spell out "Finding 1" and "Challenge 5" instead of `F1` and `C5`, full criterion and dimension names instead of `H01` and `TF`, plain evidence words ("Seen in frames", "Seen in build", "Seen in both", "Your answer", "Stated, not drawn") instead of `O / O~ / U / Ud / I`, plain impact words ("Most users; blocks or harms; every time") instead of `F / I / P`, and plain pass names ("principles check", "walkthrough", "persona pass") instead of `A / B / C`. Always pair numeric severity with its plain-word level (`Severity 1, critical`, `Severity 2, major`, `Severity 3, minor`, `Severity 4, cosmetic`) so the engineering order (1 is worst) is unmistakable. Define any term of art on first use. In Top findings and Challenges, lead with what people see and what it costs them; put trailing references in parentheses at the end.
 
 ```markdown
 # User experience review: {design or app name}
@@ -20,14 +20,14 @@ Fill the sections in this order. Replace every `{placeholder}`. If a section's c
 
 | Score | Range | Coverage | Confidence | Cap applied |
 |---|---|---|---|---|
-| {n} out of 100 (or "No headline number: coverage below 50%") | {low} to {high} | {n}% of the weighted criteria were scored | {Score and range / Provisional: reason / No headline number} | {Finding N (severity n on a main task) limits the score to 74 or 49, or none} |
+| {n} out of 100 (or "No headline number: coverage below 50%") | {low} to {high} | {n}% of the weighted criteria were scored | {Score and range / Provisional: reason / No headline number} | {Finding N (Severity 2, major, on a main task) limits the score to 74, or Finding N (Severity 1, critical) limits the score to 49, or none} |
 
 Dimension weights: {dimension names and decimal weights}. Context multipliers: {confirmed context and multiplier, or none}.
 
 Range note: {which unscored criteria were set to 2 and 4 to compute the range; note that the range does not cover problems the review missed.}
 
 ## 3. Top findings
-1. {What the person sees and what it costs them}. Fix: {recommendation}. (Finding 1, severity {n} of 4{, disputed})
+1. {What the person sees and what it costs them}. Fix: {recommendation}. (Finding 1, Severity {1-4}, {critical / major / minor / cosmetic}{, disputed})
 2. …
 3. …
 
@@ -54,17 +54,17 @@ First read: {blind — separate agent read sources without seeing your expectati
 Also on the challenge list: {one-line summaries with trailing "(Challenge n)", or none}. At most two entries rest on reviewer judgment alone; none is scored.
 
 ## 5. Findings
-How to read the table: severity runs from 1 (cosmetic) through 2 (minor) and 3 (major) to 4 (catastrophe). Evidence labels are plain words ("Seen in frames", "Seen in build", "Seen in both", "Your answer", "Stated, not drawn").
+How to read the table: severity follows engineering order, from Severity 1 (critical, must fix before release) through Severity 2 (major) and Severity 3 (minor) to Severity 4 (cosmetic). Evidence labels are plain words ("Seen in frames", "Seen in build", "Seen in both", "Your answer", "Stated, not drawn").
 
 | Finding | Title | Scored on | Source and owner | Evidence | Who it affects, how badly, how often | Severity | Why this rating | Recommendation |
 |---|---|---|---|---|---|---|---|---|
-| Finding 1 | {…} | {full criterion name}; also relates to {tags} | {Design / Build / Both}; owner: {Design / System / Build / Vendor} | {plain evidence and screen/element} | {Most / Some / Rare}; {blocks or harms / slows / cosmetic}; {every time / once} | {n}, {level} ({principles check n, walkthrough n}{; disputed}) | {One or two sentences linking factors and context; include "Decided by {who}: {reason}" or "User disagrees: {reason}" when applicable} | {Concrete change in one sentence} |
+| Finding 1 | {…} | {full criterion name}; also relates to {tags} | {Design / Build / Both}; owner: {Design / System / Build / Vendor} | {plain evidence and screen/element} | {Most / Some / Rare}; {blocks or harms / slows / cosmetic}; {every time / once} | Severity {n}, {critical / major / minor / cosmetic} (principles check {n}, walkthrough {n}{; disputed}) | {One or two sentences linking factors and context; include "Decided by {who}: {reason}" or "User disagrees: {reason}" when applicable} | {Concrete change in one sentence} |
 
 To verify (inferred, not scored):
 - {Claim and what would confirm it}
 
 ## 6. Dimensions
-Each dimension groups related criteria. Dimension scores run from 0 to 100; criterion scores run from 0 to 4 (4 no problems found, 3 cosmetic only, 2 minor, 1 major, 0 catastrophe).
+Each dimension groups related criteria. Dimension scores run from 0 to 100; criterion scores run from 0 to 4 (4 no problems found, 3 cosmetic only, 2 minor, 1 major, 0 critical).
 
 | Dimension | Score | Coverage | In the score? | Main findings |
 |---|---|---|---|---|
@@ -165,16 +165,16 @@ Run a moderated test with about five target users on {up to three top flagged fl
 
 | Field | Definition |
 |---|---|
-| Finding / Challenge | Spelled out as "Finding 1", "Challenge 5". Findings are ordered by severity, then frequency. A challenge that became a finding appears once, as the finding. |
+| Finding / Challenge | Spelled out as "Finding 1", "Challenge 5". Findings are ordered by severity (Severity 1 first), then frequency. A challenge that became a finding appears once, as the finding. |
 | Scored on | The one criterion the finding is scored on (full name), plus related criterion tags. |
 | Source and owner | Where observed (`Design`, `Build`, `Both`) and who owns the fix (`Design`, `System`, `Build`, or `Vendor` for embedded third-party UI). |
 | Evidence | Plain-word evidence label and the specific screen, state or element. Challenges may also rest on reviewer judgment alone (report-only, never scored, at most two in a report). |
 | Who it affects, how badly, how often | Frequency (rare / some / most), impact (cosmetic / slows / blocks or harms), persistence (once / repeated). |
-| Severity | Merged severity from 0 to 4 with level word and each pass's rating in plain words; "disputed" when passes differ by 2 or more. |
+| Severity | Merged severity on the 1-4 engineering scale (Severity 1 critical to Severity 4 cosmetic), always paired with its plain-word level, plus each pass's rating in plain words; "disputed" when passes differ by 2 or more. |
 | Why this rating | One or two sentences linking the factors and context to the severity. |
 | Recommendation | A concrete change in one sentence; laws may explain it but are never the finding. |
 | Quality grade | Outcome-evidence quality, A/B/C. Never a SUS letter grade. |
 
 ## Top-findings example (invented)
 
-1. The Submit button turns grey with no explanation when the receipt photo is missing, so people cannot tell what to fix. Fix: say what is missing beside the button. (Finding 1, severity 3 of 4)
+1. The Submit button turns grey with no explanation when the receipt photo is missing, so people cannot tell what to fix. Fix: say what is missing beside the button. (Finding 1, Severity 2, major)

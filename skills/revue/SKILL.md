@@ -20,7 +20,7 @@ Read each stage in [references/flow.md](references/flow.md) first (links all cri
 5. **Read-back.** User confirms or corrects, including differing reads.
 6. **Heuristic evaluation.** Every H criterion scored or given a reason, citing evidence.
 7. **Laws and guidelines.** Every L criterion scored or given a reason.
-8. **Measurable checks.** Every M criterion scored or given a reason; provisional on stage 6 severity 3-4 structural problems.
+8. **Measurable checks.** Every M criterion scored or given a reason; provisional on stage 6 Severity 1-2 (critical or major) structural problems.
 9. **Follow-up.** No criterion capped for an unasked question ("don't know" closes; "answer later" does not).
 10. **Report.** Every [report-template.md](references/report-template.md) section filled.
 

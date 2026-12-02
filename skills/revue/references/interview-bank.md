@@ -41,7 +41,7 @@ Use when no brief exists. At most 7 questions, sent together as one short intake
 | G3 | "Which platforms and devices is it for?" Probes: "Where and in what conditions do people use it?" "What scale are these frames at?" (only when the source does not show it) | H12, M03, M04, M05; context multipliers. Ask scale only when the source does not show it |
 | G4 | "What stage is this design at, and what has been decided versus still open?" | Which findings are actionable; scope |
 | G5 | "Does any part of the product generate content, recommend, act for the user or classify people using a model?" Probe: "Which markets or rules apply?" | AI module on/off; H13, AI02; accessibility bar |
-| G6 | "What do you want this review to focus on, and what would stop a launch?" | Scope; what counts as severity 4 |
+| G6 | "What do you want this review to focus on, and what would stop a launch?" | Scope; what counts as Severity 1 (critical) |
 | G7 | "If someone gets something wrong or misreads this, what happens to them and to you?" | Risk level; persona-pass decision; context multipliers |
 
 **Context-of-use card** (complete before stage 3):
@@ -180,7 +180,7 @@ After confirmation: update evidence classes, re-open any hypothesis an answer to
 **Stage 9 (after follow-up):**
 
 > Here are the top findings after your answers.
-> 1. **[What people see and what it costs them]** (Finding [n]): seen at [where]; severity [0-4] of 4 because [how often, how much it costs, whether it repeats]; **changed by your answer:** [yes/no, how]
+> 1. **[What people see and what it costs them]** (Finding [n]): seen at [where]; Severity [1-4], [critical / major / minor / cosmetic] because [how often, how much it costs, whether it repeats]; **changed by your answer:** [yes/no, how]
 > (repeat for 3-5 findings)
 >
 > **Re-scored:** [criteria whose result moved, and why]. **Provisional:** [screens or flows, and what would trigger a re-check].
