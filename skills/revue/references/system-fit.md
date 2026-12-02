@@ -29,7 +29,7 @@ Compare each reviewed design screen with its built counterpart at the same viewp
 
 **Owner:** `design`, `system`, or `build`.
 
-**Decided-on-purpose gate (CH11):** Before rating any drift item or baseline-vs-redesign omission that looks deliberate (an annotation, a brief note, a repeated pattern, or a clean intentional removal), ask CH11 ([challenge.md](challenge.md)): was this decided on purpose, who decided, and what did they weigh? Record confirmed answers as `decided by {who}: {reason}` so the team knows it is settled without hiding the gap.
+**Decided-on-purpose gate (CH11):** Before rating any drift item or baseline-vs-redesign omission that looks deliberate (an annotation, a brief note, a repeated pattern, or a clean intentional removal), ask CH11 ([challenge.md](challenge.md)): was this decided on purpose, who decided, and what did they weigh? Record confirmed answers as `decided by {who}: {reason}` so the team knows it is settled without hiding the gap. On pure design-vs-build drift with no UX-harm finding behind it, a clear directional answer such as "code is definitive" or "design is definitive" settles the drift direction without needing a separate who/why probe.
 
 **States, widths and copy:**
 - **States:** list states the build has that no frame draws (design to-draw list) and states drawn in frames that are not built (build backlog).

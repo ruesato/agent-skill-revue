@@ -12,7 +12,7 @@ Confirm all of the following with the user before starting a server or opening a
    - **Implements design:** the build is an implementation of the design under review. Rendered build behavior governs UX scoring where observed design and build disagree; mismatches go to the Fit block ([system-fit.md](system-fit.md)).
    - **Current baseline:** the build is the existing product and the design is a proposed new version. Score the design, and still log differences against the build in the Fit block so unintended feature omissions or regressions are caught.
    - **Build only:** no design files. Score UX criteria from the build and run system fit if a system is supplied.
-2. **Environment and consent:** local dev server or dedicated test instance only. Ask before starting any process, running a command or opening a browser.
+2. **Environment and consent:** local dev server or dedicated test instance only. Ask before starting any process, running a command or opening a browser. Check `README.md` and `package.json` for alternate HTTPS or auth-enabled dev scripts before assuming the default `dev` command; if a package-manager version shim fails, fall back to the local binary (for example `./node_modules/.bin/vite`).
 3. **Backend and telemetry check:** ask whether localhost talks to a live or staging backend, real analytics, transactional email or external webhooks. Agree which actions are read-only and which writes (if any) are allowed.
 4. **Hard safety rules:**
    - Local or test instances only; never point at production.
@@ -29,7 +29,7 @@ Start at **Rung 0**. Move up only with explicit user approval. At every rung: us
 
 | Rung | How it works | Exposure and rules |
 |---|---|---|
-| **0 (default)** | You open the login URL in the browser; the user signs in by hand during Stage 1 setup. You never see the password. | Lowest. Wait for the user to confirm sign-in before continuing. |
+| **0 (default)** | You open the login URL in the browser; the user signs in by hand during Stage 1 setup. You never see the password. | Lowest. **Never touch, snapshot or evaluate the browser after handing off Rung 0 sign-in until the user confirms they are back on the app.** |
 | **1 (opt-in)** | Reuse a browser profile or saved storage state for a **throwaway local test account only**. | A session file is a live credential: store strictly outside every repository, never open, read or log it, and offer to delete it when the review ends. |
 | **2 (later)** | Attach to a tab in the user's browser through a browser-bridge extension. | Higher: inherits that browser profile's sessions. Require a dedicated test profile; untested. |
 | **3 (later)** | Use a host-provided credential tool with per-item user approval (the agent never sees the values; the user handles verification codes). | Depends on the host; invoke only if the host provides one. |
@@ -39,7 +39,7 @@ Start at **Rung 0**. Move up only with explicit user approval. At every rung: us
 The blind first read (`revue:first-read`) runs in a forked subagent that asks no questions, writes no files and never opens `.revue/`.
 
 - Complete Stage 1 server startup, consent and any Rung 0 sign-in **before** calling `revue:first-read`.
-- Pass `revue:first-read` the live URL (plus any design sources, brief and `context.md`), instructing it to take read-only baseline observations only (no interactive prompts, no file writes, no destructive clicks).
+- Pass `revue:first-read` the live URL (plus any design sources, brief and `context.md`), instructing it to take read-only baseline observations only (no interactive prompts, no file writes, no destructive clicks). When the forked subagent cannot share the browser MCP session, capture one read-only baseline accessibility snapshot and full-page screenshot in Stage 1 and pass those files to `revue:first-read` instead.
 - Run the interactive two-tier walk, forced states, multi-width checks and evidence screenshots in the **main session** during Stages 3 and 8.
 
 ## 4. Browser capabilities and fallback
@@ -58,6 +58,11 @@ Use whatever browser tool the environment provides that supports these capabilit
 | Console and network | Uncaught errors, failed loads, local analytics event names | `browser_console_messages`, `browser_network_requests` |
 
 Playwright MCP profile options (verify against the installed version before use): persistent profile via `--user-data-dir` (Rung 1, outside any repo); clean session via `--isolated`, optionally seeded with `--storage-state`; existing-browser attach via `--extension` (Rung 2).
+
+Browser-tool guardrails:
+- **Screenshot paths:** MCP browser servers may restrict file writes to their own output directory rather than `.revue/{review}/evidence/`. Capture to the tool's allowed root and copy or link into `evidence/`.
+- **Idle tab resets:** after long pauses between turns, verify `location.href` before running `browser_evaluate` (an idle browser tab may reset to `about:blank`).
+- **Real CSS width:** read `window.innerWidth` and `window.devicePixelRatio` before claiming exact CSS widths; browser zoom shifts `innerWidth` relative to the requested window size.
 
 **Fallback without a browser tool:** ask the user for exported 1x screenshots of key screens and states with viewport widths, treat them as Screenshots ([rubric.md](rubric.md)), and record which live checks could not be run.
 
@@ -86,7 +91,7 @@ Run these using only built-in browser capabilities and read-only page JavaScript
 | **Contrast (text and non-text)** | Read computed `color`, `backgroundColor` and border/icon colors on rendered elements; sample screenshots for text over imagery or gradients. Compute WCAG 2 contrast ratio. | `M01`, `M02` |
 | **Target size and spacing** | Read `getBoundingClientRect()` width, height and edge-to-edge gap to neighboring interactive targets at 1x CSS pixels. | `M03` |
 | **Typography and line length** | Read computed `fontSize`, `lineHeight`, text alignment and rendered characters per line on body and secondary copy. | `M04` |
-| **Keyboard, focus visible and Focus Not Obscured** | Tab through the view recording `document.activeElement` order vs. visual geometry; compare `:focus-visible` style against resting style (WCAG 2.4.7); check whether sticky headers, footers or banners intersect `activeElement.getBoundingClientRect()` (WCAG 2.4.11); test modal focus traps and Escape; inspect accessibility-tree names, roles and headings. | `H12`, `M02` |
+| **Keyboard, focus visible, Focus Not Obscured and ARIA structure** | Tab through the view recording `document.activeElement` order vs. visual geometry; compare `:focus-visible` style against resting style (WCAG 2.4.7); check whether sticky headers, footers or banners intersect `activeElement.getBoundingClientRect()` (WCAG 2.4.11); test modal focus traps and Escape; inspect accessibility-tree names, roles, landmarks (`<main>`), required ARIA parents (`tablist` for `tab`), and **nested interactive controls** (`a`, `button`, `[role="button"]`, `[role="link"]` containing focusable descendants, WCAG 4.1.2). | `H12`, `M02` |
 | **Reflow and text spacing** | Resize to `320 px` and test 200% text size (WCAG 1.4.4, 1.4.10); temporarily apply WCAG 1.4.12 overrides (`line-height: 1.5`, `letter-spacing: 0.12em`, `word-spacing: 0.16em`, paragraph spacing `2em`) and check for `document.documentElement.scrollWidth > window.innerWidth` or clipped text (`scrollHeight > clientHeight` on hidden-overflow boxes). Revert overrides after checking. | `M05` |
 | **Animations and motion safety** | Call `document.getAnimations()` during state transitions to inventory active CSS animations, transitions and Web Animations with durations (note: `requestAnimationFrame`-driven motion may be missed). Re-run with `prefers-reduced-motion: reduce`. Check WCAG 2.2.2 (A, pause/stop/hide auto-moving content > 5 s), 2.3.1 (A, no > 3 flashes/s) and 2.3.3 (AAA, disable interaction motion). | `H12`, Fit block |
 | **Lab timing and layout shift** | Observe action response times against Nielsen's 0.1 / 1 / 10 s limits and label all timings **"lab"** (`M06` stays unscored without field data). Observable visual layout shift or jank that causes mis-clicks or disorientation scores as a UX defect under `H03` or `H07`. | `H03`, `H07`, `M06` (lab note only) |

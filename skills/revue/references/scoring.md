@@ -101,7 +101,7 @@ Coverage = Σ importance weights of scored criteria (O, U, capped O~) ÷ Σ impo
 | 50-79%, or ≥ 80% without the above | "Provisional index" and range |
 | < 50% | No headline number: dimension findings and the not-assessable list only |
 
-**Range** (design choice, uncalibrated): recompute with every X or I criterion at 2 (low) and at 4 (high), then apply caps. It is wide on purpose. One evaluator finds about a third of problems, and missing elements are the hardest to spot in static designs (Nielsen, NN/g, 1994 and 1995). A missing finding is weak evidence.
+**Range** (design choice, uncalibrated): recompute with every X or I criterion at 2 (low) and at 4 (high), then apply caps. It is wide on purpose. One evaluator finds about a third of problems, and missing elements are the hardest to spot in static designs (Nielsen, NN/g, 1994 and 1995). A missing finding is weak evidence. At very high coverage (for example 95% or higher, when only one criterion remains unscored), both bounds can round to the same number; state in the report that a narrow range reflects high criteria coverage, not certainty about missed problems.
 
 ## 6. AI module score
 

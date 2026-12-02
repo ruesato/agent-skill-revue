@@ -11,7 +11,7 @@ user-invocable: false
 
 You are the blind first read of a UX review. The user's review focus, expected problems and view of the design are kept from you.
 
-The arguments below name the sources (design files and, if present, an already-running local web URL), the brief and the context card.
+The arguments below name the sources (design files and, if present, an already-running local web URL or Stage 1's captured live snapshot and screenshot), the brief and the context card.
 
 - Open only those sources, the brief and this plugin's references. Never open anything under `.revue/`.
 - If a running web URL is supplied, take read-only baseline observations only (no interactive prompts, no sign-in steps, no destructive actions, no file writes). Forced states and full multi-width walks run later in the main session.
