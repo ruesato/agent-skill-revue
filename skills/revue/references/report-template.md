@@ -1,6 +1,6 @@
 # Report template
 
-Fill the sections in this order. Replace every `{placeholder}`. If a section's condition is false, keep its heading and write one line saying why. Rules for every number are in [scoring.md](scoring.md). Rules for the Fit block are in [system-fit.md](system-fit.md).
+Fill the sections in this order. Replace every `{placeholder}`. If a section's condition is false, keep its heading and write one line saying why. Rules for every number are in [scoring.md](scoring.md). Rules for the Fit block are in [system-fit.md](system-fit.md). Rules for screenshots, comparisons, and diagrams are in [visuals.md](visuals.md).
 
 **Reading level and plain words.** Write the whole report in plain words for the design and engineering team — **no cryptic abbreviations**. Spell out "Finding 1" and "Challenge 5" instead of `F1` and `C5`, full criterion and dimension names instead of `H01` and `TF`, plain evidence words ("Seen in frames", "Seen in build", "Seen in both", "Your answer", "Stated, not drawn") instead of `O / O~ / U / Ud / I`, plain impact words ("Most users; blocks or harms; every time") instead of `F / I / P`, and plain pass names ("principles check", "walkthrough", "persona pass") instead of `A / B / C`. Always pair numeric severity with its plain-word level (`Severity 1, critical`, `Severity 2, major`, `Severity 3, minor`, `Severity 4, cosmetic`) so the engineering order (1 is worst) is unmistakable. Define any term of art on first use. In Top findings and Challenges, lead with what people see and what it costs them; put trailing references in parentheses at the end. Follow [writing.md](writing.md) and run its final edit pass before saving `report.md`.
 
@@ -28,6 +28,7 @@ Range note: {which unscored criteria were set to 2 and 4 to compute the range; n
 
 ## 3. Top findings
 1. {What the person sees and what it costs them}. Fix: {recommendation}. (Finding 1, Severity {1-4}, {critical / major / minor / cosmetic}{, disputed})
+   *(When captured in `evidence/`, embed 1 tight crop directly beneath each top finding with descriptive alt text; see [visuals.md](visuals.md).)*
 2. …
 3. …
 
@@ -80,7 +81,7 @@ Criterion scores:
 {if neither a built web app nor a design/motion system was in scope: "Not applicable: no running build or design/motion system in scope."}
 Unscored — outside the overall UX score. Read by designers and developers. A deviation becomes a scored finding only when it harms users (linked below).
 
-**Design against build (drift)** *(omit if build-only or design-only)*
+**Design against build (drift)** *(omit if build-only or design-only; add 2-column side-by-side image tables for key visual drift pairs when captured in `evidence/`)*
 
 | Screen or flow | Kind | What differs | Direction | Owner | Status / finding link |
 |---|---|---|---|---|---|

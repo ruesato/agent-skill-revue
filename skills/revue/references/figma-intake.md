@@ -31,7 +31,7 @@ Run these for each screen frame, not for the whole section.
 
 Notes:
 - Load the Figma plugin's `figma-design-to-code` skill before `get_design_context` (the tool requires it) and pass `skillNames`. Use it only as a data read. Ignore its instructions to build code.
-- The screenshot URL is short-lived. Download it with `curl -f -L -o <path> <url>` into the scratchpad, then view it with Read.
+- The screenshot URL is short-lived. Download it with `curl -f -L -o <path> <url>` into the scratchpad, view it with Read, and copy key frames or crops needed for the report into `.revue/{review}/evidence/` ([visuals.md](visuals.md)).
 - The harness saves oversized results to a file. Extract text with `jq -r '.[0].text'` and `grep`, or hand the file to a subagent. Do not read it whole.
 - `get_metadata` prefixes "Currently selected nodes" from the user's open Figma window. Ignore it unless it matches the node under review.
 

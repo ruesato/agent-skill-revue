@@ -25,6 +25,7 @@ Turn a completed UX review into a practical learning guide grounded in the team'
 
 ## 1. {Plain concept name}
 - **In this review:** {Finding N (Severity X, level), …}. {1-2 sentences on the exact element and user cost from report.md.}
+- **Visual:** {Embed 1 tight screenshot from `evidence/` with descriptive alt text (`![...](evidence/{slug}.png)`), a 2-column comparison table, or a small Mermaid flow/ARIA diagram following `../revue/references/visuals.md`.}
 - **The principle:** {2-4 plain sentences in your own words explaining the mechanism and any scope limits.}
 - **Evidence tier:** {Standard / Empirical law / Heuristic / Analogy / Rubric judgment}. {One clause on what that means for prioritization.}
 - **What to watch for next time:**
@@ -50,5 +51,6 @@ When the user asks for a single role, replace the three role lines under **What 
 - **Verified URLs only.** Copy URLs verbatim from [source-register.md](../revue/references/source-register.md) or the criteria files in `../revue/references/`. Never guess slugs, invent URLs, or fetch the web. Prefer WCAG 2.2 Understanding pages and free practitioner links first.
 - **Reuse rules.** Follow Class A-D rules in [source-register.md](../revue/references/source-register.md): write all explanations in your own words; cite ISO by number, title, edition, and principle names only (zero ISO text); cite Baymard as a link only; treat `lawsofux.com` and `shapeof.ai` as index pointers only.
 - **Writing discipline.** Follow [writing.md](../revue/references/writing.md): peer tone (never patronizing), plain words, concrete numbers and actors, no UX buzzwords, no guessed emotions, no mid-sentence em dashes. Run a quick edit pass before saving `learning-guide.md`.
+- **Visuals.** Follow [visuals.md](../revue/references/visuals.md): embed real crops from `evidence/` (or focused Mermaid diagrams for flow/ARIA concepts) with descriptive alt text; never fabricate product UI or copy copyrighted diagrams.
 
 $ARGUMENTS
