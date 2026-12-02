@@ -1,6 +1,6 @@
 # Source register
 
-**As of 2026-11-09.** Sources were read or checked in November 2026. Not legal advice.
+**As of 2026-11-09** (built-app/system entries checked 2026-12-01; WCAG 2.2 Understanding and practitioner explainer URLs verified 2026-12-02). Not legal advice. Report Section 15 (`Sources`) and learning guides must cite only verified URLs from this file or the criteria files.
 
 ## Reuse classes
 
@@ -14,6 +14,7 @@
 - **ISO: class C, strict.** Cite by number, title and edition. Own words; no ISO text of any length.
 - **Baymard: class C, link only.** Link with a fetch date. No paraphrased guidelines, figures, counts or ranges.
 - Verdicts: **As-is** (cite within the stated scope), **Caveat** (cite only with the caveat), **No** (do not cite). UNVERIFIED, INFERENCE and ANALOGY labels carry into the rubric.
+- **Evidence tiers (for Section 15 and learning guides):** **Standard** (normative spec or legal bar such as WCAG 2.2 AA or EU regulation), **Empirical law** (measured regularity with scope limits), **Heuristic** (established design guideline or evaluation method), **Analogy** (useful explanatory lens, never scored alone), **Rubric judgment** (uncalibrated review band).
 
 ## Time-sensitive items
 
@@ -70,19 +71,19 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 
 | Source | URL | Verdict | Class |
 |---|---|---|---|
-| Fitts, Shannon form (MacKenzie 1992); FFitts (Bi et al. 2013) | https://doi.org/10.1207/s15327051hci0701_3 ; https://research.google/pubs/ffitts-law-modeling-finger-touch-with-fitts-law/ | As-is, **relative** difficulty only; no absolute seconds | C |
+| Fitts, Shannon form (MacKenzie 1992); FFitts (Bi et al. 2013); NN/g Fitts's Law explainer | https://doi.org/10.1207/s15327051hci0701_3 ; https://www.yorku.ca/mack/HCI.html ; https://research.google/pubs/ffitts-law-modeling-finger-touch-with-fitts-law/ ; https://www.nngroup.com/articles/fitts-law/ | As-is, **relative** difficulty only; no absolute seconds | C (papers), B (NN/g) |
 | Steering law (Accot and Zhai 1997) | https://www.nngroup.com/articles/steering-law/ | As-is, constant-width form | B |
-| Hick-Hyman; Larson and Czerwinski 1998 | https://doi.org/10.1145/274644.274649 | Caveat: narrow scope; never "keep to 7" | C |
+| Hick-Hyman; Larson and Czerwinski 1998; Scheibehenne et al. 2010 (choice-overload meta-analysis); NN/g Simplicity vs. Choice | https://doi.org/10.1145/274644.274649 ; https://doi.org/10.1086/651235 ; https://www.nngroup.com/articles/simplicity-vs-choice/ | Caveat: narrow scope; Scheibehenne mean effect near zero; never "keep to 7" | C (papers), B (NN/g) |
 | Keystroke-level model (1980) | https://doi.org/10.1145/358886.358895 | Caveat: operator values secondary; relative counts only | C |
 | Miller 1956 | https://www.yorku.ca/pclassic/Miller/ | Caveat: recall only, not menus | C |
-| Cowan 2001, about 4 chunks | https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496 | As-is | C |
+| Cowan 2001, about 4 chunks; NN/g Minimize Cognitive Load | https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496 ; https://www.nngroup.com/articles/minimize-cognitive-load/ | As-is | C (paper), B (NN/g) |
 | Nielsen response-time limits (0.1 / 1 / 10 s) | https://www.nngroup.com/articles/response-times-3-important-limits/ | As-is; rounded | B |
-| Weber-Fechner; serial position; Von Restorff | n/a | Caveat: ANALOGY (perception and memory findings, not UI click findings) | C |
-| Gestalt (Wagemans et al. 2012) | https://doi.org/10.1037/a0029333 | As-is for principles; gap ratios are INFERENCE | C |
-| Information foraging (Pirolli and Card 1999) | https://doi.org/10.1037/0033-295X.106.4.643 | As-is, qualitative | C |
-| NN/g F-pattern; progressive disclosure; aesthetic-usability | https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ ; https://www.nngroup.com/articles/progressive-disclosure/ ; https://www.nngroup.com/articles/aesthetic-usability-effect/ | Caveat: F-pattern is descriptive, participant count UNVERIFIED; "2 levels" is observation, not law; aesthetics is a bias warning, never scored | B |
-| Peak-end; goal-gradient | https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal | Caveat: UX use of peak-end is INFERENCE; goal-gradient is ANALOGY | C |
-| Jakob's, Tesler's, Postel's laws | https://www.rfc-editor.org/rfc/rfc761 | Caveat: explanation only, never a finding; Tesler quote UNVERIFIED | C |
+| Von Restorff (Hunt 1995); Weber-Fechner; serial position | https://doi.org/10.3758/BF03214414 | Caveat: ANALOGY (perception and memory findings, not UI click findings); Weber-Fechner and serial position have no separate primary URL here | C |
+| Gestalt (Wagemans et al. 2012); NN/g Proximity Principle | https://doi.org/10.1037/a0029333 ; https://pubmed.ncbi.nlm.nih.gov/22845751/ ; https://www.nngroup.com/articles/gestalt-proximity/ | As-is for principles; gap ratios are INFERENCE | C (paper), B (NN/g) |
+| Information foraging (Pirolli and Card 1999); NN/g Information Scent | https://doi.org/10.1037/0033-295X.106.4.643 ; https://www.nngroup.com/articles/information-scent/ | As-is, qualitative | C (paper), B (NN/g) |
+| NN/g F-pattern; progressive disclosure; aesthetic-usability; error-message guidelines | https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ ; https://www.nngroup.com/articles/progressive-disclosure/ ; https://www.nngroup.com/articles/aesthetic-usability-effect/ ; https://www.nngroup.com/articles/error-message-guidelines/ | Caveat: F-pattern is descriptive, participant count UNVERIFIED; "2 levels" is observation, not law; aesthetics is a bias warning, never scored | B |
+| Peak-end (Alaybek et al. 2022; NN/g Peak-End Rule); goal-gradient | https://doi.org/10.1016/j.obhdp.2022.104149 ; https://www.nngroup.com/articles/peak-end-rule/ ; https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal | Caveat: UX use of peak-end is INFERENCE; goal-gradient is ANALOGY | C (papers), B (NN/g) |
+| Jakob's law (Nielsen 2000; NN/g video); Postel's law (RFC 761); Tesler's law | https://www.nngroup.com/articles/end-of-web-design/ ; https://www.nngroup.com/videos/jakobs-law-internet-user-experience/ ; https://www.rfc-editor.org/rfc/rfc761 | Caveat: explanation only, never a finding; Tesler quote UNVERIFIED | B (NN/g), C (RFC/Tesler) |
 | Brysbaert 2019 (about 238 wpm) | https://doi.org/10.1016/j.jml.2019.104047 | As-is | C |
 | Parhi et al. 2006, thumb targets | https://www.microsoft.com/en-us/research/?p=155150 | As-is; quote the abstract as written (internally odd) | C |
 | Laws of UX | https://lawsofux.com | Index pointer only | D |
@@ -91,20 +92,50 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 
 | Source | URL | Verdict | Class |
 |---|---|---|---|
-| WCAG 2.2 (W3C Recommendation, current version 12 Dec 2024) | https://www.w3.org/TR/WCAG22/ | As-is. 2.4.13 and 2.3.3 are AAA; 2.2.2 and 2.3.1 are A; 2.4.7 and 2.4.11 are AA (2.2.2, 2.3.1, 2.3.3 checked via search 2026-12-01). Wording of 1.4.1, 1.4.4, 1.3.5 not re-read: Caveat | A |
+| WCAG 2.2 (W3C Recommendation, current version 12 Dec 2024) | https://www.w3.org/TR/WCAG22/ ; https://www.w3.org/WAI/WCAG22/Understanding/ | As-is. See per-criterion Understanding table below. Wording of 1.4.1, 1.4.4, 1.3.5 not re-read: Caveat | A |
 | COGA Note (2021); WAI-ARIA 1.2; ARIA Authoring Practices | https://www.w3.org/TR/coga-usable/ ; https://www.w3.org/TR/wai-aria-1.2/ ; https://www.w3.org/WAI/ARIA/apg/ | ARIA As-is. COGA: non-normative, no numeric thresholds. Practices: status unstated | A |
 | European Accessibility Act (2019/882); EU DSA Art. 25 | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0882 ; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065 | As-is; Art. 25 covers online platforms only | A |
 | EN 301 549 V4.1.1 | https://nda.ie/news/en301549-published | Caveat: see time-sensitive items | C |
 | Section 508; UK government WCAG 2.2 AA | https://www.section508.gov/manage/laws-and-policies/ ; https://www.gov.uk/service-manual/helping-people-to-use-your-service/understanding-wcag | As-is | A |
 | Apple Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines/ | Caveat: iOS 44 pt default and 28 pt stated minimum, yet another page says at least 44; contrast bold row ambiguous | C |
 | Apple WWDC25 session 238 and WWDC23 session 10032 (Assistive Access advice on hard-to-reverse actions) | https://developer.apple.com/videos/play/wwdc2025/238/ ; https://developer.apple.com/videos/play/wwdc2023/10032/ | Caveat: pages return 200 (checked 2026-11-10); session text known only from search snippets until the re-review reads it | C |
-| Android window size classes; Material Design 3 | https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes | Size classes As-is. 48 dp target: Caveat (secondary). Material grid and type scale: No (UNVERIFIED) | C |
-| NN/g: Liquid Glass; scrolling and attention; form guidelines (Seckler et al. 2014); touch targets (2019) | https://www.nngroup.com/articles/liquid-glass/ ; https://www.nngroup.com/articles/scrolling-and-attention/ | As-is; third-party contrast figures UNVERIFIED. Form article: https://www.nngroup.com/articles/web-form-design/ ; touch-target article URL still to add | B |
+| Android window size classes; Material Design 3 | https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes ; https://m3.material.io/foundations/accessible-design/overview | Size classes As-is. 48 dp target: Caveat (secondary). Material grid and type scale: No (UNVERIFIED) | C |
+| NN/g: Liquid Glass; scrolling and attention; form guidelines (Seckler et al. 2014); touch targets (2019) | https://www.nngroup.com/articles/liquid-glass/ ; https://www.nngroup.com/articles/scrolling-and-attention/ ; https://www.nngroup.com/articles/web-form-design/ ; https://www.nngroup.com/articles/touch-target-size/ | As-is; third-party contrast figures UNVERIFIED | B |
 | GOV.UK Design System text input and error pattern | https://design-system.service.gov.uk/components/text-input/ | As-is | A |
 | USWDS typography and targets | https://designsystem.digital.gov/components/typography/ | Typography As-is. Targets: Caveat (24 and 44 px both used) | A |
 | Core Web Vitals | https://web.dev/articles/vitals | As-is (2.5 s, 200 ms, 0.1) | C |
-| deceptive.design; Gray et al. 2018; Mathur et al. 2019 | https://www.deceptive.design/types ; https://doi.org/10.1145/3173574.3174108 ; https://arxiv.org/abs/1907.07032 | Caveat: living list, cite as Brignull and Leiser, snapshot Nov 2026; papers read at secondary level | C |
+| deceptive.design; NN/g Deceptive Patterns (Rosala 2023); Gray et al. 2018; Mathur et al. 2019 | https://www.deceptive.design/types ; https://www.nngroup.com/articles/deceptive-patterns/ ; https://doi.org/10.1145/3173574.3174108 ; https://arxiv.org/abs/1907.07032 | Caveat: deceptive.design is a living list (cite as Brignull and Leiser, snapshot Nov 2026); papers read at secondary level | C (list/papers), B (NN/g) |
 | FTC, Bringing Dark Patterns to Light (2022) | https://www.ftc.gov/reports/bringing-dark-patterns-light | Caveat: read at differing depth | A |
+
+### WCAG 2.2 Understanding links (verified 2026-12-02, Class A)
+
+Use these verified per-criterion Understanding pages in Section 15 and learning guides instead of guessing W3C slugs:
+
+| Criterion | Level | Criteria in revue | Understanding URL |
+|---|---|---|---|
+| 1.3.1 Info and Relationships | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html |
+| 1.4.1 Use of Color | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html |
+| 1.4.3 Contrast (Minimum) | AA | M01 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html |
+| 1.4.4 Resize Text | AA | M04, M05 | https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html |
+| 1.4.8 Visual Presentation | AAA | M04 | https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html |
+| 1.4.10 Reflow | AA | M05 | https://www.w3.org/WAI/WCAG22/Understanding/reflow.html |
+| 1.4.11 Non-text Contrast | AA | M02 | https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html |
+| 1.4.12 Text Spacing | AA | M05 | https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html |
+| 2.1.1 Keyboard | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html |
+| 2.2.2 Pause, Stop, Hide | A | Motion safety | https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html |
+| 2.3.1 Three Flashes or Below Threshold | A | Motion safety | https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html |
+| 2.3.3 Animation from Interactions | AAA | Motion safety | https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html |
+| 2.4.3 Focus Order | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html |
+| 2.4.6 Headings and Labels | AA | H12 | https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html |
+| 2.4.7 Focus Visible | AA | M02 | https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | M02 | https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html |
+| 2.5.5 Target Size (Enhanced) | AAA | M03 | https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html |
+| 2.5.7 Dragging Movements | AA | H12 | https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html |
+| 2.5.8 Target Size (Minimum) | AA | M03 | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html |
+| 3.2.6 Consistent Help | A | H05 | https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html |
+| 3.3.7 Redundant Entry | A | H07 | https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html |
+| 3.3.8 Accessible Authentication (Minimum) | AA | H12 | https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html |
+| 4.1.2 Name, Role, Value | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html |
 
 ## AI-native (used by the AI module)
 
