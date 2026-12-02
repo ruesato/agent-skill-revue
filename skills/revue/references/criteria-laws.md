@@ -2,7 +2,7 @@
 
 L01-L07. Score each 0-4, or mark it not assessable or N/A with a reason. Cite a law only as the explanation inside an observed finding; never "violates X's law".
 
-**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic, 2 minor, 1 major on a core path, 0 catastrophe. Counts and ratios marked "inference" are judgment bands with no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Never a basis: Zeigarnik memory effect, choice overload as a general rule, the three-click rule, 7±2 for menus.
+**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic (Severity 4), 2 minor (Severity 3), 1 major on a core path (Severity 2), 0 critical/catastrophe (Severity 1). Counts and ratios marked "inference" are judgment bands with no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Never a basis: Zeigarnik memory effect, choice overload as a general rule, the three-click rule, 7±2 for menus.
 
 ### L01 Choice-set design · CL
 **Look at:** at each decision point, the count of equal-weight choices (nav items, CTAs, options, chips), their order or grouping, and any highlighted default.

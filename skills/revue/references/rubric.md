@@ -57,12 +57,12 @@ Use when a criterion's own anchors don't settle the case.
 | Score | Meaning | Worst finding |
 |---|---|---|
 | 4 | No problems found | none |
-| 3 | Cosmetic issues only | severity 1 |
-| 2 | Minor problems that slow or confuse some users | severity 2 |
-| 1 | A major problem on a core path | severity 3 |
-| 0 | A catastrophe: blocks a task or causes serious harm | severity 4 |
+| 3 | Cosmetic issues only | Severity 4 (cosmetic) |
+| 2 | Minor problems that slow or confuse some users | Severity 3 (minor) |
+| 1 | A major problem on a core path | Severity 2 (major) |
+| 0 | Critical (catastrophe): blocks a task or causes serious harm | Severity 1 (critical) |
 
-Severity levels follow Jakob Nielsen's 0-4 severity ratings (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994). Mapping them to scores is a design choice and uncalibrated. An anchor of 0 describes a blocker or serious harm (severity 4). Anchors for lesser problems stop at 1.
+Severity levels are inspired by Jakob Nielsen's four usability-problem levels and three factors (NN/g, https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/, 1994), reordered to match current engineering severity scales so Severity 1 (critical) is worst and Severity 4 (cosmetic) is lowest. Mapping them to criterion scores is a design choice and uncalibrated. An anchor of 0 describes a blocker or serious harm (Severity 1, critical). Anchors for lesser problems stop at 1.
 
 ## Laws and maxims
 

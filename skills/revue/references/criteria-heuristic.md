@@ -2,7 +2,7 @@
 
 H01-H13. Score each 0-4, or mark it not assessable with a reason. Score by severity and consequence; heuristic names are tags only, because assigning a problem to one heuristic is only partly reproducible [BS].
 
-**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, shown as "to verify", not scored; X not assessable; U needs an answer; Ud stated in a doc (U for goals, I for claims about behavior). Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic, 2 minor, 1 major on a core path, 0 catastrophe. Laws and maxims explain findings; they are never the finding. Anchors are judgment bands written for this rubric; counts marked "inference" have no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md).
+**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, shown as "to verify", not scored; X not assessable; U needs an answer; Ud stated in a doc (U for goals, I for claims about behavior). Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic (Severity 4), 2 minor (Severity 3), 1 major on a core path (Severity 2), 0 critical/catastrophe (Severity 1). Laws and maxims explain findings; they are never the finding. Anchors are judgment bands written for this rubric; counts marked "inference" have no published source. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md).
 
 ### H01 Goal and task fit · TF
 Tags: ISO 9241-110 suitability for the user's tasks. **Look at:** each top task on the context card: is there a complete path, and does anything crowd it?
@@ -158,7 +158,7 @@ Tags: WCAG 2.2. **Look at:** information by color alone (1.4.1); drag or gesture
 | 1 | One core-path element is color-only or gesture-only, or a key-flow widget has no keyboard model. |
 | 0 | Key functions gesture-only, color-only state across key flows, or a transcription or puzzle gate. |
 
-**Severity 3-4 here marks M results provisional for that screen or flow.** Evidence: Fig O~ (annotation kits) · Shot O~ · Doc I · Build O~ (a clean keyboard walk and accessibility-tree inspection lift the cap from 2 to at most 3; score 4 still requires real screen-reader or assistive-technology testing). Lift: C-H12. Sources: [WCAG], [APG].
+**Severity 1-2 (critical or major) here marks M results provisional for that screen or flow.** Evidence: Fig O~ (annotation kits) · Shot O~ · Doc I · Build O~ (a clean keyboard walk and accessibility-tree inspection lift the cap from 2 to at most 3; score 4 still requires real screen-reader or assistive-technology testing). Lift: C-H12. Sources: [WCAG], [APG].
 
 ### H13 Trust, honesty and credibility · ET
 Tags: ISO user engagement. **Look at:** preselected options, confirmshaming, unequal accept and decline, countdowns and scarcity claims, costs revealed late, cancellation path length, nagging, disguised ads; credibility signals where money or data is committed.

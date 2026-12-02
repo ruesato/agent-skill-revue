@@ -16,7 +16,7 @@
 Hybrid rule:
 1. **X, or I only:** excluded from the score, kept in the coverage denominator, listed with what would lift it. Undeterminable is X, never 0.
 2. **Interview-dependent, unanswered:** scored, capped at 2 (design choice, uncalibrated).
-3. **Observed negative:** a criterion with an observed finding of severity 1 or higher never scores above 3 (§2).
+3. **Observed negative:** a criterion with any observed finding (Severity 1-4) never scores above 3 (§2).
 4. **Inferred negative:** an I finding alone never pulls a scored criterion below 3 (design choice, uncalibrated).
 
 N/A (the criterion doesn't apply, e.g. no forms) is not X. Drop N/A criteria from both the score and the coverage count.
@@ -39,17 +39,17 @@ Required fields (Nielsen's three factors; labels are a design choice):
 | Impact | How hard to overcome? | cosmetic / slows / blocks or harms |
 | Persistence | Once or every time? | once / repeated |
 
-No formula turns the factors into severity until calibration. Judge severity on Nielsen's 0-4 scale, in our words: 0 not a problem (drop it), 1 cosmetic, 2 minor, 3 major, 4 catastrophe that must be fixed before release. In the rationale, use one or two sentences to name each factor and the context-card fact that drove the rating (primary task, stakes, user group).
+No formula turns the factors into severity until calibration. Judge severity on a 1-4 engineering scale, inspired by Jakob Nielsen's four usability-problem levels and reordered to match current engineering severity standards so 1 is worst: Severity 1 (critical, must fix before release), Severity 2 (major), Severity 3 (minor), Severity 4 (cosmetic). If it is not a problem, drop it. Always pair the number with its plain word in reports. In the rationale, use one or two sentences to name each factor and the context-card fact that drove the rating (primary task, stakes, user group).
 
 When the user disputes a severity, ask for frequency, impact and persistence facts. Re-rate on new facts. Without them, keep the rating and record the user's view in the rationale as "user disagrees: [reason]". ("Disputed" is reserved for passes two or more levels apart, §3.)
 
-**Severity to criterion score.** Score from the anchor in [rubric.md](rubric.md), no higher than the worst finding allows. This inverse mapping is a design choice, uncalibrated.
+**Severity to criterion score.** Score from the anchor in [rubric.md](rubric.md), no higher than the worst finding allows. Mapping severity levels to criterion scores is a design choice, uncalibrated.
 
-| Worst finding | none | 1 | 2 | 3 | 4 |
+| Worst finding | none | Severity 4 (cosmetic) | Severity 3 (minor) | Severity 2 (major) | Severity 1 (critical) |
 |---|---|---|---|---|---|
 | Max score | 4 | 3 | 2 | 1 | 0 |
 
-Modifiers (design choice, uncalibrated): three or more severity-2 findings on one criterion → at most 1. A severity-3 finding on a secondary path may limit the score as severity 2 would; never on a primary path. The findings table keeps the true severity.
+Modifiers (design choice, uncalibrated): three or more Severity 3 (minor) findings on one criterion → at most 1. A Severity 2 (major) finding on a secondary path may limit the score as Severity 3 (minor) would; never on a primary path. The findings table keeps the true severity.
 
 ## 3. Passes and merging
 
@@ -73,7 +73,7 @@ Rate severity in each pass before merging. Same-model passes are correlated: les
 
 **Merge.**
 1. Cluster duplicates across passes (same element and problem). Keep the clearest evidence.
-2. Severity is the mean of the passes that found it, rounded to the nearest level, with .5 rounding up (design choice, uncalibrated). A mean of 0 means drop it.
+2. Severity is the mean of the passes that rated it a problem (Severity 1-4), rounded to the nearest level, with .5 rounding toward the worse severity (lower number) (design choice, uncalibrated). Drop any candidate that no pass rates as a problem.
 3. A spread of 2+ levels: mark it **disputed** and ask about frequency and persistence in stage 9, then re-rate. If still unanswered, keep the mean and list it under provisional results.
 
 ## 4. Criterion → dimension → index
@@ -89,7 +89,7 @@ All values in this section are design choices, uncalibrated, except the equal we
 - **Dimension weights:** equal (1/8) by default, because no source supports other weights. Renormalize over the dimensions in the index.
 - **Context multipliers:** apply only when the user confirmed the context in the interview or read-back. A doc or the design alone is not enough. Safety, finance or health: CE ×1.5. Public sector or regulated: AX ×1.5. Consumer onboarding: LD ×1.5. Data-dense expert tool: TF and CL ×1.5. Renormalize to 1 and print the final weights.
 - **Index:** the weighted mean of the dimension scores, rounded.
-- **Caps** (non-compensatory): any severity-4 finding caps the index at 49 and the affected dimension at 40. A severity-3 finding on a primary-task path caps the index at 74. The rationale: NN/g treats severity 4 as a must-fix before release, and in PURE the worst step sets the task. Apply caps after weighting, to the estimate and both range bounds, and list each one with its finding ID.
+- **Caps** (non-compensatory): any Severity 1 (critical) finding caps the index at 49 and the affected dimension at 40. A Severity 2 (major) finding on a primary-task path caps the index at 74. The rationale: Nielsen's top problem level (our Severity 1, critical) is a must-fix before release, and in PURE the worst step sets the task. Apply caps after weighting, to the estimate and both range bounds, and list each one with its finding ID.
 
 ## 5. Coverage and confidence
 
@@ -105,7 +105,7 @@ Coverage = Σ importance weights of scored criteria (O, U, capped O~) ÷ Σ impo
 
 ## 6. AI module score
 
-Run only when intake found AI behavior; otherwise report "N/A", not 0. Agentic criteria apply only when the product acts for the user. Apply §2-§5 to the AI criteria as their own block, including a severity-4 cap (AI score ≤ 49). The cap at 2 applies only to criteria [ai-module.md](ai-module.md) marks as interview-dependent. Never blend the AI score into the dimensions or the index. AI findings appear in the findings table but lower only the AI score (design choice).
+Run only when intake found AI behavior; otherwise report "N/A", not 0. Agentic criteria apply only when the product acts for the user. Apply §2-§5 to the AI criteria as their own block, including a Severity 1 (critical) cap (AI score ≤ 49). The cap at 2 applies only to criteria [ai-module.md](ai-module.md) marks as interview-dependent. Never blend the AI score into the dimensions or the index. AI findings appear in the findings table but lower only the AI score (design choice).
 
 ## 7. Requirements fit (brief exists)
 
@@ -144,7 +144,7 @@ Report measured outcomes the user already has in a separate block. Never blend t
 
 | Flag | Trigger | Effect |
 |---|---|---|
-| Provisional pending redesign | Stage 6 severity 3-4 on that screen or flow: an H12 finding, or one whose fix changes layout or flow | M results stay scored; state the re-check trigger |
+| Provisional pending redesign | Stage 6 Severity 1-2 (critical or major) on that screen or flow: an H12 finding, or one whose fix changes layout or flow | M results stay scored; state the re-check trigger |
 | Disputed | §3 merge, still unanswered | Mean kept; listed |
 | Provisional index | §5 coverage band | Shown on the headline |
 
@@ -158,8 +158,8 @@ A three-screen expense-submission flow in a small-business mobile app. No brief,
 
 | ID | Finding | Evidence | Passes | Severity | Effect |
 |---|---|---|---|---|---|
-| F1 | Submit disabled, no reason shown, when the receipt photo is missing | O, form | A3 B3 | 3 (most, blocks, once) | H08 ≤ 1; primary path: index ≤ 74 |
-| F2 | Delete and edit icons 20 px, 4 px apart | O, list | A2 B4 | Disputed. The user says deletes undo for 10 s (U), so 2 | M03 ≤ 2 |
+| F1 | Submit disabled, no reason shown, when the receipt photo is missing | O, form | A2 B2 | Severity 2, major (most, blocks, once) | H08 ≤ 1; primary path: index ≤ 74 |
+| F2 | Delete and edit icons 20 px, 4 px apart | O, list | A3 B1 | Disputed. The user says deletes undo for 10 s (U), so Severity 3, minor | M03 ≤ 2 |
 | F3 | Totals may not refresh after an edit | I | A | To verify | H03 stays ≥ 3 |
 
 H06 (is a submitted report reversible?) is unanswered, so it is capped at 2. M06 is X, so it is excluded.
@@ -174,7 +174,7 @@ Headline: "Provisional index 74 (range 71-74), coverage 76%, capped by F1. Uncal
 
 | Source | URL | Date |
 |---|---|---|
-| Nielsen, Severity Ratings for Usability Problems, NN/g | https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ | 1994-11-01 |
+| Nielsen, Severity Ratings for Usability Problems, NN/g (inspiration for the 4 problem levels and 3 factors; reordered to engineering Severity 1-4 so 1 is worst) | https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ | 1994-11-01 |
 | Nielsen, The Theory Behind Heuristic Evaluations, NN/g | https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/ | 1994-11-01 |
 | Flaherty, Cognitive Walkthroughs, NN/g | https://www.nngroup.com/articles/cognitive-walkthroughs/ | 2022-02-13 |
 | Rohrer et al., PURE, CHI 2016 Extended Abstracts | https://measuringu.com/wp-content/uploads/2016/05/CHI-pure2016.pdf | 2016 |

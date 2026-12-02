@@ -33,7 +33,8 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 | Source | URL | Verdict | Class |
 |---|---|---|---|
 | Nielsen's 10 heuristics (NN/g, reviewed 2024-01-30) | https://www.nngroup.com/articles/ten-usability-heuristics/ | As-is. Credit Jakob Nielsen, link the page | B |
-| NN/g severity ratings; heuristic-evaluation procedure; cognitive walkthroughs | https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ ; https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/ ; https://www.nngroup.com/articles/cognitive-walkthroughs/ | As-is | B |
+| NN/g severity ratings (Nielsen 1994) | https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ | Adapted: 4 problem levels and 3 factors used as inspiration; reordered to engineering Severity 1 (critical) to Severity 4 (cosmetic) so 1 is worst (Nielsen's 0-4 scale puts 4 worst) | B |
+| NN/g heuristic-evaluation procedure; cognitive walkthroughs | https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/ ; https://www.nngroup.com/articles/cognitive-walkthroughs/ | As-is | B |
 | Shneiderman, Eight Golden Rules | https://www.cs.umd.edu/users/ben/goldenrules.html | As-is | C |
 | Norman, Design of Everyday Things (2013) | https://jnd.org/the-design-of-everyday-things-revised-and-expanded-edition/ | As-is as explanations; "two gulfs" UNVERIFIED | C |
 | Tognazzini, First Principles (2014) | https://asktog.com/atc/principles-of-interaction-design/ | As-is (headings) | C |

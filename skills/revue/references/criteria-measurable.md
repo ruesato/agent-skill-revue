@@ -1,8 +1,8 @@
 # Measurable criteria (stage 8)
 
-M01-M06. Score each 0-4, or mark it not assessable with a reason. **Mark a result provisional** on any screen or flow where stage 6 found a severity 3-4 structural problem, and say what would trigger a re-check.
+M01-M06. Score each 0-4, or mark it not assessable with a reason. **Mark a result provisional** on any screen or flow where stage 6 found a Severity 1-2 (critical or major) structural problem, and say what would trigger a re-check.
 
-**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic, 2 minor, 1 major on a core path, 0 catastrophe. **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Thresholds carry their source; cut-offs marked "inference" have none.
+**Legend.** Evidence: O observable; O~ partly observable, max 2 until an answer lifts it; I inferable, not scored; X not assessable; U needs an answer; Ud stated in a doc. Generic scale when a row doesn't settle a case: 4 none, 3 cosmetic (Severity 4), 2 minor (Severity 3), 1 major on a core path (Severity 2), 0 critical/catastrophe (Severity 1). **Lift** = interview question IDs in [interview-bank.md](interview-bank.md). Thresholds carry their source; cut-offs marked "inference" have none.
 
 **Units.** Figma units map 1:1 to CSS px, iOS pt and Android dp at 1x (inference). Divide by the frame scale before applying any threshold; ask the scale for screenshots. Never convert px to mm without the device's density.
 
@@ -41,7 +41,7 @@ Evidence: Fig O if states are drawn, else X · Shot O~ · Doc X · Build O (live
 | 3 | All at 24 px or more and at the platform minimum; most at the default. |
 | 2 | A few undersized targets rescued by the spacing exception. |
 | 1 | Clusters under 24 px without spacing, or undersized primary-path targets. |
-| 0 | Pervasive tiny targets, or a high-harm destructive action beside a common one with no safeguard (severity 4). |
+| 0 | Pervasive tiny targets, or a high-harm destructive action beside a common one with no safeguard (Severity 1, critical). |
 
 Fitts's law explains why size and distance matter; compare relative difficulty only (Shannon form), never seconds [MACK]. Plain Fitts underpredicts the difficulty of small finger targets. NN/g's physical guide (about 1 cm) needs device size. Evidence: Fig O (frame scale is readable from the frame size; hit areas often not drawn) · Shot O~ (scale unknown) · Doc X · Build O (live `getBoundingClientRect` hit areas and gaps). Lift: G3, C-M03. Sources: [WCAG], [APPLE], [MACK].
 
