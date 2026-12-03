@@ -48,10 +48,11 @@ Install the skill bundle with `skills.sh` (add `-g` to install globally):
 npx skills add ruesato/agent-skill-revue --agent codex
 ```
 
-Or add the repository as a Codex plugin marketplace:
+Or add the repository as a Codex plugin marketplace and install the plugin:
 
 ```bash
 codex plugin marketplace add ruesato/agent-skill-revue
+codex plugin add revue@agent-skill-revue
 ```
 
 ### Other Agent Skills clients
