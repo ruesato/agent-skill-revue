@@ -60,7 +60,7 @@ Use whatever browser tool the environment provides that supports these capabilit
 Playwright MCP profile options (verify against the installed version before use): persistent profile via `--user-data-dir` (Rung 1, outside any repo); clean session via `--isolated`, optionally seeded with `--storage-state`; existing-browser attach via `--extension` (Rung 2).
 
 Browser-tool guardrails:
-- **Screenshot paths:** MCP browser servers may restrict file writes to their own output directory rather than `.revue/{review}/evidence/`. Capture to the tool's allowed root and copy or link into `evidence/`.
+- **Screenshot paths:** MCP browser servers may restrict file writes to their own output directory rather than `.revue/{review}/evidence/`. Capture element or viewport crops to the tool's allowed root and copy them into `.revue/{review}/evidence/` immediately ([visuals.md](visuals.md)).
 - **Idle tab resets:** after long pauses between turns, verify `location.href` before running `browser_evaluate` (an idle browser tab may reset to `about:blank`).
 - **Real CSS width:** read `window.innerWidth` and `window.devicePixelRatio` before claiming exact CSS widths; browser zoom shifts `innerWidth` relative to the requested window size.
 
