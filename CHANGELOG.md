@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to `revue` are documented in this file.
+
+## [0.2.0] - 2026-12-02
+
+### Added
+- **Running web app and design-system intake:** inspect local web builds in a browser for rendered UX, contrast, target sizes, keyboard order, focus visibility, reflow at 320 CSS pixels, and text spacing, plus an unscored Fit section that separates design-to-build drift, system adherence, and vendor UI by owner (Design, System, Build).
+- **Figma comment reading:** read Figma file comments through the Figma MCP server during intake when available.
+- **Companion learning guide (`revue-learn`):** generate `learning-guide.md` (or a single-finding chat explanation) from any completed review, tailored for a mixed product team or a single role, with verified source links and a list of UX myths `revue` does not use.
+- **Visual evidence guide (`visuals.md`):** rules for capturing tight screenshot crops, callout overlays, side-by-side comparisons, and focused Mermaid diagrams in `.revue/{review}/evidence/`.
+- **Writing discipline (`writing.md`):** plain-language editing rules applied in Stage 10 and in `revue-learn`.
+- **Expanded, live-verified source register:** 23 per-criterion WCAG 2.2 Understanding links, reconciled heuristic and interaction-law citations, and five explicit evidence tiers (Standard, Empirical law, Heuristic, Analogy, Rubric judgment).
+- **Cross-agent packaging:** native Antigravity `plugin.json`, Codex `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, `skills/first-read/agents/openai.yaml`, and runtime-agnostic blind first-read delegation alongside the existing Claude Code plugin and progress-band mod.
+
+### Changed
+- **Report layout:** moved the uncalibrated 0-to-100 score directly above the top findings, added `Applied to` and `Tier` columns to the source table, and switched to engineering severity order (Severity 1 critical through Severity 4 cosmetic) paired with plain words.
+- **Interview bank:** reorganized chronologically by stage (Stage 1 setup, Stage 2 context, Stages 3-4 queue/challenges/clarifications, Stage 5 read-back, Stage 9 follow-up and final read-back) and added reassessment carry-forward from prior reviews.
+- **Slimmed `skills/revue/SKILL.md`:** trimmed the core entry file to under 300 words while keeping full procedures in `references/`.
+
+## [0.1.0] - 2026-11-09
+
+### Added
+- Initial Claude Code plugin with 10-stage UX review flow (`revue`), blind first-read forked subagent (`first-read`), heuristic/law/accessibility/AI-native rubrics, challenge register, saved reviews under `.revue/`, and the Claude Code progress-band mod.
