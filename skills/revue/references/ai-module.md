@@ -19,7 +19,7 @@ Vendor models count; rule-based features do not.
 ## 2. Scoring rules
 
 - **Scale 0-4.** 0 absent or contradicted. 1 acknowledged (copy, spec, comment) but not designed. 2 happy path only. 3 failure and edge states designed. 4 calibrated to risk and, per interview, tested with users. Rows below give 0, 2, 3 and 4; 1 follows the generic rule.
-- **Evidence classes:** O observable. O~ partly observable, capped at 2 unless an answer lifts it. I inferable only (shown, not scored). X not assessable. Ud intent stated in a doc: context only, never proof of behavior. Columns are Figma / screenshots / doc. Code is out of scope for v1.
+- **Evidence classes:** O observable. O~ partly observable, capped at 2 unless an answer lifts it. I inferable only (shown, not scored). X not assessable. Ud intent stated in a doc: context only, never proof of behavior. Columns are Figma / screenshots / doc; dedicated live-build checks for AI criteria are planned for a later update, so score observed rendered UI behavior where visible.
 - **Cap 2:** rows marked "Cap 2" need interview evidence for 3-4. Other rows can reach 4 from the design, except anchor elements marked (U), which need the named question.
 - **Tag each score** DESIGN, INTERVIEW or BOTH.
 - **Risk scaling.** Required level rises with stakes: a drafting aid needs less gating than an agent that moves money or touches clinical, legal or financial decisions. State the stakes level used.

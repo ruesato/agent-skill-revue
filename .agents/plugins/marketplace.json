@@ -1,0 +1,12 @@
+{
+  "name": "agent-skill-revue",
+  "plugins": [
+    {
+      "name": "revue",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

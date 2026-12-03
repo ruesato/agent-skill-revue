@@ -1,10 +1,13 @@
 {
   "name": "revue",
-  "description": "Expert UX design review that scores and challenges a design. Reads a design (Figma, screenshots) and any product docs, interviews you about what they leave out, questions its goals and decisions, evaluates it against heuristics, UX laws and measurable guidelines, and returns a scored assessment with findings by severity. Adds an AI-native module when the product has AI behavior.",
+  "description": "UX review plugin for designs and running web apps. Reads Figma files, screenshots, product docs, design systems, and live local web apps, interviews you on what the files leave out, challenges goals and decisions, scores UX against heuristics, interaction laws, and accessibility checks, and writes a plain-language report with visual evidence and an optional learning guide.",
   "version": "0.2.0",
   "author": {
-    "name": "Ryan Uesato"
+    "name": "Ryan Uesato",
+    "url": "https://github.com/ruesato"
   },
+  "homepage": "https://github.com/ruesato/agent-skill-revue",
+  "repository": "https://github.com/ruesato/agent-skill-revue",
   "license": "MIT",
   "types": "./types/index.d.ts",
   "keywords": [
@@ -12,6 +15,8 @@
     "design-review",
     "heuristic-evaluation",
     "accessibility",
-    "figma"
+    "figma",
+    "web-app",
+    "design-system"
   ]
 }

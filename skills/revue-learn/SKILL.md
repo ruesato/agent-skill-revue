@@ -1,5 +1,5 @@
 ---
-name: learn
+name: revue-learn
 description: >
   Explain the UX laws, heuristics, and standards behind a completed revue report.
   Writes a companion learning-guide.md or answers a question on a single finding.
@@ -11,10 +11,10 @@ Turn a completed UX review into a practical learning guide grounded in the team'
 
 ## Inputs and modes
 
-1. **Locate the review.** Use the `.revue/{review}/` folder named in `$ARGUMENTS`, or the most recent completed `.revue/{review}/report.md` if only one exists (ask if several exist and none was named). Read `report.md`, `findings.md` (if present), and `context.md` (if present).
+1. **Locate the review.** Use the `.revue/{review}/` folder named in the user's request, or the most recent completed `.revue/{review}/report.md` if only one exists (ask if several exist and none was named). Read `report.md`, `findings.md` (if present), and `context.md` (if present).
 2. **Choose output shape:**
    - **Full guide (default, or `for designers` / `for engineers` / `for product managers`):** write `.revue/{review}/learning-guide.md` and tell the user its path.
-   - **Single finding or concept (for example `/revue:learn Finding 12`):** reply in chat with one focused concept card, and offer to save it to `learning-guide.md`.
+   - **Single finding or concept (for example, invoking `revue-learn` on `Finding 12`):** reply in chat with one focused concept card, and offer to save it to `learning-guide.md`.
 3. **Never modify `state.md` or `report.md`**, and never change scores or severities.
 
 ## Structure of `learning-guide.md`
@@ -52,5 +52,3 @@ When the user asks for a single role, replace the three role lines under **What 
 - **Reuse rules.** Follow Class A-D rules in [source-register.md](../revue/references/source-register.md): write all explanations in your own words; cite ISO by number, title, edition, and principle names only (zero ISO text); cite Baymard as a link only; treat `lawsofux.com` and `shapeof.ai` as index pointers only.
 - **Writing discipline.** Follow [writing.md](../revue/references/writing.md): peer tone (never patronizing), plain words, concrete numbers and actors, no UX buzzwords, no guessed emotions, no mid-sentence em dashes. Run a quick edit pass before saving `learning-guide.md`.
 - **Visuals.** Follow [visuals.md](../revue/references/visuals.md): embed real crops from `evidence/` (or focused Mermaid diagrams for flow/ARIA concepts) with descriptive alt text; never fabricate product UI or copy copyrighted diagrams.
-
-$ARGUMENTS

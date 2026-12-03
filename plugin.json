@@ -1,0 +1,17 @@
+{
+  "name": "revue",
+  "displayName": "Revue",
+  "version": "0.2.0",
+  "description": "UX review plugin for designs and running web apps. Reads Figma files, screenshots, product docs, design systems, and live local web apps, interviews you on what the files leave out, challenges goals and decisions, scores UX against heuristics, interaction laws, and accessibility checks, and writes a plain-language report with visual evidence and an optional learning guide.",
+  "author": {
+    "name": "Ryan Uesato",
+    "url": "https://github.com/ruesato"
+  },
+  "homepage": "https://github.com/ruesato/agent-skill-revue",
+  "repository": "https://github.com/ruesato/agent-skill-revue",
+  "suggestedPrompts": [
+    "Review this Figma design for UX issues and score it",
+    "Run a UX review of my local web app at http://localhost:3000",
+    "Create a UX learning guide from my latest revue report"
+  ]
+}

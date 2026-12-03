@@ -81,7 +81,7 @@ Pre-fill `context.md` from the prior review ([saved-review.md](saved-review.md))
 
 ### Context-of-use card (complete before stage 3)
 
-**Saved in `context.md` (safe to pass to `revue:first-read`):**
+**Saved in `context.md` (safe to pass to the blind first read):**
 
 | Field | Filled from | Note |
 |---|---|---|
@@ -93,7 +93,7 @@ Pre-fill `context.md` from the prior review ([saved-review.md](saved-review.md))
 | Stage and constraints | G4 / CF1 / CF-R1 | Maturity, deliberate WIP/placeholders, locked or vendor-owned parts |
 | Platform, rules and risk | G3, G5, G6 | Markets, WCAG/legal bar, stakes, AI module on/off |
 
-**Saved in `answers.md` only (hold out of `context.md` and `revue:first-read`; merge into the challenge register after `first-read` returns):**
+**Saved in `answers.md` only (hold out of `context.md` and the blind first read; merge into the challenge register after `first-read` returns):**
 
 | Field | Filled from | Note |
 |---|---|---|
