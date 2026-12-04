@@ -6,7 +6,7 @@ Revue is a UX review skill for designers, engineers, and product teams who want 
 
 ### Claude Code
 
-Revue is distributed through [ruesato/plugins](https://github.com/ruesato/plugins) once `v0.2.0` is published:
+Revue is distributed through [ruesato/plugins](https://github.com/ruesato/plugins):
 
 ```text
 /plugin marketplace add ruesato/plugins
@@ -120,4 +120,4 @@ Run the Claude Code mod tests with `claude plugin test .`.
 
 ## Status
 
-`v0.2.0` is packaged for Claude Code, Google Antigravity, and OpenAI Codex, and tested end to end on static designs and a live local web app with a design system. Public release and `ruesato/plugins` listing are next.
+`v0.2.0` is packaged for Claude Code, Google Antigravity, and OpenAI Codex, and tested end to end on static designs and a live local web app with a design system.

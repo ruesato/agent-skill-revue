@@ -2,6 +2,15 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.2.1] - 2026-12-04
+
+### Fixed
+- **Codex packaging:** fuller plugin and marketplace metadata (author, links, display name, install policy, category) and the missing `codex plugin add revue@agent-skill-revue` install step in the README.
+- **README:** removed wording that said the public release was still to come.
+
+### Changed
+- "Revue" is capitalized where a person reads it as a name. Commands, ids and paths stay lowercase.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
