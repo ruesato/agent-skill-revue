@@ -111,7 +111,7 @@ Each carries an "as of 2026-11-09" date wherever cited. Re-evaluate after the Of
 
 Use these verified per-criterion Understanding pages in Section 15 and learning guides instead of guessing W3C slugs:
 
-| Criterion | Level | Criteria in revue | Understanding URL |
+| Criterion | Level | Criteria in Revue | Understanding URL |
 |---|---|---|---|
 | 1.3.1 Info and Relationships | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html |
 | 1.4.1 Use of Color | A | H12 | https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html |

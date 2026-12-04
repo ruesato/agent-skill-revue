@@ -1,7 +1,7 @@
 ---
 name: revue-learn
 description: >
-  Explain the UX laws, heuristics, and standards behind a completed revue report.
+  Explain the UX laws, heuristics, and standards behind a completed Revue report.
   Writes a companion learning-guide.md or answers a question on a single finding.
 ---
 
@@ -40,7 +40,7 @@ Turn a completed UX review into a practical learning guide grounded in the team'
 - **{Decision from Section 4}:** {1-2 sentences naming the principle or standard that made it work, with a verified link.}
 
 ## Myths we did not use
-- **{Myth from source-register.md Do not cite, e.g. 7±2 for menus or the 3-click rule}:** {One sentence on why revue does not score on it.}
+- **{Myth from source-register.md Do not cite, e.g. 7±2 for menus or the 3-click rule}:** {One sentence on why Revue does not score on it.}
 ```
 
 When the user asks for a single role, replace the three role lines under **What to watch for next time** with 2-3 concrete checks for that role.

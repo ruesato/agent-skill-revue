@@ -12,6 +12,6 @@
   "suggestedPrompts": [
     "Review this Figma design for UX issues and score it",
     "Run a UX review of my local web app at http://localhost:3000",
-    "Create a UX learning guide from my latest revue report"
+    "Create a UX learning guide from my latest Revue report"
   ]
 }

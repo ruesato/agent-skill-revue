@@ -1,6 +1,6 @@
 ---
 name: first-read
-description: The blind first read for stage 3 of the revue skill. Use only when revue's flow calls for it.
+description: The blind first read for stage 3 of the Revue skill. Use only when Revue's flow calls for it.
 context: fork
 agent: general-purpose
 background: false
