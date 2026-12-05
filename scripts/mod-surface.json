@@ -1,0 +1,45 @@
+[
+  {
+    "calls": [
+      "clock.now",
+      "command.register",
+      "fs.list",
+      "fs.read",
+      "fs.stat",
+      "state.get",
+      "state.set",
+      "store.get",
+      "store.set",
+      "ui.resolve"
+    ],
+    "clients": [],
+    "env": {
+      "reads": [],
+      "writes": []
+    },
+    "events": [
+      "session.start",
+      "session.end",
+      "skill.prompt",
+      "prompt.submit",
+      "tool.call",
+      "turn.complete",
+      "command.run",
+      "ui.render"
+    ],
+    "hosts": {
+      "named": [],
+      "unread": []
+    },
+    "module": "./register.tsx",
+    "registers": {
+      "agent": [],
+      "command": [
+        "revue-progress"
+      ],
+      "tool": [],
+      "unread": []
+    },
+    "telemetry": []
+  }
+]

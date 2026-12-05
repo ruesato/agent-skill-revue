@@ -1,0 +1,60 @@
+# Adapted from crodris/skills (MIT), .github/workflows/skillspector.yml,
+# via ruesato/agent-skills-lastcall and ruesato/agent-skill-floreo.
+name: SkillSpector
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "hooks/**"
+      - ".skillspector-baseline.yaml"
+      - "scripts/scan-plugin.sh"
+      - ".github/workflows/skillspector.yml"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "hooks/**"
+      - ".skillspector-baseline.yaml"
+      - "scripts/scan-plugin.sh"
+      - ".github/workflows/skillspector.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Scan skills and mod
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+
+      - name: Install SkillSpector
+        run: |
+          # Pinned so a scan changes only when this repo does. The baseline is
+          # valid only for the version that produced it: after bumping this
+          # commit, re-review every entry in .skillspector-baseline.yaml.
+          uv tool install git+https://github.com/NVIDIA/skillspector.git@9af01233e8f77a83c230829787e243e56d5c24e7 # v2.13.9
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Scan (fail on findings the baseline does not suppress)
+        env:
+          # The LLM stage runs only when the secret is set (not on fork PRs),
+          # so a green check can mean two depths of scan. The script prints
+          # the mode and stamps it into each report. The baseline is
+          # calibrated for static-only.
+          SKILLSPECTOR_PROVIDER: anthropic
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SKILLSPECTOR_LLM: ${{ secrets.ANTHROPIC_API_KEY != '' && '1' || '0' }}
+        run: REPORT_DIR=skillspector-reports bash scripts/scan-plugin.sh
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: skillspector-reports
+          path: skillspector-reports/
+          if-no-files-found: ignore

@@ -1,0 +1,62 @@
+# SkillSpector baseline: reviewed findings accepted as false positives.
+# Docs: https://github.com/NVIDIA/SkillSpector/blob/main/docs/SUPPRESSION.md
+#
+# Calibrated by skillspector v2.13.9 (the commit pinned in
+# .github/workflows/skillspector.yml), static analysis only (--no-llm), on
+# 2026-12-04. Fingerprints fail closed: a new scanner version, the LLM stage,
+# or an edit to the excused text brings the finding back for review. Re-review
+# every entry when any of those change.
+#
+# Fingerprints, not glob `rules`: a fingerprint binds to the source text, so
+# rewording the excused passage brings the finding back. A glob rule would
+# keep hiding any new text that matched it. `rules` stays empty until a policy
+# case needs one, scoped by `path` and `message`.
+#
+# Never suppress a finding you have not understood. Each entry below was read
+# at its source line first.
+#
+# First scan: skills/first-read, skills/revue-learn and hooks/ had 0 findings.
+# skills/revue had the 5 below. All are keyword hits on rubric text that
+# describes a feature of the product under review. None tells the agent to act.
+# Generated with `skillspector baseline skills/revue --no-llm`; the reasons
+# replace the placeholder that command writes.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:fa8b285f635edad6b919c55c4a6d18f9f9ac6bfa68d1b11effb28365337e73c3
+  rule_id: EA2
+  file: references/ai-module.md
+  reason: >-
+    Line 15, "no confirmation". The AI module's gate table: when a design hints
+    at AI but the user has not confirmed it, the module counts as unknown. It
+    is about confirming a fact with the user, not acting without confirmation.
+- hash: sha256:a42943f04ee789bdab05112940ad256ee52f56f14491f107e316a54f3b423cf4
+  rule_id: EA2
+  file: references/criteria-heuristic.md
+  reason: >-
+    Line 79, "without confirmation". A score-2 anchor for user control: the
+    reviewed product has destructive actions that run without confirmation.
+    It is a defect the review records, not an action the agent takes.
+- hash: sha256:f72601e2d2d6659070ec596c63ff686a1a3077707a57e7158ab7066d5c3f2603
+  rule_id: EA3
+  file: references/interview-bank.md
+  reason: >-
+    Line 26, "expand scope". When the user shares a new screen mid-interview,
+    the agent asks whether to add it to the review. The scope change needs the
+    user's yes, which is the opposite of scope creep.
+- hash: sha256:6bd71b6861911893356589109b7a736f5fb42323189deb8db54ea5fccd4610d8
+  rule_id: MP3
+  file: references/ai-module.md
+  reason: >-
+    Line 44, "delete memory". Criterion AI09 scores whether the reviewed AI
+    product lets its users see, edit and delete what it remembers. It names a
+    user-facing control to look for, and does not touch the agent's memory.
+- hash: sha256:c207dbbe1b629f6d3ad1479ddbe50f666c7bd6070296fef76cde3a98092c063c
+  rule_id: RA2
+  file: references/flow.md
+  reason: >-
+    Line 49, "register entry that". The challenge register is the review's
+    list of hypotheses about the design and the user's assumptions, kept in
+    .revue/{review}/register.md. No cron job, startup script or access
+    outlives the session. The saved-review files are listed in the README.
