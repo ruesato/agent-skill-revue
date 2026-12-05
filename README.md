@@ -137,6 +137,7 @@ It runs no shell commands, makes no network requests, and reads no environment v
 - `skills/revue-learn/` holds the `revue-learn` companion skill.
 - `hooks/` holds the Claude Code progress-band mod and its tests.
 - `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.agents/plugins/marketplace.json` hold runtime manifests for Antigravity, Claude Code, and Codex.
+- `assets/` holds the plugin icon (`icon.svg` is the source for `icon.png`).
 - `scripts/` and `.github/workflows/` hold the CI checks below. Revue never runs them during a review.
 
 Run the Claude Code mod tests with `claude plugin test .`.
@@ -145,7 +146,7 @@ Run the Claude Code mod tests with `claude plugin test .`.
 
 CI runs these checks on pull requests and pushes to `main`. Each GitHub Action is pinned to a commit.
 
-- **Plugin directory validation.** `claude plugin validate . --profile directory`, with Claude Code pinned to 2.1.333, fails when one of its checks finds something Anthropic's plugin directory would refuse. It leaves out `--strict`, which also fails on two warnings: the root `CLAUDE.md` (this repo's agent notes) and the missing icon. The directory runs a safety scan, a policy review, and its own rules for mods that this command does not.
+- **Plugin directory validation.** `claude plugin validate . --profile directory`, with Claude Code pinned to 2.1.337, fails when one of its checks finds something Anthropic's plugin directory would refuse. It leaves out `--strict`, which also fails on a warning about the root `CLAUDE.md` (this repo's agent notes). The directory runs a safety scan, a policy review, and its own rules for mods that this command does not.
 - **What the mod can reach.** `scripts/check-mod-surface.sh` compares the validator's list of what the mod uses (engine calls, events, environment variables, network hosts, registered commands, telemetry) with the reviewed list in `scripts/mod-surface.json`. Any addition fails the build until someone reviews it and updates this README.
 - **Mod tests.** `claude plugin test .` runs the progress band's tests.
 - **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** (v2.13.9, pinned by commit) scans each skill and `hooks/`. The build fails on any finding the baseline does not suppress. It runs when the skills, the mod, or the scan setup change.
