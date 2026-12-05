@@ -1,7 +1,8 @@
 {
   "name": "revue",
+  "displayName": "Revue",
   "description": "UX review plugin for designs and running web apps. Reads Figma files, screenshots, product docs, design systems, and live local web apps, interviews you on what the files leave out, challenges goals and decisions, scores UX against heuristics, interaction laws, and accessibility checks, and writes a plain-language report with visual evidence and an optional learning guide.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Ryan Uesato",
     "url": "https://github.com/ruesato"
