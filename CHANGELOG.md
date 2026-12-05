@@ -2,6 +2,13 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.2.2] - 2026-12-04
+
+### Added
+- **Plugin icon:** `assets/icon.png` (512 px, built from `assets/icon.svg`), set as the Claude Code plugin icon, plus a `displayName` of "Revue" in `.claude-plugin/plugin.json`.
+- **README sections:** "What Revue runs, writes, and sends" lists what the skills and the progress band mod read, write, run and send. "Security scanning" describes the CI checks and their limits.
+- **CI checks:** NVIDIA SkillSpector scans each skill and the mod; plugin directory validation; a check that the mod reaches nothing beyond its reviewed list of calls, events, hosts and commands; the mod's tests; and ShellCheck. GitHub Actions are pinned to commits.
+
 ## [0.2.1] - 2026-12-04
 
 ### Fixed
