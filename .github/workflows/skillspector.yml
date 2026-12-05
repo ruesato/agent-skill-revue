@@ -2,22 +2,12 @@
 # via ruesato/agent-skills-lastcall and ruesato/agent-skill-floreo.
 name: SkillSpector
 
+# No path filter: the ruleset on main requires this check, and a required
+# check that never reports would block the pull request.
 on:
   push:
     branches: [main]
-    paths:
-      - "skills/**"
-      - "hooks/**"
-      - ".skillspector-baseline.yaml"
-      - "scripts/scan-plugin.sh"
-      - ".github/workflows/skillspector.yml"
   pull_request:
-    paths:
-      - "skills/**"
-      - "hooks/**"
-      - ".skillspector-baseline.yaml"
-      - "scripts/scan-plugin.sh"
-      - ".github/workflows/skillspector.yml"
   workflow_dispatch:
 
 permissions:
