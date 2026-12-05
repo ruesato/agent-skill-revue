@@ -10,6 +10,7 @@
   "repository": "https://github.com/ruesato/agent-skill-revue",
   "license": "MIT",
   "icon": "./assets/icon.png",
+  "hooks": "./hooks/claude-code.json",
   "types": "./types/index.d.ts",
   "keywords": [
     "ux",

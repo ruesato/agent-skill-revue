@@ -1,0 +1,6 @@
+description = "Run a Revue UX review of a design or a running web app."
+prompt = """
+Activate the `revue` skill and follow it to run a Revue UX review.
+
+Sources and focus from the user: {{args}}
+"""

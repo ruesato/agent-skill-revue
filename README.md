@@ -1,6 +1,6 @@
 # Revue
 
-Revue is a UX review skill for designers, engineers, and product teams who want a structured critique of a design or a running web app. It packages for Claude Code, Google Antigravity, and OpenAI Codex.
+Revue is a UX review skill for designers, engineers, and product teams who want a structured critique of a design or a running web app. It packages for Claude Code, Google Antigravity, OpenAI Codex, and Gemini CLI.
 
 ## Install
 
@@ -54,6 +54,16 @@ Or add the repository as a Codex plugin marketplace and install the plugin:
 codex plugin marketplace add ruesato/agent-skill-revue
 codex plugin add revue@agent-skill-revue
 ```
+
+### Gemini CLI
+
+Install it as a Gemini CLI extension, then restart Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/ruesato/agent-skill-revue
+```
+
+The extension adds the three skills and two commands. `/revue` starts a review, and `/revue-learn` writes a learning guide from a finished one. Gemini can also activate the skills on its own when a request matches them. The progress band is Claude Code only, so Revue numbers its questions in chat instead. The extension brings no MCP servers. To review Figma files or a running app, connect the Figma MCP server and a browser MCP server in your Gemini CLI settings.
 
 ### Other Agent Skills clients
 
@@ -117,6 +127,7 @@ The skills are instructions only. They bundle no scripts, binaries, or packages,
 - **Drives a browser against your running app.** It opens the local or test URL you give it through a browser tool. You complete any sign-up, sign-in, CAPTCHA, or verification code, and the agent does not read, type, or log secrets.
 - **Writes only inside `.revue/`.** Each review lives in `.revue/{review}/` in your working directory, and `.revue/.gitignore` keeps it out of git. Revue does not edit the app repository it inspects.
 - **Uses bundled links.** Citations come from the source register and criteria files in `skills/revue/references/`, and `revue-learn` tells the agent to copy links from there and not to fetch the web.
+- **Gemini CLI commands.** `commands/revue.toml` and `commands/revue-learn.toml` are prompts that tell Gemini to activate the matching skill. They run no shell commands.
 - **Runs a blind first read.** A subagent reads the same sources without your conversation, asks nothing, and writes no files.
 
 Nothing goes anywhere beyond your agent's model provider and the tools you connect (the Figma MCP server and a browser tool).
@@ -135,8 +146,9 @@ It runs no shell commands, makes no network requests, and reads no environment v
 - `skills/revue/` holds the main review skill and its reference documents.
 - `skills/first-read/` holds the blind first-read subagent skill (with `agents/openai.yaml` to prevent implicit invocation in Codex).
 - `skills/revue-learn/` holds the `revue-learn` companion skill.
-- `hooks/` holds the Claude Code progress-band mod and its tests.
-- `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.agents/plugins/marketplace.json` hold runtime manifests for Antigravity, Claude Code, and Codex.
+- `hooks/` holds the Claude Code progress-band mod and its tests. Its manifest is `hooks/claude-code.json`, not `hooks/hooks.json`, because Gemini CLI reads `hooks/hooks.json` as its own hooks file.
+- `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `gemini-extension.json` hold runtime manifests for Antigravity, Claude Code, Codex, and Gemini CLI.
+- `commands/` holds the Gemini CLI slash commands.
 - `assets/` holds the plugin icon (`icon.svg` is the source for `icon.png`).
 - `scripts/` and `.github/workflows/` hold the CI checks below. Revue never runs them during a review.
 
