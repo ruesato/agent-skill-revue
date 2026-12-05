@@ -1,6 +1,6 @@
 # agent-skill-revue
 
-A cross-agent UX review plugin (Revue) for Claude Code, OpenAI Codex, and Google Antigravity. It reads designs (Figma, screenshots), product docs, design or motion systems, and running local web apps, interviews the user, evaluates against heuristics, UX laws, and measurable accessibility guidelines, and writes a plain-language report with visual evidence and an optional learning guide (`revue-learn`).
+A cross-agent UX review plugin (Revue) for Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. It reads designs (Figma, screenshots), product docs, design or motion systems, and running local web apps, interviews the user, evaluates against heuristics, UX laws, and measurable accessibility guidelines, and writes a plain-language report with visual evidence and an optional learning guide (`revue-learn`).
 
 - `skills/revue/SKILL.md` is the skill. Keep it short; detail lives in `skills/revue/references/`.
 - Everything in this repo is public. Commit only public-safe files.

@@ -1,0 +1,6 @@
+description = "Write a learning guide from a finished Revue review."
+prompt = """
+Activate the `revue-learn` skill and follow it.
+
+Review folder or question from the user: {{args}}
+"""
