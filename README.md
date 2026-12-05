@@ -108,6 +108,28 @@ In Claude Code, the plugin includes a [Claude Code mod](https://code.claude.com/
 - The band reads only `state.md`. A review run without saving has no band.
 - Mods require Claude Code 2.1.287 or later in the terminal, or 2.1.286 or later in the desktop app.
 
+## What Revue runs, writes, and sends
+
+The skills are instructions only. They bundle no scripts, binaries, or packages, and Revue runs no server and collects no telemetry. When the agent follows them, it does the following:
+
+- **Reads the sources you name.** Figma files come through your own Figma MCP server connection. Screenshots, briefs, and design system files are read from the paths you give.
+- **Downloads Figma screenshots.** The Figma MCP server returns short-lived image links. The agent downloads them with `curl` into its scratch folder and copies the frames it needs into the review's `evidence/` folder.
+- **Drives a browser against your running app.** It opens the local or test URL you give it through a browser tool. You complete any sign-up, sign-in, CAPTCHA, or verification code, and the agent does not read, type, or log secrets.
+- **Writes only inside `.revue/`.** Each review lives in `.revue/{review}/` in your working directory, and `.revue/.gitignore` keeps it out of git. Revue does not edit the app repository it inspects.
+- **Uses bundled links.** Citations come from the source register and criteria files in `skills/revue/references/`, and `revue-learn` tells the agent to copy links from there and not to fetch the web.
+- **Runs a blind first read.** A subagent reads the same sources without your conversation, asks nothing, and writes no files.
+
+Nothing goes anywhere beyond your agent's model provider and the tools you connect (the Figma MCP server and a browser tool).
+
+The progress band mod runs inside Claude Code through its mod interface. It does the following:
+
+- Lists, checks the save time of, and reads `.revue/*/state.md` in the working directory.
+- Saves one setting, whether the band is hidden.
+- Registers the `/revue-progress` command.
+- After a tool call saves the review, adds a one-line note telling Claude whether to number questions in chat.
+
+It runs no shell commands, makes no network requests, and reads no environment variables. CI checks that list on every change (see Security scanning).
+
 ## Repository layout and tests
 
 - `skills/revue/` holds the main review skill and its reference documents.
@@ -115,8 +137,36 @@ In Claude Code, the plugin includes a [Claude Code mod](https://code.claude.com/
 - `skills/revue-learn/` holds the `revue-learn` companion skill.
 - `hooks/` holds the Claude Code progress-band mod and its tests.
 - `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.agents/plugins/marketplace.json` hold runtime manifests for Antigravity, Claude Code, and Codex.
+- `assets/` holds the plugin icon (`icon.svg` is the source for `icon.png`).
+- `scripts/` and `.github/workflows/` hold the CI checks below. Revue never runs them during a review.
 
 Run the Claude Code mod tests with `claude plugin test .`.
+
+## Security scanning
+
+CI runs these checks on every pull request and push to `main`, and a ruleset on `main` requires them to pass before a merge. Each GitHub Action is pinned to a commit.
+
+- **Plugin directory validation.** `claude plugin validate . --profile directory`, with Claude Code pinned to 2.1.337, fails when one of its checks finds something Anthropic's plugin directory would refuse. It leaves out `--strict`, which also fails on a warning about the root `CLAUDE.md` (this repo's agent notes). The directory runs a safety scan, a policy review, and its own rules for mods that this command does not.
+- **What the mod can reach.** `scripts/check-mod-surface.sh` compares the validator's list of what the mod uses (engine calls, events, environment variables, network hosts, registered commands, telemetry) with the reviewed list in `scripts/mod-surface.json`. Any addition fails the build until someone reviews it and updates this README.
+- **Mod tests.** `claude plugin test .` runs the progress band's tests.
+- **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** (v2.13.9, pinned by commit) scans each skill and `hooks/`. The build fails on any finding the baseline does not suppress.
+- **ShellCheck** lints `scripts/*.sh`.
+
+Run the scan locally:
+
+```bash
+uv tool install git+https://github.com/NVIDIA/skillspector.git@9af01233e8f77a83c230829787e243e56d5c24e7
+bash scripts/scan-plugin.sh                 # every skill, then hooks/
+bash scripts/scan-plugin.sh skills/revue    # one target
+```
+
+Reviewed false positives are suppressed in `.skillspector-baseline.yaml`, each with a written reason. Never suppress a finding you have not understood. Suppressions are fingerprints tied to the source text and the scanner version. Editing the excused text or bumping the pinned SkillSpector version brings the finding back for review.
+
+The checks have limits:
+
+- SkillSpector parses only part of the mod. It cannot fully resolve a command-string expression in `register.tsx` and in each test file, so it rates `hooks/` coverage as partial, with no findings. The mod surface check covers that gap.
+- The LLM stage runs only when an `ANTHROPIC_API_KEY` secret is set. Without it the scan is static only, and the script prints and records which mode ran. The baseline is calibrated for static only.
+- Static scanners give a signal, not a security boundary. The skills stay instructions only, and the list above describes everything they do.
 
 ## Status
 

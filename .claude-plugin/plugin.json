@@ -9,6 +9,7 @@
   "homepage": "https://github.com/ruesato/agent-skill-revue",
   "repository": "https://github.com/ruesato/agent-skill-revue",
   "license": "MIT",
+  "icon": "./assets/icon.png",
   "types": "./types/index.d.ts",
   "keywords": [
     "ux",
