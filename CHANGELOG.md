@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.4] - 2026-12-07
+
+### Added
+- **Privacy policy:** `privacyPolicyUrl` in `.claude-plugin/plugin.json` and a "Privacy policy" link in the README, both to https://plugins.ryanuesato.com/revue/privacy. Anthropic's plugin directory shows the link on the listing.
+
 ## [0.3.3] - 2026-12-07
 
 ### Changed
