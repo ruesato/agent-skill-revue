@@ -2,6 +2,15 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.1] - 2026-12-07
+
+### Added
+- **Plugin directory copy:** `scripts/build-directory.sh` builds a `directory` branch for Anthropic's plugin directory. It holds the skills, README, license, icon, and a `plugin.json` without the `hooks` and `types` fields, because the directory accepts only Markdown, JSON, YAML, text and images from publishers that aren't Verified. That copy has no progress band, and Revue numbers questions in chat there. CI builds the copy and validates it with `--profile directory`.
+- **Directory listing links:** `documentationUrl` and `supportUrl` in `.claude-plugin/plugin.json`.
+
+### Changed
+- **Plugin icon:** moved from `assets/` to `.claude-plugin/`, as the plugin directory asks.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

@@ -117,6 +117,7 @@ In Claude Code, the plugin includes a [Claude Code mod](https://code.claude.com/
 - `/revue-progress` hides or shows the band, and the choice is remembered.
 - The band reads only `state.md`. A review run without saving has no band.
 - Mods require Claude Code 2.1.287 or later in the terminal, or 2.1.286 or later in the desktop app.
+- The copy in Anthropic's plugin directory has no progress band, because the directory accepts only Markdown, JSON, YAML, text and images from this publisher. Revue numbers questions in chat there. Install from the marketplace above to get the band.
 
 ## What Revue runs, writes, and sends
 
@@ -149,8 +150,8 @@ It runs no shell commands, makes no network requests, and reads no environment v
 - `hooks/` holds the Claude Code progress-band mod and its tests. Its manifest is `hooks/claude-code.json`, not `hooks/hooks.json`, because Gemini CLI reads `hooks/hooks.json` as its own hooks file.
 - `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `gemini-extension.json` hold runtime manifests for Antigravity, Claude Code, Codex, and Gemini CLI.
 - `commands/` holds the Gemini CLI slash commands.
-- `assets/` holds the plugin icon (`icon.svg` is the source for `icon.png`).
-- `scripts/` and `.github/workflows/` hold the CI checks below. Revue never runs them during a review.
+- `.claude-plugin/` also holds the plugin icon, its SVG source, and the mod's type definitions in `types/`.
+- `scripts/` and `.github/workflows/` hold the CI checks below, plus `scripts/build-directory.sh`, which builds the `directory` branch that Anthropic's plugin directory follows. That branch holds the skills, this README, the license, the icon, and a `plugin.json` without the `hooks` and `types` fields. Revue never runs these scripts during a review.
 
 Run the Claude Code mod tests with `claude plugin test .`.
 
@@ -161,6 +162,7 @@ CI runs these checks on every pull request and push to `main`, and a ruleset on 
 - **Plugin directory validation.** `claude plugin validate . --profile directory`, with Claude Code pinned to 2.1.337, fails when one of its checks finds something Anthropic's plugin directory would refuse. It leaves out `--strict`, which also fails on a warning about the root `CLAUDE.md` (this repo's agent notes). The directory runs a safety scan, a policy review, and its own rules for mods that this command does not.
 - **What the mod can reach.** `scripts/check-mod-surface.sh` compares the validator's list of what the mod uses (engine calls, events, environment variables, network hosts, registered commands, telemetry) with the reviewed list in `scripts/mod-surface.json`. Any addition fails the build until someone reviews it and updates this README.
 - **Mod tests.** `claude plugin test .` runs the progress band's tests.
+- **Directory copy.** `scripts/build-directory.sh` builds the copy for Anthropic's plugin directory, fails on any file the directory would refuse, and the same pinned Claude Code validates that copy with `--profile directory`.
 - **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** (v2.13.9, pinned by commit) scans each skill and `hooks/`. The build fails on any finding the baseline does not suppress.
 - **ShellCheck** lints `scripts/*.sh`.
 
@@ -182,4 +184,4 @@ The checks have limits:
 
 ## Status
 
-`v0.2.0` is packaged for Claude Code, Google Antigravity, and OpenAI Codex, and tested end to end on static designs and a live local web app with a design system.
+`v0.3.1` is packaged for Claude Code, Google Antigravity, OpenAI Codex, and Gemini CLI. `v0.2.0` was tested end to end on static designs and a live local web app with a design system.
