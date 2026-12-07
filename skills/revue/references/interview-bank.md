@@ -59,7 +59,7 @@ Skip any question the sources already answer.
 | G4 | "What stage is this product at, what is deliberately unfinished or placeholder, and what is already locked (decisions, technical limits, or vendor-owned parts)?" | Scope; Fit owners; prevents false drift challenges; whether field metrics can exist | `context.md` |
 | G5 | "Which markets, accessibility bar (such as WCAG level), or legal rules apply? Does any part generate content, recommend, act for the user, or classify people using a model?" *(Skip the AI clause if stage 1 already settled it.)* | AI module on/off; H12, H13, AI02; context multipliers | `context.md` |
 | G6 | "If someone gets something wrong or misreads this, what happens to them and to you?" | Risk level; persona-pass decision; context multipliers | `context.md` |
-| G7 | "What do you want this review to focus on, and what would stop a launch?" Probe (if multiple variants exist): "Should I compare them or prioritize one?" | Review focus; what counts as Severity 1 (critical) | **`answers.md` only** (hold out of `context.md` and `first-read`) |
+| G7 | "What do you want this review to focus on, and what would stop a launch?" Probe (if multiple variants exist): "Should I compare them or prioritize one?" | Review focus; what counts as Severity 1 (critical) | **`answers.md` only** (hold out of `context.md` and the blind first read) |
 
 ### C2. Brief exists (at most 2 questions)
 Fill the card from the brief first, marking fields "intent in doc". Then ask at most two questions:
@@ -67,7 +67,7 @@ Fill the card from the brief first, marking fields "intent in doc". Then ask at 
 | ID | Wording | Store in |
 |---|---|---|
 | CF1 | "I read the brief as: [fields stated]. It leaves out [other missing fields]; I'll ask about those after reading the design. What in that is still true or changed?" *(If the brief omits top tasks or product stage/WIP, append: "Also, what are the 1-3 top tasks, and is anything deliberately unfinished or placeholder?")* | `context.md` |
-| CF2 | "What should this review focus on, and what would stop a launch?" *(Append "Does any part involve AI behavior?" only if stage 1 left the AI gate unknown.)* | **`answers.md` only** (hold focus out of `context.md` and `first-read`) |
+| CF2 | "What should this review focus on, and what would stop a launch?" *(Append "Does any part involve AI behavior?" only if stage 1 left the AI gate unknown.)* | **`answers.md` only** (hold focus out of `context.md` and the blind first read) |
 
 Other card fields the brief leaves empty go into the stage 4 queue, not into this step. Treat brief claims about design behavior as unconfirmed until the design or build shows them.
 
@@ -77,7 +77,7 @@ Pre-fill `context.md` from the prior review ([saved-review.md](saved-review.md))
 | ID | Wording | Store in |
 |---|---|---|
 | CF-R1 | "From the prior review, I'm carrying forward: [users, top tasks, environment, stakes, rules/AI]. What has changed since then, and is anything in this build or revision still placeholder, unbuilt, or blocked?" | `context.md` |
-| CF-R2 | "What should this reassessment focus on? I also imported [N] 'Check when built' items from the prior report to verify first." | **`answers.md` only** (hold focus out of `context.md` and `first-read`) |
+| CF-R2 | "What should this reassessment focus on? I also imported [N] 'Check when built' items from the prior report to verify first." | **`answers.md` only** (hold focus out of `context.md` and the blind first read) |
 
 ### Context-of-use card (complete before stage 3)
 
@@ -93,7 +93,7 @@ Pre-fill `context.md` from the prior review ([saved-review.md](saved-review.md))
 | Stage and constraints | G4 / CF1 / CF-R1 | Maturity, deliberate WIP/placeholders, locked or vendor-owned parts |
 | Platform, rules and risk | G3, G5, G6 | Markets, WCAG/legal bar, stakes, AI module on/off |
 
-**Saved in `answers.md` only (hold out of `context.md` and the blind first read; merge into the challenge register after `first-read` returns):**
+**Saved in `answers.md` only (hold out of `context.md` and the blind first read; merge into the challenge register after the blind first read returns):**
 
 | Field | Filled from | Note |
 |---|---|---|

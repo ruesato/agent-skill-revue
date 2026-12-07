@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.3] - 2026-12-07
+
+### Changed
+- **Blind first read:** `first-read` is no longer a skill. Its instructions moved to `skills/revue/references/first-read.md`, and in every runtime, Revue gives them to a new subagent that cannot see the conversation, then waits for its reply. Before, Claude Code ran it as a forked skill with `context`, `agent`, `background` and `user-invocable` frontmatter, and Anthropic's plugin directory accepts those keys only from Verified organizations. The Codex `agents/openai.yaml` for that skill is removed with it. The plugin now has two skills, `revue` and `revue-learn`.
+
 ## [0.3.2] - 2026-12-07
 
 ### Fixed

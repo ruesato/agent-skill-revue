@@ -36,7 +36,7 @@ Start at **Rung 0**. Move up only with explicit user approval. At every rung: us
 
 ## 3. Interaction with the blind first read
 
-The blind first read (`revue:first-read` in Claude Code, or an isolated subagent reading `../../first-read/SKILL.md` in Codex or Antigravity) asks no questions, writes no files and never opens `.revue/`.
+The blind first read (a new subagent that follows [first-read.md](first-read.md)) asks no questions, writes no files and never opens `.revue/`.
 
 - Complete Stage 1 server startup, consent and any Rung 0 sign-in **before** starting the blind first read.
 - Pass the blind first read the live URL (plus any design sources, brief and `context.md`), instructing it to take read-only baseline observations only (no interactive prompts, no file writes, no destructive clicks). When the isolated subagent cannot share the browser MCP session, capture one read-only baseline accessibility snapshot and full-page screenshot in Stage 1 and pass those files instead.

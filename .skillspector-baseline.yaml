@@ -38,7 +38,7 @@ fingerprints:
     Line 79, "without confirmation". A score-2 anchor for user control: the
     reviewed product has destructive actions that run without confirmation.
     It is a defect the review records, not an action the agent takes.
-- hash: sha256:f72601e2d2d6659070ec596c63ff686a1a3077707a57e7158ab7066d5c3f2603
+- hash: sha256:ca3f9cfce9241bb0f9e6f084ffb6a6d67690be59801deefc58573d842ec5b07e
   rule_id: EA3
   file: references/interview-bank.md
   reason: >-
@@ -52,7 +52,7 @@ fingerprints:
     Line 44, "delete memory". Criterion AI09 scores whether the reviewed AI
     product lets its users see, edit and delete what it remembers. It names a
     user-facing control to look for, and does not touch the agent's memory.
-- hash: sha256:c207dbbe1b629f6d3ad1479ddbe50f666c7bd6070296fef76cde3a98092c063c
+- hash: sha256:16aa952b3d119e206a05ebc53e2bfd6d54d011a76388f835b44e68aba66a3b49
   rule_id: RA2
   file: references/flow.md
   reason: >-
