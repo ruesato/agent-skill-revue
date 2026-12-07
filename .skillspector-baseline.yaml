@@ -52,7 +52,7 @@ fingerprints:
     Line 44, "delete memory". Criterion AI09 scores whether the reviewed AI
     product lets its users see, edit and delete what it remembers. It names a
     user-facing control to look for, and does not touch the agent's memory.
-- hash: sha256:c207dbbe1b629f6d3ad1479ddbe50f666c7bd6070296fef76cde3a98092c063c
+- hash: sha256:0024fe54a5b015e4cfe50db601ed3a4be3a845887c6dc62a472fe83af2f9e187
   rule_id: RA2
   file: references/flow.md
   reason: >-

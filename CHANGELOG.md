@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.3] - 2026-12-07
+
+### Fixed
+- **Plugin directory submission:** removed `background: false` from the `first-read` skill's frontmatter. Anthropic's plugin directory accepts that key only from Verified organizations. Without it, Claude Code runs the forked first read in the background, so stage 3 of the flow now tells Revue to wait for its reply before the skim starts.
+
 ## [0.3.2] - 2026-12-07
 
 ### Fixed
