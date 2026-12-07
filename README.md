@@ -121,6 +121,8 @@ In Claude Code, the plugin includes a [Claude Code mod](https://code.claude.com/
 
 ## What Revue runs, writes, and sends
 
+[Privacy policy](https://plugins.ryanuesato.com/revue/privacy): Revue sends nothing to its developer. The policy and this section describe the same behavior.
+
 The skills are instructions only. They bundle no scripts, binaries, or packages, and Revue runs no server and collects no telemetry. When the agent follows them, it does the following:
 
 - **Reads the sources you name.** Figma files come through your own Figma MCP server connection. Screenshots, briefs, and design system files are read from the paths you give.
