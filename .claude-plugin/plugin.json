@@ -2,7 +2,7 @@
   "name": "revue",
   "displayName": "Revue",
   "description": "UX review plugin for designs and running web apps. Reads Figma files, screenshots, product docs, design systems, and live local web apps, interviews you on what the files leave out, challenges goals and decisions, scores UX against heuristics, interaction laws, and accessibility checks, and writes a plain-language report with visual evidence and an optional learning guide.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Ryan Uesato",
     "url": "https://github.com/ruesato"
@@ -10,7 +10,7 @@
   "homepage": "https://github.com/ruesato/agent-skill-revue",
   "repository": "https://github.com/ruesato/agent-skill-revue",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "hooks": "./hooks/claude-code.json",
   "types": "./types/index.d.ts",
   "keywords": [
@@ -21,5 +21,7 @@
     "figma",
     "web-app",
     "design-system"
-  ]
+  ],
+  "documentationUrl": "https://plugins.ryanuesato.com/revue",
+  "supportUrl": "https://github.com/ruesato/agent-skill-revue/issues"
 }
