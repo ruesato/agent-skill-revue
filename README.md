@@ -63,7 +63,7 @@ Install it as a Gemini CLI extension, then restart Gemini CLI:
 gemini extensions install https://github.com/ruesato/agent-skill-revue
 ```
 
-The extension adds the three skills and two commands. `/revue` starts a review, and `/revue-learn` writes a learning guide from a finished one. Gemini can also activate the skills on its own when a request matches them. The progress band is Claude Code only, so Revue numbers its questions in chat instead. The extension brings no MCP servers. To review Figma files or a running app, connect the Figma MCP server and a browser MCP server in your Gemini CLI settings.
+The extension adds the two skills and two commands. `/revue` starts a review, and `/revue-learn` writes a learning guide from a finished one. Gemini can also activate the skills on its own when a request matches them. The progress band is Claude Code only, so Revue numbers its questions in chat instead. The extension brings no MCP servers. To review Figma files or a running app, connect the Figma MCP server and a browser MCP server in your Gemini CLI settings.
 
 ### Other Agent Skills clients
 
@@ -71,7 +71,7 @@ The extension adds the three skills and two commands. `/revue` starts a review, 
 npx skills add ruesato/agent-skill-revue
 ```
 
-Install all three skills in this repository together (`revue`, `revue-learn`, and `first-read`). `revue-learn` and `first-read` link to reference files inside `skills/revue/references/`. Installing via `skills.sh` includes the skills only and leaves out the Claude Code progress-band mod.
+Install both skills in this repository together (`revue` and `revue-learn`). `revue-learn` links to reference files inside `skills/revue/references/`. Installing via `skills.sh` includes the skills only and leaves out the Claude Code progress-band mod.
 
 ## What it reviews
 
@@ -145,7 +145,7 @@ It runs no shell commands, makes no network requests, and reads no environment v
 ## Repository layout and tests
 
 - `skills/revue/` holds the main review skill and its reference documents.
-- `skills/first-read/` holds the blind first-read subagent skill (with `agents/openai.yaml` to prevent implicit invocation in Codex).
+- `skills/revue/references/first-read.md` holds the instructions for the blind first read. In every runtime, Revue gives them to a new subagent that cannot see the conversation.
 - `skills/revue-learn/` holds the `revue-learn` companion skill.
 - `hooks/` holds the Claude Code progress-band mod and its tests. Its manifest is `hooks/claude-code.json`, not `hooks/hooks.json`, because Gemini CLI reads `hooks/hooks.json` as its own hooks file.
 - `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `gemini-extension.json` hold runtime manifests for Antigravity, Claude Code, Codex, and Gemini CLI.
