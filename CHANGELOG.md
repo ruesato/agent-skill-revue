@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.2] - 2026-12-07
+
+### Fixed
+- **Plugin directory submission:** removed `agent: general-purpose` from the `first-read` skill's frontmatter. Anthropic's plugin directory accepts that key only from Verified organizations. Claude Code already uses `general-purpose` when a skill with `context: fork` names no agent, so the blind first read runs as before.
+
 ## [0.3.1] - 2026-12-07
 
 ### Added
