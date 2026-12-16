@@ -2,7 +2,7 @@
 
 How to inspect a running web application in stages 1, 3 and 8 of [flow.md](flow.md). **Scope (v1): rendered web apps in a browser only.** Native mobile simulators and emulators are out of scope for now.
 
-**UX only, never code quality.** Do not evaluate architecture, linting, type checks, tests or code style. You may read run instructions (such as `README` or `package.json`), recorded fixtures or mocks, and design- or motion-system token files only to run the app and locate the system. Never score code.
+**UX only, never code quality.** Do not evaluate architecture, linting, type checks, tests or code style. You may read run instructions (such as the README or the package manifest), recorded fixtures or mocks, and design- or motion-system token files only to run the app and locate the system. Never score code.
 
 ## 1. Stage 1 setup and safety
 
@@ -12,7 +12,7 @@ Confirm all of the following with the user before starting a server or opening a
    - **Implements design:** the build is an implementation of the design under review. Rendered build behavior governs UX scoring where observed design and build disagree; mismatches go to the Fit block ([system-fit.md](system-fit.md)).
    - **Current baseline:** the build is the existing product and the design is a proposed new version. Score the design, and still log differences against the build in the Fit block so unintended feature omissions or regressions are caught.
    - **Build only:** no design files. Score UX criteria from the build and run system fit if a system is supplied.
-2. **Environment and consent:** local dev server or dedicated test instance only. Ask before starting any process, running a command or opening a browser. Check `README.md` and `package.json` for alternate HTTPS or auth-enabled dev scripts before assuming the default `dev` command; if a package-manager version shim fails, fall back to the local binary (for example `./node_modules/.bin/vite`).
+2. **Environment and consent:** local dev server or dedicated test instance only. Ask before starting any process, running a command or opening a browser. Check the README and the package manifest for alternate HTTPS or auth-enabled dev scripts before assuming the default `dev` command; if the usual start script fails on a tool version problem, run the project's own copy of the dev server directly.
 3. **Backend and telemetry check:** ask whether localhost talks to a live or staging backend, real analytics, transactional email or external webhooks. Agree which actions are read-only and which writes (if any) are allowed.
 4. **Hard safety rules:**
    - Local or test instances only; never point at production.
@@ -57,12 +57,12 @@ Use whatever browser tool the environment provides that supports these capabilit
 | Keyboard and pointer | Clicks, typing, Tab/Shift+Tab, Enter, Space, Escape | `browser_click`, `browser_type`, `browser_press_key` |
 | Console and network | Uncaught errors, failed loads, local analytics event names | `browser_console_messages`, `browser_network_requests` |
 
-Playwright MCP profile options (verify against the version in use first): persistent profile via `--user-data-dir` (Rung 1, outside any repo); clean session via `--isolated`, optionally seeded with `--storage-state`; existing-browser attach via `--extension` (Rung 2).
+Playwright MCP has profile options for three setups (look up the option names for the version in use): a persistent profile (Rung 1, outside any repo); a clean isolated session, optionally seeded with a saved storage state; and attaching to an existing browser through its extension (Rung 2).
 
 Browser-tool guardrails:
 - **Screenshot paths:** MCP browser servers may restrict file writes to their own output directory rather than `.revue/{review}/evidence/`. Capture element or viewport crops to the tool's allowed root and copy them into `.revue/{review}/evidence/` immediately ([visuals.md](visuals.md)).
-- **Idle tab resets:** after long pauses between turns, verify `location.href` before running `browser_evaluate` (an idle browser tab may reset to `about:blank`).
-- **Real CSS width:** read `window.innerWidth` and `window.devicePixelRatio` before claiming exact CSS widths; browser zoom shifts `innerWidth` relative to the requested window size.
+- **Idle tab resets:** after long pauses between turns, verify the page's current address before running `browser_evaluate` (an idle browser tab may reset to `about:blank`).
+- **Real CSS width:** read the viewport's inner width and device pixel ratio in the page before claiming exact CSS widths; browser zoom shifts the inner width relative to the requested window size.
 
 **Fallback without a browser tool:** ask the user for exported 1x screenshots of key screens and states with viewport widths, treat them as Screenshots ([rubric.md](rubric.md)), and record which live checks could not be run.
 
@@ -95,7 +95,7 @@ Run these using only built-in browser capabilities and read-only page JavaScript
 | **Target size and spacing** | Read `getBoundingClientRect()` width, height and edge-to-edge gap to neighboring interactive targets at 1x CSS pixels. | `M03` |
 | **Typography and line length** | Read computed `fontSize`, `lineHeight`, text alignment and rendered characters per line on body and secondary copy. | `M04` |
 | **Keyboard, focus visible, Focus Not Obscured and ARIA structure** | Tab through the view recording `document.activeElement` order vs. visual geometry; compare `:focus-visible` style against resting style (WCAG 2.4.7); check whether sticky headers, footers or banners intersect `activeElement.getBoundingClientRect()` (WCAG 2.4.11); test modal focus traps and Escape; inspect accessibility-tree names, roles, landmarks (`<main>`), required ARIA parents (`tablist` for `tab`), and **nested interactive controls** (`a`, `button`, `[role="button"]`, `[role="link"]` containing focusable descendants, WCAG 4.1.2). | `H12`, `M02` |
-| **Reflow and text spacing** | Resize to `320 px` and test 200% text size (WCAG 1.4.4, 1.4.10); temporarily apply WCAG 1.4.12 overrides (`line-height: 1.5`, `letter-spacing: 0.12em`, `word-spacing: 0.16em`, paragraph spacing `2em`) and check for `document.documentElement.scrollWidth > window.innerWidth` or clipped text (`scrollHeight > clientHeight` on hidden-overflow boxes). Revert overrides after checking. | `M05` |
+| **Reflow and text spacing** | Resize to `320 px` and test 200% text size (WCAG 1.4.4, 1.4.10); temporarily apply WCAG 1.4.12 overrides (`line-height: 1.5`, `letter-spacing: 0.12em`, `word-spacing: 0.16em`, paragraph spacing `2em`) and check for a document scroll width wider than the viewport, or clipped text (`scrollHeight > clientHeight` on hidden-overflow boxes). Revert overrides after checking. | `M05` |
 | **Animations and motion safety** | Call `document.getAnimations()` during state transitions to inventory active CSS animations, transitions and Web Animations with durations (note: `requestAnimationFrame`-driven motion may be missed). Re-run with `prefers-reduced-motion: reduce`. Check WCAG 2.2.2 (A, pause/stop/hide auto-moving content > 5 s), 2.3.1 (A, no > 3 flashes/s) and 2.3.3 (AAA, disable interaction motion). | `H12`, Fit block |
 | **Lab timing and layout shift** | Observe action response times against Nielsen's 0.1 / 1 / 10 s limits and label all timings **"lab"** (`M06` stays unscored without field data). Observable visual layout shift or jank that causes mis-clicks or disorientation scores as a UX defect under `H03` or `H07`. | `H03`, `H07`, `M06` (lab note only) |
 | **Console errors and failed loads** | Inspect console errors, uncaught rejections and failed image/font/API requests triggered by user flows. Treat user-visible breakage (silent failure, broken icon, stalled spinner) as UX evidence, not code-quality review. | `H03`, `H08` |

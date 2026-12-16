@@ -15,7 +15,7 @@ How to read a Figma source in stage 1 and 3. Tool names are those of the officia
 | Root | Meaning | Next step |
 |---|---|---|
 | `section` or `frame` | One flow or screen group | Take its child frames as the screens |
-| `canvas` | A whole page | Very large (tens of thousands of characters; the harness saves it to a file). List the top-level children with `jq` or a subagent, then ask the user which to review |
+| `canvas` | A whole page | Very large (tens of thousands of characters; the harness saves it to a file). Search the saved file for the top-level children, then ask the user which to review |
 
 `get_design_context` fails on a canvas ("nothing selected"). Use it per frame.
 
@@ -31,8 +31,8 @@ Run these for each screen frame, not for the whole section.
 
 Notes:
 - Load the Figma plugin's `figma-design-to-code` skill before `get_design_context` (the tool requires it) and pass `skillNames`. Use it only as a data read. Ignore its instructions to build code.
-- The screenshot URL is short-lived. Download it right away into the scratchpad, following redirects and treating an HTTP error as a failed download, inspect it with your file or image reading tool, and copy key frames or crops needed for the report into `.revue/{review}/evidence/` ([visuals.md](visuals.md)).
-- The harness saves oversized results to a file. Extract text with `jq -r '.[0].text'` and `grep`, or hand the file to a subagent. Do not read it whole.
+- The screenshot URL is short-lived. Save a copy into the scratchpad right away, following redirects and treating an HTTP error as a failure, inspect it with your file or image reading tool, and copy key frames or crops needed for the report into `.revue/{review}/evidence/` ([visuals.md](visuals.md)).
+- The harness saves oversized results to a file. Pull out the text field of the first item and search it for what you need. Do not read it whole.
 - `get_metadata` prefixes "Currently selected nodes" from the user's open Figma window. Ignore it unless it matches the node under review.
 
 ## Evidence this gives
@@ -51,7 +51,7 @@ Annotations are Figma's dev-mode notes (category, text, optional pinned properti
 | Read | Gives | Use for |
 |---|---|---|
 | `get_design_context` on a frame | A `data-<category>-annotations="…"` attribute on each annotated node, including nodes inside component instances. The attribute name is the category label in lower case (`development`, `content` observed). The response ends with a note that elements carry annotation attributes. | Annotation text next to the copy and layout of the same frame |
-| `use_figma`, read-only, with `node.annotations` | Every annotated node on a page: node id, name, type, `categoryId`, `label`, `labelMarkdown` and pinned property names. Map `figma.annotations.getAnnotationCategoriesAsync()` explicitly (`c => ({ id: c.id, label: c.label })`); returning raw category objects serializes only `id`. | A whole-page inventory and counts per category; pinned properties, which `get_design_context` omits |
+| `use_figma`, read-only, with `node.annotations` | Every annotated node on a page: node id, name, type, `categoryId`, `label`, `labelMarkdown` and pinned property names. Map `figma.annotations.getAnnotationCategoriesAsync()` explicitly (keep each category's id and label); returning raw category objects serializes only `id`. | A whole-page inventory and counts per category; pinned properties, which `get_design_context` omits |
 
 Sweep script (read-only; run once per page, since a call may switch pages once):
 

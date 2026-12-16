@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.7] - 2026-12-15
+
+### Changed
+- **Plugin directory copy:** lines in the skills that spelled out a command, a command option, a browser property or a settings file name now describe it in words. The review steps are the same, except that oversized Figma results are searched directly and no longer handed to a second agent.
+
 ## [0.3.6] - 2026-12-15
 
 ### Changed
