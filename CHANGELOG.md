@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.5] - 2026-12-15
+
+### Fixed
+- **Plugin directory submission:** the skills and README no longer name image files or mention the plugin icon. The directory's image check counts the icon when other text does. Revue saves and embeds screenshots as before. `scripts/build-directory.sh` now refuses a copy that brings that text back.
+
 ## [0.3.4] - 2026-12-07
 
 ### Added
