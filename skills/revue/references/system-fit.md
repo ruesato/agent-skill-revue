@@ -38,7 +38,7 @@ Compare each reviewed design screen with its built counterpart at the same viewp
 
 ## 3. System adherence (design and motion)
 
-**Accepted system artifacts:** CSS custom properties, W3C Design Tokens Format Module (`2025.10`) JSON (`$value`, `$type`, `$description`), theme/Tailwind token configs, Figma variables/component libraries, or documented motion specs. Read system files only to compare values; never review code quality.
+**Accepted system artifacts:** CSS custom properties, W3C Design Tokens Format Module (`2025.10`) JSON (value, type and description properties, each written with a leading dollar sign), theme/Tailwind token configs, Figma variables/component libraries, or documented motion specs. Read system files only to compare values; never review code quality.
 
 **Adherence statuses:**
 

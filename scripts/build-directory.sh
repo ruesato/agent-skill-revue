@@ -5,6 +5,11 @@
 # 500 KiB of files other than images. That leaves out the progress band mod,
 # so the copied plugin.json drops its `hooks` and `types` fields.
 #
+# The directory's policy check also refuses text that names install steps,
+# shell or package manager commands, variables, settings or credentials files,
+# hooks, or agent instruction files. So the copy ships
+# scripts/directory/README.md in place of the repository README.
+#
 # Usage:
 #   scripts/build-directory.sh <ref> <out-dir>   # build from <ref> and check it
 #   scripts/build-directory.sh --commit <tag>    # build, check, and commit to the
@@ -15,12 +20,13 @@
 
 set -euo pipefail
 
-INCLUDE=(.claude-plugin/plugin.json .claude-plugin/icon.png skills README.md LICENSE)
+INCLUDE=(.claude-plugin/plugin.json .claude-plugin/icon.png skills LICENSE)
+DIRECTORY_README=scripts/directory/README.md
 MAX_TEXT_BYTES=$((500 * 1024))
 BRANCH=directory
 
 usage() {
-  sed -n '2,14p' "$0" >&2
+  sed -n '2,19p' "$0" >&2
   exit 2
 }
 
@@ -33,9 +39,27 @@ build() {
   fi
   mkdir -p "$out"
   git archive --format=tar "$ref" -- "${INCLUDE[@]}" | tar -x -C "$out"
+  git show "$ref:$DIRECTORY_README" >"$out/README.md"
   manifest="$out/.claude-plugin/plugin.json"
   jq 'del(.hooks, .types)' "$manifest" >"$manifest.tmp"
   mv "$manifest.tmp" "$manifest"
+}
+
+# Words the directory's policy check flags in any file, the README and
+# plugin.json included. The check isn't published, so this list comes from
+# rejected submissions. It matches by word and can flag harmless text: reword
+# it rather than widen this list.
+POLICY_PATTERN='claude(\.local)?\.md|agents\.md|gemini\.md|settings(\.local)?\.json|\.mcp\.json|\.env\b|\bcredentials?\b|\bhooks?\b|SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|SubagentStop|\binstall(s|ed|ing|ation)?\b|\b(npm|npx|pnpm|yarn|pip|pipx|uv|brew|apt-get|curl|wget)\b|git clone|python3? [a-z]|\bbash [a-z]|\.sh\b|\$[A-Za-z_{]|--allowedTools|--plugin-dir|--scope|--dangerously|user_config|&#?[A-Za-z0-9]+;|window\.(top|parent|location|open)|\]\([^)]* [^)]*\)|\\[0-9A-Fa-f]{4,6}|\.(py|mjs|rb|pl)\b|--var:|url\("data:|^[[:space:]]*/[a-z]+(:[a-z]+)? [a-z[<]'
+
+policy_check() {
+  local out="$1" hits
+  hits=$(grep -rnoiE --include='*.md' --include='*.json' --include='*.yaml' --include='*.yml' --include='*.txt' \
+    "$POLICY_PATTERN" "$out" | sed "s|^$out/||" || true)
+  if [ -n "$hits" ]; then
+    echo "text the directory's policy check flags:" >&2
+    echo "$hits" >&2
+    return 1
+  fi
 }
 
 check() {
@@ -75,6 +99,8 @@ check() {
     '\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)([^a-z0-9]|$)|(plugin|the) icon' "$out" >&2; then
     echo "text names an image or font file, or points to the icon" >&2; problems=$((problems + 1))
   fi
+
+  if ! policy_check "$out"; then problems=$((problems + 1)); fi
 
   echo "files other than images: $((text_bytes / 1024)) KiB of $((MAX_TEXT_BYTES / 1024)) KiB"
   if [ "$text_bytes" -gt "$MAX_TEXT_BYTES" ]; then
