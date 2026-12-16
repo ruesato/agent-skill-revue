@@ -4,7 +4,7 @@ Write the review to disk as you go, so an interrupted one can resume. Used in ev
 
 ## Files
 
-One folder per review: `.revue/{review}/` in the working directory, `{review}` a short name for the design. When you create `.revue/`, also write `.revue/.gitignore` containing `*`, because these files hold client material and the user's words. Tell the user the path once.
+One folder per review: `.revue/{review}/` in the working directory, `{review}` a short name for the design. When you create `.revue/`, also write a git ignore file inside `.revue/` whose only line is `*`, because these files hold client material and the user's words. Tell the user the path once.
 
 | File | Holds | Write it |
 |---|---|---|
