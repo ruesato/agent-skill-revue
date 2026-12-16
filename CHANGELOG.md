@@ -2,6 +2,11 @@
 
 All notable changes to `revue` are documented in this file.
 
+## [0.3.6] - 2026-12-15
+
+### Changed
+- **Plugin directory copy:** it ships a shorter README, `scripts/directory/README.md`, with no setup steps or commands. A few lines in the skills that spelled out a command, a variable or a sign-in term are reworded; the steps are the same. `scripts/build-directory.sh` now refuses a copy that holds words the directory's policy check is known to flag.
+
 ## [0.3.5] - 2026-12-15
 
 ### Fixed

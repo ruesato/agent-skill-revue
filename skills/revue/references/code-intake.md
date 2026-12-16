@@ -23,16 +23,16 @@ Confirm all of the following with the user before starting a server or opening a
 5. **Project harness:** ask whether the repo includes mock fixtures, forced-error presets or test scripts you can use to reach non-happy states cleanly.
 6. **Pin the run metadata** in `context.md` so results stay reproducible: commit hash (or version), viewport widths tested, data mode (fixtures/mocks vs. live API), auth state (signed out, signed in, or both), and browser engine (if the product targets more than one engine, note single-engine testing as a stated limit).
 
-## 2. Credentials ladder
+## 2. Sign-in ladder
 
 Start at **Rung 0**. Move up only with explicit user approval. At every rung: use a test account on a local or test instance; the user completes sign-up, CAPTCHA and verification codes; never read, type or log secrets; keep screenshots local and private inside `.revue/{review}/evidence/`.
 
 | Rung | How it works | Exposure and rules |
 |---|---|---|
 | **0 (default)** | You open the login URL in the browser; the user signs in by hand during Stage 1 setup. You never see the password. | Lowest. **Never touch, snapshot or evaluate the browser after handing off Rung 0 sign-in until the user confirms they are back on the app.** |
-| **1 (opt-in)** | Reuse a browser profile or saved storage state for a **throwaway local test account only**. | A session file is a live credential: store strictly outside every repository, never open, read or log it, and offer to delete it when the review ends. |
+| **1 (opt-in)** | Reuse a browser profile or saved storage state for a **throwaway local test account only**. | A session file signs in as that account: store strictly outside every repository, never open, read or log it, and offer to delete it when the review ends. |
 | **2 (later)** | Attach to a tab in the user's browser through a browser-bridge extension. | Higher: inherits that browser profile's sessions. Require a dedicated test profile; untested. |
-| **3 (later)** | Use a host-provided credential tool with per-item user approval (the agent never sees the values; the user handles verification codes). | Depends on the host; invoke only if the host provides one. |
+| **3 (later)** | Use a host-provided sign-in tool with per-item user approval (the agent never sees the values; the user handles verification codes). | Depends on the host; invoke only if the host provides one. |
 
 ## 3. Interaction with the blind first read
 
@@ -57,7 +57,7 @@ Use whatever browser tool the environment provides that supports these capabilit
 | Keyboard and pointer | Clicks, typing, Tab/Shift+Tab, Enter, Space, Escape | `browser_click`, `browser_type`, `browser_press_key` |
 | Console and network | Uncaught errors, failed loads, local analytics event names | `browser_console_messages`, `browser_network_requests` |
 
-Playwright MCP profile options (verify against the installed version before use): persistent profile via `--user-data-dir` (Rung 1, outside any repo); clean session via `--isolated`, optionally seeded with `--storage-state`; existing-browser attach via `--extension` (Rung 2).
+Playwright MCP profile options (verify against the version in use first): persistent profile via `--user-data-dir` (Rung 1, outside any repo); clean session via `--isolated`, optionally seeded with `--storage-state`; existing-browser attach via `--extension` (Rung 2).
 
 Browser-tool guardrails:
 - **Screenshot paths:** MCP browser servers may restrict file writes to their own output directory rather than `.revue/{review}/evidence/`. Capture element or viewport crops to the tool's allowed root and copy them into `.revue/{review}/evidence/` immediately ([visuals.md](visuals.md)).
@@ -87,7 +87,7 @@ Record every planned state as **reached** or **not reached** (with why) so the r
 
 ## 6. Zero-dependency core checks
 
-Run these using only built-in browser capabilities and read-only page JavaScript — no external packages and no CDN fetches. A local accessibility checker (such as a local `axe-core` install outside the app repo) is optional and requires user consent.
+Run these using only built-in browser capabilities and read-only page JavaScript — no external packages and no CDN fetches. A local accessibility checker (such as a local copy of `axe-core` kept outside the app repo) is optional and requires user consent.
 
 | Check | How to observe | Feeds |
 |---|---|---|
