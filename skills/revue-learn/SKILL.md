@@ -32,7 +32,7 @@ Turn a completed UX review into a practical learning guide grounded in the team'
   - **Design:** {One concrete habit or check.}
   - **Engineering:** {One concrete habit or check.}
   - **Product:** {One concrete habit or check.}
-- **Read more:** [{Open explainer or WCAG 2.2 Understanding title}]({verified URL}) · [{Primary citation, if different}]({verified URL}) *(mark paywalled DOIs as `(paywalled)`)*
+- **Read more:** [{Open explainer or WCAG 2.2 Understanding title}]({verified-URL}) · [{Primary citation, if different}]({verified-URL}) *(mark paywalled DOIs as `(paywalled)`)*
 
 (Repeat per concept, grouped to avoid repetition and ordered by worst severity from Severity 1 down to Severity 4.)
 
