@@ -24,7 +24,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:fa8b285f635edad6b919c55c4a6d18f9f9ac6bfa68d1b11effb28365337e73c3
+- hash: sha256:0cf02ae358e0f4baa1ab395fb6a2e4d5c347a3b6f8b55998abbb83670a6ac33f
   rule_id: EA2
   file: references/ai-module.md
   reason: >-
@@ -45,14 +45,14 @@ fingerprints:
     Line 26, "expand scope". When the user shares a new screen mid-interview,
     the agent asks whether to add it to the review. The scope change needs the
     user's yes, which is the opposite of scope creep.
-- hash: sha256:6bd71b6861911893356589109b7a736f5fb42323189deb8db54ea5fccd4610d8
+- hash: sha256:00c56b9206c66c89997863f3439c0e50c20113f952a69694cd0bf326428dc429
   rule_id: MP3
   file: references/ai-module.md
   reason: >-
     Line 44, "delete memory". Criterion AI09 scores whether the reviewed AI
     product lets its users see, edit and delete what it remembers. It names a
     user-facing control to look for, and does not touch the agent's memory.
-- hash: sha256:16aa952b3d119e206a05ebc53e2bfd6d54d011a76388f835b44e68aba66a3b49
+- hash: sha256:0b382837475a16d9e86a90b626be47a587a67c1a24122b6c77bf449820682c17
   rule_id: RA2
   file: references/flow.md
   reason: >-
