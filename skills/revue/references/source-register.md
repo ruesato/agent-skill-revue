@@ -175,7 +175,7 @@ Use these verified per-criterion Understanding pages in Section 15 and learning 
 |---|---|---|---|---|
 | W3C Design Tokens Community Group, Design Tokens Format Module 2025.10 (Final Report) | https://www.designtokens.org/TR/2025.10/format/ | 2025-10-28; checked 2026-12-01 | As-is for token format concepts (value, type and description properties); license terms unread, treat as cite-only | C |
 | MDN Web Docs, `Document.getAnimations()` | https://developer.mozilla.org/docs/Web/API/Document/getAnimations | checked 2026-12-01 | As-is for API scope (CSS animations, CSS transitions, Web Animations); script-driven `requestAnimationFrame` motion not returned | C |
-| Microsoft Playwright MCP | https://github.com/microsoft/playwright-mcp | checked 2026-12-01 | Caveat: profile (`--user-data-dir`), isolation (`--isolated`, `--storage-state`) and extension (`--extension`) options read from docs search, not tested against a running server yet; re-check before relying on exact flags | C |
+| Microsoft Playwright MCP | https://github.com/microsoft/playwright-mcp | checked 2026-12-01 | Caveat: profile, isolation, storage-state and extension options read from docs search, not tested against a running server yet; re-check before relying on exact flags | C |
 
 ## Do not cite
 

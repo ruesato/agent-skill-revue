@@ -40,14 +40,14 @@ Run `/revue:revue` and share your sources, or ask for a UX review in your own wo
 
 ## Saved reviews
 
-Revue saves each review inside `.revue/{review}/` in your working directory, so you can resume an interrupted review in a new session. A `.gitignore` file inside `.revue/` keeps client material and answers out of git. When you later reassess a design review against a running build, Revue creates a new folder and leaves the earlier one as it was.
+Revue saves each review inside `.revue/{review}/` in your working directory, so you can resume an interrupted review in a new session. A git ignore file inside `.revue/` keeps client material and answers out of git. When you later reassess a design review against a running build, Revue creates a new folder and leaves the earlier one as it was.
 
 ## What Revue runs, writes, and sends
 
 This copy of Revue is two skills: `revue` and `revue-learn`. They are written instructions the agent follows. There are no programs, nothing runs when the plugin loads, and Revue runs no server and collects no telemetry. When the agent follows them, it does the following:
 
 - **Reads the sources you name.** Figma files come through your own Figma MCP server connection. Screenshots, briefs, and design system files are read from the paths you give.
-- **Downloads Figma screenshots.** The Figma MCP server returns short-lived image links. The agent downloads them into its scratch folder and copies the frames it needs into the review's `evidence/` folder.
+- **Saves Figma screenshots.** The Figma MCP server returns short-lived image links. The agent saves copies into its scratch folder and copies the frames it needs into the review's `evidence/` folder.
 - **Drives a browser against your running app.** It opens the local or test URL you give it through a browser tool. You complete any sign-up, sign-in, CAPTCHA, or verification code, and the agent does not read, type, or log secrets.
 - **Writes only inside `.revue/`.** Each review lives in `.revue/{review}/` in your working directory. Revue does not edit the app repository it inspects.
 - **Uses bundled links.** Citations come from the source register and criteria files that ship with the skills.
