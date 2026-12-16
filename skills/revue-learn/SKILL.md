@@ -25,7 +25,7 @@ Turn a completed UX review into a practical learning guide grounded in the team'
 
 ## 1. {Plain concept name}
 - **In this review:** {Finding N (Severity X, level), …}. {1-2 sentences on the exact element and user cost from report.md.}
-- **Visual:** {Embed 1 tight screenshot from `evidence/` with descriptive alt text (`![...](evidence/{slug}.png)`), a 2-column comparison table, or a small Mermaid flow/ARIA diagram following `../revue/references/visuals.md`.}
+- **Visual:** {Embed 1 tight screenshot from `evidence/` as a Markdown image with descriptive alt text, a 2-column comparison table, or a small Mermaid flow/ARIA diagram following `../revue/references/visuals.md`.}
 - **The principle:** {2-4 plain sentences in your own words explaining the mechanism and any scope limits.}
 - **Evidence tier:** {Standard / Empirical law / Heuristic / Analogy / Rubric judgment}. {One clause on what that means for prioritization.}
 - **What to watch for next time:**

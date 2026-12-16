@@ -152,8 +152,8 @@ It runs no shell commands, makes no network requests, and reads no environment v
 - `hooks/` holds the Claude Code progress-band mod and its tests. Its manifest is `hooks/claude-code.json`, not `hooks/hooks.json`, because Gemini CLI reads `hooks/hooks.json` as its own hooks file.
 - `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `gemini-extension.json` hold runtime manifests for Antigravity, Claude Code, Codex, and Gemini CLI.
 - `commands/` holds the Gemini CLI slash commands.
-- `.claude-plugin/` also holds the plugin icon, its SVG source, and the mod's type definitions in `types/`.
-- `scripts/` and `.github/workflows/` hold the CI checks below, plus `scripts/build-directory.sh`, which builds the `directory` branch that Anthropic's plugin directory follows. That branch holds the skills, this README, the license, the icon, and a `plugin.json` without the `hooks` and `types` fields. Revue never runs these scripts during a review.
+- `.claude-plugin/` also holds the mod's type definitions in `types/`.
+- `scripts/` and `.github/workflows/` hold the CI checks below, plus `scripts/build-directory.sh`, which builds the `directory` branch that Anthropic's plugin directory follows. That branch is built from the skills, this README, the license, and a `plugin.json` without the `hooks` and `types` fields. Revue never runs these scripts during a review.
 
 Run the Claude Code mod tests with `claude plugin test .`.
 

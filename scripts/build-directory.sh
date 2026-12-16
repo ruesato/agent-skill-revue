@@ -69,6 +69,13 @@ check() {
     echo "plugin.json still names hooks or types" >&2; problems=$((problems + 1))
   fi
 
+  # The directory counts the icon as an image it can't check when a skill or
+  # other text names an image file or points to the icon. Only plugin.json may.
+  if grep -rniE --exclude=plugin.json --exclude=icon.png \
+    '\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)([^a-z0-9]|$)|(plugin|the) icon' "$out" >&2; then
+    echo "text names an image or font file, or points to the icon" >&2; problems=$((problems + 1))
+  fi
+
   echo "files other than images: $((text_bytes / 1024)) KiB of $((MAX_TEXT_BYTES / 1024)) KiB"
   if [ "$text_bytes" -gt "$MAX_TEXT_BYTES" ]; then
     echo "over the 500 KiB limit for files other than images" >&2; problems=$((problems + 1))

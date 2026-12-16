@@ -6,10 +6,10 @@ Use real screenshots, tight crops, comparisons, and focused diagrams so designer
 
 Never leave captured visuals stranded in a browser MCP output directory or temporary scratchpad. Save or copy them into `.revue/{review}/evidence/` as you inspect screens in stages 1, 3, and 8:
 
-- **Running web app ([code-intake.md](code-intake.md)):** capture to the browser tool's allowed output root, then copy into `.revue/{review}/evidence/{slug}.png` right away. Prefer element-level or viewport screenshots over tall full-page scrolls.
-- **Figma ([figma-intake.md](figma-intake.md)):** copy key downloaded `get_screenshot` frames (or tight crops of them) into `.revue/{review}/evidence/{slug}.png`.
-- **User-supplied screenshots:** copy or link referenced frames into `.revue/{review}/evidence/{slug}.png`.
-- **Naming and links:** use lowercase kebab-case slugs (`finding-01-account-panel.png`, `drift-mobile-nav.png`, `pass-320px-reflow.png`) and embed with relative paths (`![Alt text](evidence/finding-01-account-panel.png)`) so `.revue/{review}/` stays portable when moved or shared.
+- **Running web app ([code-intake.md](code-intake.md)):** capture a PNG to the browser tool's allowed output root, then copy it into `.revue/{review}/evidence/` right away. Prefer element-level or viewport screenshots over tall full-page scrolls.
+- **Figma ([figma-intake.md](figma-intake.md)):** copy key downloaded `get_screenshot` frames (or tight crops of them) into `.revue/{review}/evidence/`.
+- **User-supplied screenshots:** copy or link referenced frames into `.revue/{review}/evidence/`.
+- **Naming and links:** name each file with a lowercase kebab-case slug (`finding-01-account-panel`, `drift-mobile-nav`, `pass-320px-reflow`) plus its format's extension, and embed it as a Markdown image with a relative path into `evidence/`, so `.revue/{review}/` stays portable when moved or shared.
 
 ## 2. Visual types that earn their space
 
@@ -37,6 +37,6 @@ Never leave captured visuals stranded in a browser MCP output directory or tempo
 
 - **Verify every image before embedding.** Open each captured or cropped image with your file or image reading tool to check for clipping, shifted callouts, or stray content. Non-100% browser zoom (`devicePixelRatio` such as `1.1x`) can clip element-level `locator.screenshot()` crops on the right and bottom edges; capture the viewport and crop cleanly when that happens (note: macOS `sips --cropOffset 0 0` centers instead of top-left; pass `1 1`).
 - **Real evidence only.** Never AI-generate mockups of the reviewed product, and never copy diagrams from copyrighted sources (Class B, C, or D in [source-register.md](source-register.md)). Any conceptual diagram in `learning-guide.md` must be original and tied to a finding from the review.
-- **Accessible by default.** Every image needs descriptive alt text naming what is visible and why it matters (never `![screenshot](...)`). Every chart or diagram must accompany plain text so screen readers, terminals, and PDFs lose nothing.
+- **Accessible by default.** Every image needs descriptive alt text naming what is visible and why it matters (never just "screenshot"). Every chart or diagram must accompany plain text so screen readers, terminals, and PDFs lose nothing.
 - **Privacy check.** Inspect logged-in captures for personal data, tokens, or account emails before saving to `evidence/`. Keep `.revue/` gitignored.
 - **Graceful fallback when `evidence/` is empty.** If `revue-learn` runs on an older review with no saved images in `evidence/`, check `context.md` for source image paths to copy, offer to capture fresh screenshots if the app or design is available, or use focused Mermaid diagrams and note where screenshots can be added.
